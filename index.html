@@ -50,11 +50,11 @@
             <form onsubmit="handleLogin(event)" class="p-8 space-y-4">
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Usuário Institucional</label>
-                    <input type="text" id="login-user" value="" required class="w-full px-4 py-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-unihealth-green">
+                    <input type="text" id="login-user" value="icds" required class="w-full px-4 py-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-unihealth-green">
                 </div>
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Senha de Acesso</label>
-                    <input type="password" id="login-pass" value="" required class="w-full px-4 py-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-unihealth-green">
+                    <input type="password" id="login-pass" value="unimed" required class="w-full px-4 py-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-unihealth-green">
                 </div>
                 <p id="login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-lg">Credenciais inválidas. Verifique usuário e senha.</p>
                 <button type="submit" class="w-full py-3 bg-unihealth-green hover:bg-unihealth-greenMid text-white font-bold text-sm rounded-xl shadow-md transition-all">
@@ -96,20 +96,20 @@
                 <nav class="p-2.5 space-y-1">
                     <div class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Módulos Financeiros</div>
 
-                    <button id="nav-payables" onclick="switchModule('payables')" title="1. Contas a Pagar (SE2)" class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-bold rounded-xl text-left bg-emerald-50 text-unihealth-green transition-all">
-                        <span class="flex items-center gap-2.5 min-w-0">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                            <span class="sidebar-label truncate">1. Contas a Pagar</span>
-                        </span>
-                        <span class="sidebar-badge text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">SE2</span>
-                    </button>
-
-                    <button id="nav-reconciliation" onclick="switchModule('reconciliation')" title="2. Conciliação & Caixa" class="w-full flex items-center justify-between px-3 py-2.5 text-sm rounded-xl text-left text-slate-600 hover:bg-slate-50 transition-all">
+                    <button id="nav-reconciliation" onclick="switchModule('reconciliation')" title="1. Conciliação & Caixa" class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-bold rounded-xl text-left bg-emerald-50 text-unihealth-green transition-all">
                         <span class="flex items-center gap-2.5 min-w-0">
                             <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                            <span class="sidebar-label truncate">2. Conciliação &amp; Caixa</span>
+                            <span class="sidebar-label truncate">1. Conciliação &amp; Caixa</span>
                         </span>
                         <span class="sidebar-badge text-[10px] font-bold bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded">Ativo</span>
+                    </button>
+
+                    <button id="nav-payables" onclick="switchModule('payables')" title="2. Contas a Pagar (SE2)" class="w-full flex items-center justify-between px-3 py-2.5 text-sm rounded-xl text-left text-slate-600 hover:bg-slate-50 transition-all">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span class="sidebar-label truncate">2. Contas a Pagar</span>
+                        </span>
+                        <span class="sidebar-badge text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">SE2</span>
                     </button>
 
                     <button id="nav-receivables" onclick="switchModule('receivables')" title="3. Contas a Receber" class="w-full flex items-center justify-between px-3 py-2.5 text-sm rounded-xl text-left text-slate-600 hover:bg-slate-50 transition-all">
@@ -186,8 +186,8 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                     <div class="min-w-0">
-                        <h1 id="header-module-title" class="text-base sm:text-lg font-extrabold text-slate-800 truncate">Contas a Pagar — TOTVS Protheus (SE2)</h1>
-                        <p id="header-module-subtitle" class="text-xs text-slate-500 truncate">Hospital Unihealth Governador Valadares • Gestão ICDS</p>
+                        <h1 id="header-module-title" class="text-base sm:text-lg font-extrabold text-slate-800 truncate">Conciliação Bancária &amp; Tesouraria ICDS</h1>
+                        <p id="header-module-subtitle" class="text-xs text-slate-500 truncate">Saldos segregados: CC 0001234-3, CC 0001127-4 e CC 0001133-9</p>
                     </div>
                 </div>
 
@@ -211,7 +211,7 @@
                 <!-- ================================================= -->
                 <!-- MÓDULO 1: CONTAS A PAGAR — TOTVS PROTHEUS (SE2)   -->
                 <!-- ================================================= -->
-                <section id="view-payables" class="space-y-4">
+                <section id="view-payables" class="hidden space-y-4">
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2">
                             <button onclick="openProtheusModal()" class="px-4 py-2 bg-unihealth-green hover:bg-unihealth-greenMid text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition-all">
@@ -353,7 +353,7 @@
                 <!-- ================================================= -->
                 <!-- MÓDULO 2: CONCILIAÇÃO BANCÁRIA & TESOURARIA       -->
                 <!-- ================================================= -->
-                <section id="view-reconciliation" class="hidden space-y-5">
+                <section id="view-reconciliation" class="space-y-5">
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 class="text-sm font-extrabold text-slate-800">Tesouraria &amp; Conciliação Multi-Conta — ICDS / Unihealth GV</h2>
@@ -594,53 +594,67 @@
                 <!-- MÓDULO 4: FLUXO DE CAIXA (LIVRE DAS PROVISÕES)    -->
                 <!-- ================================================= -->
                 <section id="view-cashflow" class="hidden space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                            <span class="text-[11px] font-bold uppercase text-slate-500">Saldo Bancário Livre (Hoje)</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div onclick="switchModule('reconciliation')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-unihealth-green cursor-pointer shadow-sm transition-all group">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase text-slate-500">Saldo Bancário Livre (Hoje)</span>
+                                <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Conciliação</span>
+                            </div>
                             <p id="cf-kpi-free-available" class="text-xl font-extrabold text-slate-800 mt-1.5">R$ 0,00</p>
                             <p id="cf-kpi-free-sub" class="text-[11px] text-amber-700 mt-0.5">Provisões deduzidas: R$ 0,00</p>
                         </div>
 
+                        <div onclick="openProvisionsModal()" class="bg-white p-4 rounded-2xl border border-amber-200 hover:border-amber-500 cursor-pointer shadow-sm transition-all group">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase text-amber-800">Provisões Guardadas</span>
+                                <span class="text-[10px] font-bold bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full group-hover:bg-amber-600 group-hover:text-white transition-all">Editar 12m</span>
+                            </div>
+                            <p id="cf-kpi-provisions" class="text-xl font-extrabold text-slate-800 mt-1.5">R$ 0,00</p>
+                            <p id="cf-kpi-provisions-due" class="text-[11px] text-slate-500 mt-0.5">Devido calculado: R$ 0,00</p>
+                            <p id="cf-kpi-provisions-status" class="text-[11px] font-bold text-emerald-700 mt-1">Completas</p>
+                        </div>
+
                         <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
-                            <span class="text-[11px] font-bold uppercase text-unihealth-green">(+) Entradas Previstas (Mês)</span>
+                            <span class="text-[11px] font-bold uppercase text-unihealth-green">(+) Entradas Previstas (Período)</span>
                             <p id="cf-kpi-unimed-pending" class="text-xl font-extrabold text-unihealth-green mt-1.5">R$ 0,00</p>
                             <p id="cf-kpi-entries-sub" class="text-[11px] text-slate-500 mt-0.5">Unimed + Contas a Receber</p>
                         </div>
 
                         <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
-                            <span class="text-[11px] font-bold uppercase text-rose-600">(−) Compromissos CP + Prev. (Mês)</span>
+                            <span class="text-[11px] font-bold uppercase text-rose-600">(−) Compromissos CP + Prev.</span>
                             <p id="cf-kpi-cp-open" class="text-xl font-extrabold text-rose-600 mt-1.5">R$ 0,00</p>
-                            <p id="cf-kpi-cp-sub" class="text-[11px] text-slate-500 mt-0.5">0 título(s) no mês corrente</p>
+                            <p id="cf-kpi-cp-sub" class="text-[11px] text-slate-500 mt-0.5">0 título(s) no período</p>
                         </div>
 
                         <div onclick="openProjectedBalanceModal()" class="bg-[#013A19] text-white p-4 rounded-2xl shadow-sm cursor-pointer hover:opacity-95 transition-all">
                             <span id="cf-kpi-final-title" class="text-[11px] font-bold uppercase text-emerald-300">Saldo Previsto p/ Fechamento</span>
                             <p id="cf-kpi-final-balance" class="text-2xl font-extrabold text-white mt-1.5">R$ 0,00</p>
-                            <p class="text-[11px] text-emerald-200 mt-0.5">Clique para memória de cálculo</p>
+                            <p id="cf-kpi-final-sub" class="text-[11px] text-emerald-200 mt-0.5">Fechamento do período selecionado</p>
                         </div>
                     </div>
 
+                    <!-- Seletor de Meses e Demonstrativo de Fechamento de Caixa -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                        <div class="px-5 py-3.5 bg-[#013A19] text-white flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h3 class="text-xs font-extrabold uppercase text-slate-700">Cronograma de Saídas Previstas no Mês Corrente</h3>
-                                <p class="text-[11px] text-slate-500">Títulos em aberto no Contas a Pagar + Pagamentos Previstos</p>
+                                <h3 id="cf-closing-title" class="text-sm font-extrabold">Demonstrativo de Fechamento de Caixa</h3>
+                                <p id="cf-closing-subtitle" class="text-[11px] text-emerald-200">Composição consolidada por competência selecionada (meses fechados usam saldo final do extrato; mês corrente/futuros usam saldo atual)</p>
                             </div>
-                            <span id="cf-list-count" class="text-xs font-semibold text-slate-500">0 título(s)</span>
+                            <span id="cf-closing-badge" class="text-[11px] font-bold bg-white/10 text-emerald-100 px-3 py-1 rounded-full">1 mês selecionado</span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-xs">
-                                <thead>
-                                    <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500">
-                                        <th class="py-2.5 px-3">Vencimento</th>
-                                        <th class="py-2.5 px-3">Fornecedor / Descrição</th>
-                                        <th class="py-2.5 px-3">Origem</th>
-                                        <th class="py-2.5 px-3 text-right">Valor (R$)</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="cf-tbody" class="divide-y divide-slate-100"></tbody>
-                            </table>
+
+                        <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5 select-none">
+                                <span class="text-[10px] font-bold uppercase text-slate-500 mr-1">Selecionar Meses <span class="font-normal lowercase text-slate-400">(clique = 1 mês • arraste ou Ctrl+clique = vários)</span>:</span>
+                                <div id="cf-months-filter-pills" class="flex flex-wrap items-center gap-1"></div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="setCashFlowMonthsPreset('current')" class="px-2.5 py-1 text-[10px] font-bold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-lg">Mês Corrente</button>
+                                <button type="button" onclick="setCashFlowMonthsPreset('all')" class="px-2.5 py-1 text-[10px] font-bold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-lg">Todos (Jan–Dez)</button>
+                            </div>
                         </div>
+
+                        <div id="cf-closing-breakdown-body" class="divide-y divide-slate-100 text-sm"></div>
                     </div>
                 </section>
 
@@ -1232,7 +1246,7 @@
                     <label for="cielo-pdf-input" class="cursor-pointer space-y-2 block">
                         <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mx-auto font-bold">+</div>
                         <p class="text-xs font-bold text-slate-700">Clique para selecionar os arquivos PDF da Cielo (Vendas e/ou Recebíveis)</p>
-                        <p class="text-[11px] text-slate-500">Gera parcelas de crédito (01/03, 02/03, 03/03...) de 30 em 30 dias e baixa automaticamente o que já foi pago</p>
+                        <p class="text-[11px] text-slate-500">Baixa parcelas existentes ou cria + baixa imediatamente e projeta parcelas seguintes de 30 em 30 dias</p>
                     </label>
                 </div>
                 <div id="cielo-preview-box" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs space-y-1">
@@ -1755,7 +1769,7 @@
         // ---------------------------------------------------------
         // 2. ESTADO GLOBAL DA APLICAÇÃO
         // ---------------------------------------------------------
-        var activeModule = 'payables';
+        var activeModule = 'reconciliation';
         var payables = [
             { id: 'SE2-1', number: 'NF-00018150', type: 'NF', supplierCode: '001190-01', supplier: 'MEDTRONIC COMERCIAL LTDA', issueDate: '2026-11-01', dueDate: '2026-11-25', originalAmount: 148500.00, paidAmount: 0, balance: 148500.00, status: 'Aberto', history: 'OPME Cirurgia Cardíaca' },
             { id: 'SE2-2', number: 'NF-00009421', type: 'NF', supplierCode: '001264-01', supplier: 'DISTRIBUIDORA DE MEDICAMENTOS SANTA CRUZ LTDA', issueDate: '2026-11-03', dueDate: '2026-11-28', originalAmount: 215400.00, paidAmount: 0, balance: 215400.00, status: 'Aberto', history: 'Medicamentos Farmácia Central' },
@@ -3738,56 +3752,304 @@
         }
 
         // ---------------------------------------------------------
-        // 8. MÓDULO 4: FLUXO DE CAIXA (LIVRE DAS PROVISÕES)
+        // 8. MÓDULO 4: FLUXO DE CAIXA (MULTI-MÊS & FECHAMENTO)
         // ---------------------------------------------------------
+        var cfSelectedMonths = {};
+        cfSelectedMonths[getTodayISODate().slice(0, 7)] = true;
+        var cfDragAnchorIdx = null;
+        var cfIsDraggingMonths = false;
+
+        if (!window._cfDragListenerAttached) {
+            window._cfDragListenerAttached = true;
+            window.addEventListener('mouseup', () => {
+                cfIsDraggingMonths = false;
+                cfDragAnchorIdx = null;
+            });
+        }
+
+        function handleCashFlowMonthMouseDown(ym, idx, event) {
+            if (event) event.preventDefault();
+            if (event && (event.ctrlKey || event.metaKey)) {
+                const activeCount = UNIMED_12_MONTHS.filter(m => cfSelectedMonths[m.ym]).length;
+                if (cfSelectedMonths[ym] && activeCount <= 1) {
+                    showToast('Mantenha pelo menos um mês selecionado.');
+                    return;
+                }
+                cfSelectedMonths[ym] = !cfSelectedMonths[ym];
+                renderCashFlowModule();
+                return;
+            }
+            cfIsDraggingMonths = true;
+            cfDragAnchorIdx = idx;
+            UNIMED_12_MONTHS.forEach(m => {
+                cfSelectedMonths[m.ym] = (m.ym === ym);
+            });
+            renderCashFlowModule();
+        }
+
+        function handleCashFlowMonthMouseEnter(ym, idx) {
+            if (!cfIsDraggingMonths || cfDragAnchorIdx === null) return;
+            const startIdx = Math.min(cfDragAnchorIdx, idx);
+            const endIdx = Math.max(cfDragAnchorIdx, idx);
+            UNIMED_12_MONTHS.forEach((m, i) => {
+                cfSelectedMonths[m.ym] = (i >= startIdx && i <= endIdx);
+            });
+            renderCashFlowModule();
+        }
+
+        function setCashFlowMonthsPreset(preset) {
+            const currYM = getTodayISODate().slice(0, 7);
+            UNIMED_12_MONTHS.forEach(m => {
+                cfSelectedMonths[m.ym] = preset === 'all' ? true : (m.ym === currYM);
+            });
+            renderCashFlowModule();
+        }
+
+        function getEndOfMonthBankAvailable(ym) {
+            const currYM = getTodayISODate().slice(0, 7);
+            const acc1 = bankAccounts['0001234-3'] || { totalAvailable: 0 };
+            const acc2 = bankAccounts['0001127-4'] || { totalAvailable: 0 };
+            const acc3 = bankAccounts['0001133-9'] || { totalAvailable: 0, cdbBlocked: 0 };
+            const currentFree = Number(acc1.totalAvailable || 0) + Number(acc2.totalAvailable || 0);
+            const currentProv = Number(acc3.totalAvailable || 0) + Number(acc3.cdbBlocked || 0);
+            const currentGross = currentFree + currentProv;
+
+            if (ym >= currYM) {
+                return { gross: currentGross, free: currentFree, prov: currentProv, isClosed: false };
+            }
+
+            const lastDayOfYM = `${ym}-31`;
+            const calcAccEnd = (accId, fallback) => {
+                const afterTxs = (bankTransactions || []).filter(t => t.accountId === accId && (t.date || '') > lastDayOfYM);
+                const netAfter = afterTxs.reduce((s, t) => s + Number(t.credit || 0) - Number(t.debit || 0), 0);
+                return Math.max(0, Number((fallback - netAfter).toFixed(2)));
+            };
+
+            const end1 = calcAccEnd('0001234-3', Number(acc1.totalAvailable || 0));
+            const end2 = calcAccEnd('0001127-4', Number(acc2.totalAvailable || 0));
+            const end3Disp = calcAccEnd('0001133-9', Number(acc3.totalAvailable || 0));
+            const endProv = end3Disp + Number(acc3.cdbBlocked || 0);
+            const endFree = end1 + end2;
+            return { gross: endFree + endProv, free: endFree, prov: endProv, isClosed: true };
+        }
+
         function renderCashFlowModule() {
             const freeEl = document.getElementById('cf-kpi-free-available');
             if (!freeEl) return;
-            const metrics = getTreasuryProjectionMetrics();
-            const [y, m] = metrics.currentYearMonth.split('-');
-            const compLabel = `${m}/${y}`;
+
+            const shortMonthNames = {
+                '2026-01': 'jan/26', '2026-02': 'fev/26', '2026-03': 'mar/26', '2026-04': 'abr/26',
+                '2026-05': 'mai/26', '2026-06': 'jun/26', '2026-07': 'jul/26', '2026-08': 'ago/26',
+                '2026-09': 'set/26', '2026-10': 'out/26', '2026-11': 'nov/26', '2026-12': 'dez/26'
+            };
+
+            const pillsEl = document.getElementById('cf-months-filter-pills');
+            if (pillsEl) {
+                pillsEl.innerHTML = UNIMED_12_MONTHS.map((m, idx) => {
+                    const active = !!cfSelectedMonths[m.ym];
+                    return `
+                        <button type="button"
+                            onmousedown="handleCashFlowMonthMouseDown('${m.ym}', ${idx}, event)"
+                            onmouseenter="handleCashFlowMonthMouseEnter('${m.ym}', ${idx})"
+                            title="Clique para selecionar 1 mês • Arraste ou Ctrl+Clique para selecionar vários"
+                            class="px-2.5 py-1 rounded text-[11px] font-bold border transition-all cursor-pointer ${active ? 'bg-unihealth-green text-white border-unihealth-green shadow-xs' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-100'}">
+                            ${shortMonthNames[m.ym]}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const selectedYMs = UNIMED_12_MONTHS.map(m => m.ym).filter(ym => !!cfSelectedMonths[ym]);
+            const effectiveYMs = selectedYMs.length > 0 ? selectedYMs : [getTodayISODate().slice(0, 7)];
+            const lastYM = effectiveYMs[effectiveYMs.length - 1];
+            const [ly, lm] = lastYM.split('-');
+            const lastDayNum = new Date(parseInt(ly, 10), parseInt(lm, 10), 0).getDate();
+            const closingDateBR = `${String(lastDayNum).padStart(2, '0')}/${lm}/${ly}`;
+
+            const todayMetrics = getTreasuryProjectionMetrics();
+            const pm = getProvisionsMetrics();
             const sets = buildSettingsSets();
+            const allCP = getCombinedPayablesWithPlanned();
 
-            freeEl.textContent = formatCurrency(metrics.totalAvailable);
-            document.getElementById('cf-kpi-free-sub').textContent = `Provisões deduzidas: ${formatCurrency(metrics.provisionsMetrics.savedInStatement)}`;
+            const endSnapshot = getEndOfMonthBankAvailable(lastYM);
 
-            const totalEntriesMonth = metrics.unimedSummary.pendingReceipt + metrics.crCurrentMonthTotal;
-            document.getElementById('cf-kpi-unimed-pending').textContent = formatCurrency(totalEntriesMonth);
-            document.getElementById('cf-kpi-entries-sub').textContent = `Unimed: ${formatCurrency(metrics.unimedSummary.pendingReceipt)} + CR: ${formatCurrency(metrics.crCurrentMonthTotal)}`;
-            document.getElementById('cf-kpi-cp-open').textContent = formatCurrency(metrics.cpOpenCurrentMonthTotal);
-            document.getElementById('cf-kpi-cp-sub').textContent = `${metrics.cpOpenCurrentMonthCount} título(s) em ${compLabel}`;
+            let totalContractValue = 0;
+            let totalUnimedReceived = 0;
+            let totalUnimedPending = 0;
+            let totalCrOpen = 0;
+            let totalCrCount = 0;
+            let totalCpOpen = 0;
+            let totalCpCount = 0;
+            let totalPlanned = 0;
 
-            document.getElementById('cf-kpi-final-title').textContent = `Saldo Previsto p/ ${metrics.lastDayBR}`;
+            effectiveYMs.forEach(ym => {
+                const uSum = getUnimedMonthSummary(ym);
+                totalContractValue += uSum.contractValue;
+                totalUnimedReceived += uSum.receivedBank;
+                totalUnimedPending += uSum.pendingReceipt;
+
+                const crItems = (receivables || []).filter(r => r.status !== 'Recebido' && (r.expectedDate || '').startsWith(ym));
+                totalCrOpen += crItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+                totalCrCount += crItems.length;
+
+                for (let i = 0; i < allCP.length; i++) {
+                    const p = allCP[i];
+                    if (p.status === 'Pago') continue;
+                    if (!isItemVisibleFast(p, sets)) continue;
+                    if ((p.dueDate || '').startsWith(ym)) {
+                        const val = Number(p.balance || p.originalAmount || 0);
+                        totalCpOpen += val;
+                        totalCpCount++;
+                        if (p.isPlanned) totalPlanned += val;
+                    }
+                }
+            });
+
+            const totalEntries = totalUnimedPending + totalCrOpen;
+            const closingBalance = endSnapshot.isClosed
+                ? endSnapshot.free
+                : (endSnapshot.free + totalEntries - totalCpOpen);
+
+            freeEl.textContent = formatCurrency(todayMetrics.totalAvailable);
+            document.getElementById('cf-kpi-free-sub').textContent = `Provisões deduzidas: ${formatCurrency(pm.savedInStatement)}`;
+
+            document.getElementById('cf-kpi-provisions').textContent = formatCurrency(pm.savedInStatement);
+            document.getElementById('cf-kpi-provisions-due').textContent = `Devido calculado: ${formatCurrency(pm.totalDue)}`;
+            const cfProvSt = document.getElementById('cf-kpi-provisions-status');
+            if (Math.abs(pm.diff) < 0.01) {
+                cfProvSt.textContent = 'Completas (100% cobertas)';
+                cfProvSt.className = 'text-[11px] font-bold text-emerald-700 mt-1';
+            } else if (pm.diff > 0) {
+                cfProvSt.textContent = `Excedendo em ${formatCurrency(pm.diff)}`;
+                cfProvSt.className = 'text-[11px] font-bold text-sky-700 mt-1';
+            } else {
+                cfProvSt.textContent = `Faltando ${formatCurrency(Math.abs(pm.diff))}`;
+                cfProvSt.className = 'text-[11px] font-bold text-rose-600 mt-1';
+            }
+
+            document.getElementById('cf-kpi-unimed-pending').textContent = formatCurrency(totalEntries);
+            document.getElementById('cf-kpi-entries-sub').textContent = `Unimed: ${formatCurrency(totalUnimedPending)} + CR: ${formatCurrency(totalCrOpen)}`;
+            document.getElementById('cf-kpi-cp-open').textContent = formatCurrency(totalCpOpen);
+            document.getElementById('cf-kpi-cp-sub').textContent = `${totalCpCount} título(s) no período`;
+
+            document.getElementById('cf-kpi-final-title').textContent = endSnapshot.isClosed
+                ? `Saldo Fechado em ${closingDateBR}`
+                : `Saldo Previsto p/ ${closingDateBR}`;
             const finalEl = document.getElementById('cf-kpi-final-balance');
-            finalEl.textContent = formatCurrency(metrics.projectedEndOfMonthBalance);
-            finalEl.className = metrics.projectedEndOfMonthBalance < 0
+            finalEl.textContent = formatCurrency(closingBalance);
+            finalEl.className = closingBalance < 0
                 ? 'text-2xl font-extrabold text-rose-200 mt-1.5'
                 : 'text-2xl font-extrabold text-white mt-1.5';
+            document.getElementById('cf-kpi-final-sub').textContent = effectiveYMs.map(ym => shortMonthNames[ym]).join(', ');
 
-            const allCP = getCombinedPayablesWithPlanned();
-            const monthItems = [];
-            for (let i = 0; i < allCP.length; i++) {
-                const p = allCP[i];
-                if (p.status !== 'Pago' && isItemVisibleFast(p, sets) && (p.dueDate || '').startsWith(metrics.currentYearMonth)) {
-                    monthItems.push(p);
-                }
+            document.getElementById('cf-closing-title').textContent = endSnapshot.isClosed
+                ? `Fechamento de Caixa Consolidado — Posição em ${closingDateBR} (Mês Fechado)`
+                : `Fechamento de Caixa Previsto — Posição em ${closingDateBR}`;
+            document.getElementById('cf-closing-badge').textContent = `${effectiveYMs.length} mês(es): ${effectiveYMs.map(ym => shortMonthNames[ym]).join(', ')}`;
+
+            const bodyEl = document.getElementById('cf-closing-breakdown-body');
+            if (bodyEl) {
+                bodyEl.innerHTML = `
+                    <div onclick="openUnimedContractModal()" class="p-4 flex items-center justify-between bg-emerald-50/40 hover:bg-emerald-100/60 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-unihealth-greenDark group-hover:underline">Valor do Contrato Unimed (${effectiveYMs.length > 1 ? 'Período' : 'Competência'})</span>
+                                <span class="text-[10px] font-bold bg-emerald-100 text-unihealth-green px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Contrato 12m</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">Valor contratual bruto previsto para ${effectiveYMs.map(ym => shortMonthNames[ym]).join(', ')}</div>
+                        </div>
+                        <div class="text-base font-extrabold text-unihealth-greenDark">${formatCurrency(totalContractValue)}</div>
+                    </div>
+
+                    <div onclick="switchModule('reconciliation')" class="p-4 flex items-center justify-between bg-emerald-50/20 hover:bg-emerald-50/80 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">Valor Recebido pela Operadora (${effectiveYMs.length > 1 ? 'Período' : 'Competência'})</span>
+                                <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Conciliação</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">Repasses efetivamente recebidos na CC 0001234-3 no período selecionado</div>
+                        </div>
+                        <div class="text-base font-extrabold text-unihealth-green">${formatCurrency(totalUnimedReceived)}</div>
+                    </div>
+
+                    <div onclick="switchModule('reconciliation')" class="p-4 flex items-center justify-between bg-white hover:bg-slate-50 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">(+) ${endSnapshot.isClosed ? `Valor Disponível Bruto no Final de ${shortMonthNames[lastYM]}` : 'Valor Disponível Bruto Atual em Contas Bancárias'}</span>
+                                <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Conciliação</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">${endSnapshot.isClosed ? 'Saldo apurado no fechamento do extrato da competência' : 'Soma dos saldos atuais das 3 contas (CC 1234-3 + CC 1127-4 + CC 1133-9)'}</div>
+                        </div>
+                        <div class="text-base font-extrabold text-slate-800">${formatCurrency(endSnapshot.gross)}</div>
+                    </div>
+
+                    <div onclick="openProvisionsModal()" class="p-4 flex items-center justify-between bg-amber-50/40 hover:bg-amber-100/70 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-amber-900 group-hover:underline">(−) Provisões Guardadas (CC 0001133-9)</span>
+                                <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full group-hover:bg-amber-600 group-hover:text-white transition-all">Provisões 12m</span>
+                            </div>
+                            <div class="text-xs text-amber-700 mt-0.5">Recurso segregado de provisões trabalhistas</div>
+                        </div>
+                        <div class="text-base font-extrabold text-amber-800">- ${formatCurrency(endSnapshot.prov)}</div>
+                    </div>
+
+                    <div onclick="switchModule('reconciliation')" class="p-4 flex items-center justify-between bg-slate-50 hover:bg-slate-100 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">(=) Base Disponível Livre das Provisões</span>
+                                <span class="text-[10px] font-bold bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Conciliação</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">Total Disponível − Provisões Guardadas</div>
+                        </div>
+                        <div class="text-base font-extrabold text-slate-900">${formatCurrency(endSnapshot.free)}</div>
+                    </div>
+
+                    <div onclick="openUnimedContractModal()" class="p-4 flex items-center justify-between bg-white hover:bg-emerald-50/50 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">(+) Valor Pendente de Repasse pela Operadora (${effectiveYMs.length > 1 ? 'Período' : 'Mês'})</span>
+                                <span class="text-[10px] font-bold bg-emerald-50 text-unihealth-green px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Contrato 12m</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">Contrato − Pagos Operadora − Recebido no Extrato</div>
+                        </div>
+                        <div class="text-base font-extrabold text-unihealth-green">${formatCurrency(totalUnimedPending)}</div>
+                    </div>
+
+                    <div onclick="switchModule('receivables'); filterReceivablesByCard('all', 'Previsto');" class="p-4 flex items-center justify-between bg-white hover:bg-sky-50/60 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-sky-700 group-hover:underline">(+) Contas a Receber Previsto no Período (Cartões + Convênios)</span>
+                                <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full group-hover:bg-sky-700 group-hover:text-white transition-all">Contas a Receber</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">${totalCrCount} recebível(is) previsto(s) no período selecionado</div>
+                        </div>
+                        <div class="text-base font-extrabold text-sky-700">${formatCurrency(totalCrOpen)}</div>
+                    </div>
+
+                    <div onclick="switchModule('payables')" class="p-4 flex items-center justify-between bg-white hover:bg-rose-50/50 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-rose-700 group-hover:underline">(−) Total a Pagar no Período (CP + Previstos)</span>
+                                <span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full group-hover:bg-rose-600 group-hover:text-white transition-all">Contas a Pagar</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">${totalCpCount} título(s) em aberto (inclui ${formatCurrency(totalPlanned)} de pagamentos previstos)</div>
+                        </div>
+                        <div class="text-base font-extrabold text-rose-600">- ${formatCurrency(totalCpOpen)}</div>
+                    </div>
+
+                    <div onclick="openProjectedBalanceModal()" class="p-5 flex items-center justify-between bg-emerald-50 hover:bg-emerald-100/80 cursor-pointer transition-all group">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-base font-extrabold text-unihealth-greenDark group-hover:underline">(=) ${endSnapshot.isClosed ? `Saldo Total no Fechamento de ${closingDateBR}` : `Saldo Previsto para ${closingDateBR}`}</span>
+                                <span class="text-[10px] font-bold bg-emerald-200/80 text-unihealth-greenDark px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Memória</span>
+                            </div>
+                            <div class="text-xs text-emerald-800 mt-0.5">${endSnapshot.isClosed ? 'Saldo disponível livre das provisões apurado em conta no fechamento do mês' : '(Base Disponível Livre) + Pendente Unimed + Contas a Receber − Total a Pagar'}</div>
+                        </div>
+                        <div class="text-xl font-extrabold ${closingBalance < 0 ? 'text-rose-600' : 'text-unihealth-greenDark'}">${formatCurrency(closingBalance)}</div>
+                    </div>
+                `;
             }
-            monthItems.sort((a, b) => {
-                const da = a.dueDate || '';
-                const db = b.dueDate || '';
-                return da < db ? -1 : (da > db ? 1 : 0);
-            });
-            document.getElementById('cf-list-count').textContent = `${monthItems.length} título(s)`;
-            const tbody = document.getElementById('cf-tbody');
-            if (!tbody) return;
-            tbody.innerHTML = monthItems.slice(0, 100).map(item => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(item.dueDate)}</td>
-                    <td class="py-2 px-3 font-bold text-slate-800">${escapeHTML(item.supplier)}</td>
-                    <td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.isPlanned ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-600'}">${item.isPlanned ? 'Pagamento Previsto' : 'Protheus SE2'}</span></td>
-                    <td class="py-2 px-3 text-right font-extrabold text-rose-600">${formatCurrency(item.balance || item.originalAmount)}</td>
-                </tr>
-            `).join('') || `<tr><td colspan="4" class="py-6 text-center text-slate-400">Nenhum título em aberto para ${compLabel}.</td></tr>`;
         }
 
         // ---------------------------------------------------------
@@ -4075,12 +4337,24 @@
                     else if (fullText.includes('1133-9')) accountId = '0001133-9';
                     else if (fullText.includes('1127-4')) accountId = '0001127-4';
 
-                    const dispMatch = fullText.match(/Total Dispon[ií]vel\s*\(R\$\)[\s\S]{0,140}?([\d\.]+,\d{2})/i) ||
-                                      fullText.match(/03502\s*\|?\s*000(?:1234-3|1133-9|1127-4)\s+([\d\.]+,\d{2})/);
+                    const summaryHeaderMatch = fullText.match(/03502\s*\|?\s*000(1234-3|1133-9|1127-4)\s+([\d\.]+,\d{2})(?:\s+([\d\.]+,\d{2}))?(?:\s+([\d\.]+,\d{2}))?/);
+                    const dispMatch = summaryHeaderMatch ||
+                                      fullText.match(/Total Dispon[ií]vel\s*\(R\$\)[\s\S]{0,140}?([\d\.]+,\d{2})/i);
                     if (dispMatch) {
-                        const parsedTotalDisp = parseCurrencyBR(dispMatch[1]);
+                        const rawDispVal = summaryHeaderMatch ? summaryHeaderMatch[2] : dispMatch[1];
+                        const parsedTotalDisp = parseCurrencyBR(rawDispVal);
                         updatedBalances[accountId] = updatedBalances[accountId] || {};
                         updatedBalances[accountId].totalAvailable = parsedTotalDisp;
+
+                        if (summaryHeaderMatch && summaryHeaderMatch[3] && summaryHeaderMatch[4]) {
+                            updatedBalances[accountId].cdbBlocked = parseCurrencyBR(summaryHeaderMatch[3]);
+                        } else if (accountId === '0001133-9') {
+                            const invSemBaixaMatch = fullText.match(/Investimento sem Baixa autom[áa]tica[\s\S]{0,160}?03502\s*\|?\s*0001133-9\s+[\d\.]+,\d{2}\s+([\d\.]+,\d{2})/i);
+                            if (invSemBaixaMatch) {
+                                updatedBalances[accountId].cdbBlocked = parseCurrencyBR(invSemBaixaMatch[1]);
+                            }
+                        }
+
                         if (accountId === '0001234-3') {
                             updatedBalances[accountId].checkingBalance = 1.00;
                             updatedBalances[accountId].investFacil = Math.max(0, Number((parsedTotalDisp - 1.00).toFixed(2)));
@@ -4316,15 +4590,86 @@
             if (tail.length === 2) {
                 return { gross: Math.abs(tail[0]), fee: 0, net: tail[1] };
             }
-            const feeIdx = tail.findIndex(v => v <= 0);
-            const posVals = tail.filter(v => v > 0);
-            if (posVals.length >= 2) {
-                const gross = Math.max(posVals[0], posVals[1]);
-                const net = Math.min(posVals[0], posVals[1]);
-                const fee = feeIdx >= 0 ? tail[feeIdx] : Number((net - gross).toFixed(2));
+            const negatives = tail.filter(v => v < 0);
+            const nonNegatives = tail.filter(v => v >= 0);
+
+            if (nonNegatives.length === 1 && nonNegatives[0] === 0 && negatives.length === 2) {
+                const feeVal = Math.max(...negatives);
+                const netVal = Math.min(...negatives);
+                return { gross: 0, fee: feeVal, net: netVal };
+            }
+            if (nonNegatives.length >= 2) {
+                const gross = Math.max(nonNegatives[0], nonNegatives[1]);
+                const net = Math.min(nonNegatives[0], nonNegatives[1]);
+                const fee = negatives.length > 0 ? negatives[0] : Number((net - gross).toFixed(2));
                 return { gross, fee, net };
             }
             return { gross: Math.max(0, tail[0]), fee: tail[1], net: tail[2] };
+        }
+
+        function splitMergedCieloReceivablesLines(plainLines) {
+            const expanded = [];
+            for (const rawLine of plainLines) {
+                const line = String(rawLine || '').trim();
+                if (!line) continue;
+                const doubleDateMatch = line.match(/^(\d{2}\/\d{2}\/\d{4})\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{6,14})\s+(.+)$/);
+                if (doubleDateMatch) {
+                    const [, pay1, pay2, sale1, sale2, estab, rest] = doubleDateMatch;
+                    const moneyTokens = [...rest.matchAll(/-?R\$\s*[\d\.]+,\d{2}/g)];
+                    if (moneyTokens.length >= 6) {
+                        const splitAt = moneyTokens[2].index + moneyTokens[2][0].length;
+                        const part1Rest = rest.slice(0, splitAt).trim();
+                        const part2Rest = rest.slice(splitAt).trim();
+                        const tipoMatch = part1Rest.match(/^(Venda parcelada|Venda cr[eé]dito|Venda d[eé]bito)\s+(.+)$/i);
+                        const formaMatch = (tipoMatch ? tipoMatch[2] : part1Rest).match(/^(Cr[eé]dito parcelado loja \d{2}\/\d{2}|Cr[eé]dito [àa] vista|D[eé]bito [àa] vista|D[eé]bito pr[eé]-pago)\s+(.+)$/i);
+                        const brandMatch = (formaMatch ? formaMatch[2] : (tipoMatch ? tipoMatch[2] : part1Rest)).match(/^(Visa|Mastercard|Elo|American Express|Diners|Hipercard)\s+(.+)$/i);
+                        if (tipoMatch && formaMatch && brandMatch) {
+                            expanded.push(`${pay1} ${sale1} ${estab} ${tipoMatch[1]} ${formaMatch[1]} ${brandMatch[1]} ${brandMatch[2]} Pago`);
+                            expanded.push(`${pay2} ${sale2} ${estab} ${tipoMatch[1]} ${formaMatch[1]} ${brandMatch[1]} ${part2Rest}`);
+                            continue;
+                        }
+                    }
+                }
+                expanded.push(line);
+            }
+            return expanded;
+        }
+
+        function extractCieloPaymentMethodAndBrand(line) {
+            const brandMatch = line.match(/\b(Visa|Mastercard|Elo|American Express|Diners|Hipercard)\b/i);
+            const brand = brandMatch ? (brandMatch[1].toLowerCase() === 'american express' ? 'American Express' : brandMatch[1][0].toUpperCase() + brandMatch[1].slice(1).toLowerCase()) : 'Cielo';
+
+            const formaPatterns = [
+                /Cr[eé]dito parcelado loja \d{2}\/\d{2}/i,
+                /Cr[eé]dito parcelado adm \d{2}\/\d{2}/i,
+                /Cr[eé]dito [àa] vista/i,
+                /D[eé]bito pr[eé]-pago/i,
+                /D[eé]bito [àa] vista/i,
+                /Voucher/i,
+                /PIX/i
+            ];
+            let forma = '';
+            for (const rx of formaPatterns) {
+                const m = line.match(rx);
+                if (m) {
+                    forma = m[0].replace(/\s+/g, ' ').trim();
+                    break;
+                }
+            }
+            if (!forma) {
+                if (/Aluguel de m[aá]quina/i.test(line)) forma = 'Aluguel de máquina';
+                else if (/D[eé]bito/i.test(line)) forma = 'Débito à vista';
+                else forma = 'Crédito à vista';
+            }
+
+            const instMatch = forma.match(/\b(\d{2})\/(\d{2})\b/) || line.match(/\b(\d{2})\/(\d{2})\b/);
+            const instNum = instMatch ? parseInt(instMatch[1], 10) : 1;
+            const instTot = instMatch ? parseInt(instMatch[2], 10) : 1;
+            const instLabel = `${String(instNum).padStart(2, '0')}/${String(instTot).padStart(2, '0')}`;
+            const isDebit = /D[eé]bito/i.test(forma) || /Venda d[eé]bito/i.test(line);
+            const isFee = /Aluguel de m[aá]quina|Tarifa|Ajuste/i.test(line);
+
+            return { formaPagamento: forma, brand, instNum, instTot, instLabel, isDebit, isFee };
         }
 
         async function handleCieloFilesSelect(event) {
@@ -4337,7 +4682,8 @@
             for (const file of files) {
                 try {
                     const rowGroups = await extractTextFromPdfFile(file);
-                    const plainLines = rowGroups.map(g => g.map(it => it.str).join(' '));
+                    const rawPlainLines = rowGroups.map(g => g.map(it => it.str).join(' '));
+                    const plainLines = splitMergedCieloReceivablesLines(rawPlainLines);
                     const fullText = plainLines.join('\n');
 
                     const isReceivablesReport = /Receb[ií]veis Detalhado|Data de pagamento/i.test(fullText);
@@ -4345,6 +4691,7 @@
 
                     if (isReceivablesReport) {
                         for (const line of plainLines) {
+                            if (/^Data de pagamento\b|^Totalizador\b|^Filtros:/i.test(line)) continue;
                             const dateMatches = [...line.matchAll(/\b(\d{2}\/\d{2}\/\d{4})\b/g)];
                             if (dateMatches.length < 2) continue;
                             const payDateISO = normalizeDateISO(dateMatches[0][1]);
@@ -4352,26 +4699,26 @@
                             if (!payDateISO || !saleDateISO) continue;
 
                             const money = parseCieloMoneyTriplet(line);
-                            if (!money || money.net <= 0) continue;
+                            if (!money || (money.net === 0 && money.gross === 0)) continue;
 
-                            const isCredit = /Cr[eé]dito|Venda parcelada|Venda cr[eé]dito/i.test(line);
-                            const isDebit = /D[eé]bito|Venda d[eé]bito/i.test(line);
-                            if (!isCredit && !isDebit) continue;
-
-                            const brandMatch = line.match(/\b(Visa|Mastercard|Elo|American Express|Diners|Hipercard)\b/i);
-                            const brand = brandMatch ? brandMatch[1] : 'Cielo';
-                            const instMatch = line.match(/\b(\d{2})\/(\d{2})\b/);
-                            const instNum = instMatch ? parseInt(instMatch[1], 10) : 1;
-                            const instTot = instMatch ? parseInt(instMatch[2], 10) : 1;
+                            const tipoLancMatch = line.match(/\b(Venda parcelada|Venda cr[eé]dito|Venda d[eé]bito|Aluguel de m[aá]quina|Ajuste a d[eé]bito|Ajuste a cr[eé]dito)\b/i);
+                            const tipoLancamento = tipoLancMatch ? tipoLancMatch[1] : '';
+                            const meta = extractCieloPaymentMethodAndBrand(line);
 
                             receivablesPayments.push({
                                 payDate: payDateISO,
                                 saleDate: saleDateISO,
-                                origin: isDebit ? 'Cartão de Débito' : 'Cartão de Crédito',
-                                brand,
-                                instNum,
-                                instTot,
+                                tipoLancamento,
+                                formaPagamento: meta.formaPagamento,
+                                origin: meta.formaPagamento,
+                                categoryGroup: meta.isDebit ? 'Cartão de Débito' : 'Cartão de Crédito',
+                                brand: meta.brand,
+                                instNum: meta.instNum,
+                                instTot: meta.instTot,
+                                instLabel: meta.instLabel,
+                                isFee: meta.isFee,
                                 gross: money.gross,
+                                fee: money.fee,
                                 net: money.net
                             });
                         }
@@ -4435,11 +4782,14 @@
             pendingCieloParsed = { salesCreditInstallments, receivablesPayments };
             const totalSalesNet = salesCreditInstallments.reduce((s, x) => s + x.net, 0);
             const totalRecNet = receivablesPayments.reduce((s, x) => s + x.net, 0);
+            const futureProjectedCount = receivablesPayments.reduce((cnt, p) => cnt + Math.max(0, (p.instTot || 1) - (p.instNum || 1)), 0);
 
             document.getElementById('cielo-preview-summary').textContent =
-                `Leitura concluída: ${salesCreditInstallments.length} parcela(s) de crédito geradas (${formatCurrency(totalSalesNet)}) | ${receivablesPayments.length} recebimento(s) Cielo (Crédito + Débito) para baixa/histórico (${formatCurrency(totalRecNet)}).`;
+                `Leitura concluída: ${receivablesPayments.length} recebimento(s) Cielo (${formatCurrency(totalRecNet)})` +
+                (futureProjectedCount > 0 ? ` • +${futureProjectedCount} parcela(s) futura(s) a projetar` : '') +
+                (salesCreditInstallments.length > 0 ? ` | ${salesCreditInstallments.length} parcela(s) de vendas (${formatCurrency(totalSalesNet)})` : '');
             document.getElementById('cielo-preview-details').textContent =
-                `Vendas parceladas foram desdobradas automaticamente (01/0N, 02/0N...) a cada 30 dias e serão confrontadas com os recebíveis pagos da Cielo sem duplicar com o extrato da CC 0001127-4.`;
+                `Baixa automaticamente títulos já lançados anteriormente; quando não existir na base, lança e baixa imediatamente com Data Prevista = Data de pagamento, Origem = Forma de pagamento e Bandeira, gerando as parcelas seguintes a receber (mês a mês).`;
             document.getElementById('cielo-preview-box').classList.remove('hidden');
             document.getElementById('btn-confirm-cielo').disabled = (salesCreditInstallments.length === 0 && receivablesPayments.length === 0);
         }
@@ -4468,7 +4818,8 @@
                         saleDate: inst.saleDate,
                         expectedDate: inst.expectedDate,
                         origin: 'Cartão de Crédito',
-                        payerName: `Cielo ${inst.brand}`,
+                        categoryGroup: 'Cartão de Crédito',
+                        payerName: inst.brand,
                         brand: inst.brand,
                         installmentLabel: inst.instLabel,
                         instNum: inst.instNum,
@@ -4484,42 +4835,55 @@
             });
 
             let settledCount = 0;
-            let importedPaidCount = 0;
+            let createdAndSettledCount = 0;
+            let futureInstallmentsCreated = 0;
+            const recOccMap = {};
 
-            receivablesPayments.forEach((pay, idx) => {
-                const payOrigin = pay.origin || 'Cartão de Crédito';
-                const instLabel = `${String(pay.instNum).padStart(2, '0')}/${String(pay.instTot).padStart(2, '0')}`;
+            receivablesPayments.forEach((pay) => {
+                const instLabel = pay.instLabel || `${String(pay.instNum).padStart(2, '0')}/${String(pay.instTot).padStart(2, '0')}`;
+                const payOrigin = pay.formaPagamento || pay.origin || 'Crédito à vista';
+                const payCategoryGroup = pay.categoryGroup || (/D[eé]bito/i.test(payOrigin) ? 'Cartão de Débito' : 'Cartão de Crédito');
 
-                const match = payOrigin === 'Cartão de Crédito'
+                const match = !pay.isFee
                     ? (receivables.find(r =>
-                        r.origin === 'Cartão de Crédito' &&
                         r.status !== 'Recebido' &&
+                        (r.categoryGroup === payCategoryGroup || r.origin === payCategoryGroup || /Cr[eé]dito/i.test(r.origin || '')) &&
                         r.saleDate === pay.saleDate &&
                         r.installmentLabel === instLabel &&
-                        Math.abs(Number(r.grossAmount || r.amount) - pay.gross) <= 0.15
+                        Math.abs(Number(r.grossAmount || r.amount) - pay.gross) <= 0.25
                     ) || receivables.find(r =>
-                        r.origin === 'Cartão de Crédito' &&
                         r.status !== 'Recebido' &&
+                        (r.categoryGroup === payCategoryGroup || r.origin === payCategoryGroup || /Cr[eé]dito/i.test(r.origin || '')) &&
                         r.saleDate === pay.saleDate &&
-                        Math.abs(Number(r.amount) - pay.net) <= 0.15
+                        r.installmentLabel === instLabel &&
+                        Math.abs(Number(r.amount) - pay.net) <= 0.25
                     ))
                     : null;
 
                 if (match) {
                     match.status = 'Recebido';
                     match.expectedDate = pay.payDate;
+                    match.origin = payOrigin;
+                    match.categoryGroup = payCategoryGroup;
+                    match.payerName = pay.brand;
+                    match.brand = pay.brand;
+                    match.installmentLabel = instLabel;
                     match.amount = pay.net;
-                    match.notes = `${match.notes || ''} • Pago Cielo em ${formatDateBR(pay.payDate)}`.trim();
+                    match.notes = `Lanç. ${formatDateBR(pay.saleDate)} • ${pay.tipoLancamento || payOrigin} • Baixado em ${formatDateBR(pay.payDate)}`;
                     settledCount++;
                 } else {
-                    const recUid = `CIELO-REC-${payOrigin}-${pay.payDate}-${pay.saleDate}-${pay.brand}-${instLabel}-${pay.net.toFixed(2)}-${idx}`;
+                    const occBase = `${pay.payDate}|${pay.saleDate}|${payOrigin}|${pay.brand}|${instLabel}|${pay.net.toFixed(2)}`;
+                    recOccMap[occBase] = (recOccMap[occBase] || 0) + 1;
+                    const recUid = `CIELO-REC-${occBase}#${recOccMap[occBase]}`;
+
                     if (!existingIds.has(recUid)) {
                         receivables.push({
                             id: recUid,
                             saleDate: pay.saleDate,
                             expectedDate: pay.payDate,
                             origin: payOrigin,
-                            payerName: `Cielo ${pay.brand}`,
+                            categoryGroup: payCategoryGroup,
+                            payerName: pay.brand,
                             brand: pay.brand,
                             installmentLabel: instLabel,
                             instNum: pay.instNum,
@@ -4527,10 +4891,53 @@
                             grossAmount: pay.gross,
                             amount: pay.net,
                             status: 'Recebido',
-                            notes: `Recebido Cielo (${payOrigin === 'Cartão de Débito' ? 'Débito' : 'Venda'} ${formatDateBR(pay.saleDate)})`
+                            notes: `Lanç. ${formatDateBR(pay.saleDate)} • ${pay.tipoLancamento || payOrigin} (Bruto ${formatCurrency(pay.gross)})`
                         });
                         existingIds.add(recUid);
-                        importedPaidCount++;
+                        createdAndSettledCount++;
+                    }
+                }
+
+                // Se houver parcelas seguintes a receber (ex.: 01/03 -> gera 02/03 e 03/03), projeta mês a mês (+30 dias por parcela)
+                if (!pay.isFee && pay.instTot > 1 && pay.instNum < pay.instTot) {
+                    for (let nextInst = pay.instNum + 1; nextInst <= pay.instTot; nextInst++) {
+                        const monthsAhead = nextInst - pay.instNum;
+                        const nextExpectedDate = addDaysISO(pay.payDate, monthsAhead * 30);
+                        const nextInstLabel = `${String(nextInst).padStart(2, '0')}/${String(pay.instTot).padStart(2, '0')}`;
+                        const nextOrigin = payOrigin.replace(/\b\d{2}\/\d{2}\b/, nextInstLabel);
+
+                        const alreadyExists = receivables.some(r =>
+                            r.saleDate === pay.saleDate &&
+                            r.installmentLabel === nextInstLabel &&
+                            String(r.brand || r.payerName || '').toLowerCase() === String(pay.brand || '').toLowerCase() &&
+                            Math.abs(Number(r.grossAmount || r.amount) - pay.gross) <= 0.25
+                        );
+
+                        if (!alreadyExists) {
+                            const futBase = `CIELO-FUT-${pay.saleDate}|${pay.brand}|${nextInstLabel}|${pay.net.toFixed(2)}`;
+                            recOccMap[futBase] = (recOccMap[futBase] || 0) + 1;
+                            const futUid = `${futBase}#${recOccMap[futBase]}`;
+                            if (!existingIds.has(futUid)) {
+                                receivables.push({
+                                    id: futUid,
+                                    saleDate: pay.saleDate,
+                                    expectedDate: nextExpectedDate,
+                                    origin: nextOrigin,
+                                    categoryGroup: 'Cartão de Crédito',
+                                    payerName: pay.brand,
+                                    brand: pay.brand,
+                                    installmentLabel: nextInstLabel,
+                                    instNum: nextInst,
+                                    instTot: pay.instTot,
+                                    grossAmount: pay.gross,
+                                    amount: pay.net,
+                                    status: 'Previsto',
+                                    notes: `Parcela futura (${nextInstLabel}) • Venda ${formatDateBR(pay.saleDate)} (Bruto ${formatCurrency(pay.gross)})`
+                                });
+                                existingIds.add(futUid);
+                                futureInstallmentsCreated++;
+                            }
+                        }
                     }
                 }
             });
@@ -4538,7 +4945,7 @@
             closeCieloImportModal();
             renderAllViews();
             await persistAllState(true);
-            showToast(`Cielo processado: ${addedInstallments} parcela(s) gerada(s) e ${settledCount} baixada(s) sem duplicidade!`);
+            showToast(`Recebíveis Cielo: ${settledCount} baixado(s), ${createdAndSettledCount} lançado(s) e baixado(s), +${futureInstallmentsCreated} parcela(s) futura(s) projetada(s)!`);
         }
 
         function openEditBankPayerModal(txId) {
@@ -4701,6 +5108,14 @@
             showToast(`${validConvenios.length} convênio(s) a receber salvo(s) e integrado(s) às projeções!`);
         }
 
+        function isCreditCardReceivableItem(r) {
+            return r.categoryGroup === 'Cartão de Crédito' || r.origin === 'Cartão de Crédito' || /Cr[eé]dito/i.test(r.origin || '');
+        }
+
+        function isDebitCardReceivableItem(r) {
+            return r.categoryGroup === 'Cartão de Débito' || r.origin === 'Cartão de Débito' || /D[eé]bito/i.test(r.origin || '');
+        }
+
         function filterReceivablesByCard(origin, status) {
             document.getElementById('cr-filter-origin').value = origin;
             document.getElementById('cr-filter-status').value = status;
@@ -4740,7 +5155,14 @@
             const item = receivables.find(r => r.id === id);
             if (!item) return;
             document.getElementById('er-id').value = item.id;
-            document.getElementById('er-origin').value = item.origin || 'Cartão de Crédito';
+            const erOriginEl = document.getElementById('er-origin');
+            if (item.origin && ![...erOriginEl.options].some(o => o.value === item.origin)) {
+                const dynOpt = document.createElement('option');
+                dynOpt.value = item.origin;
+                dynOpt.textContent = item.origin;
+                erOriginEl.appendChild(dynOpt);
+            }
+            erOriginEl.value = item.origin || 'Cartão de Crédito';
             document.getElementById('er-status').value = item.status === 'Recebido' ? 'Recebido' : 'Previsto';
             document.getElementById('er-payer').value = item.payerName || '';
             document.getElementById('er-date').value = item.expectedDate || getTodayISODate();
@@ -4803,7 +5225,7 @@
             );
             const monthOpen = periodOpenItems.reduce((s, r) => s + Number(r.amount || 0), 0);
 
-            const creditOpenItems = receivables.filter(r => r.status !== 'Recebido' && r.origin === 'Cartão de Crédito');
+            const creditOpenItems = receivables.filter(r => r.status !== 'Recebido' && isCreditCardReceivableItem(r));
             const cardsTotalOpen = creditOpenItems.reduce((s, r) => s + Number(r.amount || 0), 0);
 
             const conveniosOpenItems = receivables.filter(r => r.status !== 'Recebido' && r.origin === 'Convênio');
@@ -4860,7 +5282,9 @@
             const filtered = receivables.filter(r => {
                 if (originFilter !== 'all') {
                     if (originFilter === 'PIX' && r.origin !== 'PIX' && r.origin !== 'Particular') return false;
-                    else if (originFilter !== 'PIX' && r.origin !== originFilter) return false;
+                    else if (originFilter === 'Cartão de Crédito' && !isCreditCardReceivableItem(r)) return false;
+                    else if (originFilter === 'Cartão de Débito' && !isDebitCardReceivableItem(r)) return false;
+                    else if (originFilter === 'Convênio' && r.origin !== 'Convênio') return false;
                 }
                 if (statusFilter !== 'all' && r.status !== statusFilter) return false;
                 if (qSearch) {
@@ -4896,8 +5320,8 @@
                     <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(r.expectedDate)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap">
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            r.origin === 'Cartão de Crédito' ? 'bg-sky-100 text-sky-700' :
-                            r.origin === 'Cartão de Débito' ? 'bg-teal-100 text-teal-700' :
+                            isCreditCardReceivableItem(r) ? 'bg-sky-100 text-sky-700' :
+                            isDebitCardReceivableItem(r) ? 'bg-teal-100 text-teal-700' :
                             (r.origin === 'PIX' || r.origin === 'Particular') ? 'bg-emerald-100 text-emerald-700' :
                             'bg-indigo-100 text-indigo-700'
                         }">
@@ -4907,7 +5331,7 @@
                     <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHTML(r.payerName)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${escapeHTML(r.installmentLabel || '1/1')}</td>
                     <td class="py-2.5 px-3 text-slate-500 truncate max-w-xs">${escapeHTML(r.notes || '-')}</td>
-                    <td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold text-unihealth-green">${formatCurrency(r.amount)}</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold ${Number(r.amount || 0) < 0 ? 'text-rose-600' : 'text-unihealth-green'}">${formatCurrency(r.amount)}</td>
                     <td class="py-2.5 px-3 text-center whitespace-nowrap">
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Recebido' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
                             ${escapeHTML(r.status)}
@@ -4952,14 +5376,14 @@
                 if (r.status !== 'Recebido' || !(r.expectedDate || '').startsWith(targetYM)) return;
                 if (r.bankTxId) {
                     seenBankIds.add(r.bankTxId);
-                    if (hasCieloMonthData && (r.origin === 'Cartão de Crédito' || r.origin === 'Cartão de Débito' || /CIELO/i.test(`${r.payerName || ''} ${r.notes || ''}`))) {
+                    if (hasCieloMonthData && (isCreditCardReceivableItem(r) || isDebitCardReceivableItem(r) || /CIELO/i.test(`${r.payerName || ''} ${r.notes || ''}`))) {
                         return;
                     }
                 }
                 let modality = 'Convênio';
                 if (r.origin === 'PIX' || r.origin === 'Particular') modality = 'PIX';
-                else if (r.origin === 'Cartão de Débito') modality = 'Cartão de Débito';
-                else if (r.origin === 'Cartão de Crédito') modality = 'Cartão de Crédito';
+                else if (isDebitCardReceivableItem(r)) modality = 'Cartão de Débito';
+                else if (isCreditCardReceivableItem(r)) modality = 'Cartão de Crédito';
 
                 items.push({
                     date: r.expectedDate,
@@ -5171,8 +5595,9 @@
                 }
             };
             BASE_ND_BUDGET_OPTIONS.forEach(addItem);
-            (customDebitNoteBudgets || []).forEach(addItem);
-            (debitNotes || []).forEach(n => addItem(n.budget));
+            (debitNotes || []).forEach(n => {
+                if (Number(n.amount || 0) !== 0) addItem(n.budget);
+            });
             if (extraBudget) addItem(extraBudget);
             return list;
         }
@@ -5241,6 +5666,20 @@
                 return typed;
             }
             return String(sel.value || '').trim().toUpperCase();
+        }
+
+        function pruneEmptyCustomDebitNoteBudgets() {
+            const activeBudgetTotals = new Map();
+            (debitNotes || []).forEach(n => {
+                const normB = String(n.budget || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
+                if (normB) {
+                    activeBudgetTotals.set(normB, (activeBudgetTotals.get(normB) || 0) + Number(n.amount || 0));
+                }
+            });
+            customDebitNoteBudgets = (customDebitNoteBudgets || []).filter(b => {
+                const normB = String(b || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
+                return Math.abs(activeBudgetTotals.get(normB) || 0) > 0.005;
+            });
         }
 
         function getCurrentSystemCompetenciaMMAAAA() {
@@ -5679,6 +6118,7 @@
                 });
             }
 
+            pruneEmptyCustomDebitNoteBudgets();
             closeDebitNoteEditModal();
             renderAllViews();
             await persistAllState(true);
@@ -5696,6 +6136,7 @@
 
         async function deleteDebitNote(noteId) {
             debitNotes = debitNotes.filter(n => n.id !== noteId);
+            pruneEmptyCustomDebitNoteBudgets();
             renderAllViews();
             await persistAllState(true);
             showToast('Nota de Débito excluída!');
@@ -6042,24 +6483,22 @@
         ];
 
         function getCustomAccountSettlementBudgetRows(allMonthsData) {
-            const totalsByLabel = new Map();
+            const activeTotalsByLabel = new Map();
             (allMonthsData || []).forEach(mData => {
                 if (mData && mData.customBudgetsMap) {
-                    Object.entries(mData.customBudgetsMap).forEach(([lbl, v]) => {
-                        const cleanLbl = String(lbl || '').replace(/\s+/g, ' ').trim().toUpperCase();
-                        if (!cleanLbl) return;
-                        totalsByLabel.set(cleanLbl, (totalsByLabel.get(cleanLbl) || 0) + Number(v || 0));
+                    Object.entries(mData.customBudgetsMap).forEach(([lbl, val]) => {
+                        if (lbl) {
+                            activeTotalsByLabel.set(lbl, (activeTotalsByLabel.get(lbl) || 0) + Number(val || 0));
+                        }
                     });
                 }
             });
-
-            // Mantém apenas linhas customizadas cuja soma total de Notas de Débito seja diferente de zero
-            customDebitNoteBudgets = Array.from(totalsByLabel.entries())
-                .filter(([, totalVal]) => Math.abs(totalVal) >= 0.005)
+            const validLabels = Array.from(activeTotalsByLabel.entries())
+                .filter(([, total]) => Math.abs(total) > 0.005)
                 .map(([lbl]) => lbl)
                 .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-            return customDebitNoteBudgets.map(lbl => ({
+            return validLabels.map(lbl => ({
                 key: `customBudget:${lbl}`,
                 label: `↳ ${lbl}`,
                 sign: '•',
