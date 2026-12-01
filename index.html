@@ -559,25 +559,46 @@
                                     <option value="Recebido">Recebido</option>
                                 </select>
                                 <input type="text" id="cr-filter-search" oninput="debouncedRenderReceivables()" placeholder="Buscar bandeira, convênio ou histórico..." class="px-3 py-2 text-xs border border-slate-200 rounded-xl w-56">
+                                <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl text-xs">
+                                    <span class="text-[10px] font-bold uppercase text-slate-500">Período Venda:</span>
+                                    <input type="date" id="cr-filter-date-start" onchange="resetReceivablesPageAndRender()" title="Data Inicial da Venda" class="px-2 py-0.5 text-xs border border-slate-200 rounded-lg bg-white">
+                                    <span class="text-slate-400 font-semibold">até</span>
+                                    <input type="date" id="cr-filter-date-end" onchange="resetReceivablesPageAndRender()" title="Data Final da Venda" class="px-2 py-0.5 text-xs border border-slate-200 rounded-lg bg-white">
+                                    <button type="button" onclick="clearReceivablesPeriodFilter()" title="Limpar período de venda" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 px-1">&times;</button>
+                                </div>
                             </div>
-                            <span id="cr-count-label" class="text-xs text-slate-500">0 recebível(is)</span>
+                            <div class="flex flex-wrap items-center gap-3 text-xs">
+                                <span id="cr-count-label" class="text-slate-500 font-medium">0 recebível(is)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Total Venda: <strong id="cr-total-sale-val" class="text-slate-900">R$ 0,00</strong></span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-unihealth-green font-bold">Total Parcela: <strong id="cr-total-installment-val" class="text-unihealth-greenDark">R$ 0,00</strong></span>
+                            </div>
                         </div>
 
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500">
-                                        <th class="py-3 px-3">Data Prevista</th>
-                                        <th class="py-3 px-3">Origem</th>
-                                        <th class="py-3 px-3">Convênio / Bandeira / Pagador</th>
-                                        <th class="py-3 px-3">Parcela</th>
-                                        <th class="py-3 px-3">Histórico / Observação</th>
-                                        <th class="py-3 px-3 text-right">Valor (R$)</th>
-                                        <th class="py-3 px-3 text-center">Status</th>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500 select-none">
+                                        <th onclick="toggleReceivableSort('saleDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Data da Venda <span id="cr-sort-ind-saleDate"></span></th>
+                                        <th onclick="toggleReceivableSort('expectedDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Data Prevista <span id="cr-sort-ind-expectedDate">▲</span></th>
+                                        <th onclick="toggleReceivableSort('origin')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Origem <span id="cr-sort-ind-origin"></span></th>
+                                        <th onclick="toggleReceivableSort('payerName')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Convênio / Bandeira / Pagador <span id="cr-sort-ind-payerName"></span></th>
+                                        <th onclick="toggleReceivableSort('installmentLabel')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Parcela <span id="cr-sort-ind-installmentLabel"></span></th>
+                                        <th onclick="toggleReceivableSort('notes')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Histórico / Observação <span id="cr-sort-ind-notes"></span></th>
+                                        <th onclick="toggleReceivableSort('saleTotalAmount')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green whitespace-nowrap">Valor Venda <span id="cr-sort-ind-saleTotalAmount"></span></th>
+                                        <th onclick="toggleReceivableSort('amount')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green whitespace-nowrap">Valor Parcela <span id="cr-sort-ind-amount"></span></th>
+                                        <th onclick="toggleReceivableSort('status')" class="py-3 px-3 text-center cursor-pointer hover:text-unihealth-green whitespace-nowrap">Status <span id="cr-sort-ind-status"></span></th>
                                         <th class="py-3 px-3 text-center">Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody id="cr-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+                                <tfoot id="cr-tfoot" class="bg-slate-100/90 border-t-2 border-slate-200 text-xs font-extrabold text-slate-800">
+                                    <tr>
+                                        <td colspan="6" class="py-2.5 px-3 text-right uppercase text-[10px] tracking-wider text-slate-600">Totais dos Lançamentos Exibidos:</td>
+                                        <td id="cr-tfoot-sale-total" class="py-2.5 px-3 text-right whitespace-nowrap text-slate-800">R$ 0,00</td>
+                                        <td id="cr-tfoot-installment-total" class="py-2.5 px-3 text-right whitespace-nowrap text-unihealth-green">R$ 0,00</td>
+                                        <td colspan="2"></td>
+                                    </tr>
+                                </tfoot>
                             </table>
                         </div>
                         <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
@@ -1692,6 +1713,16 @@
             return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
         }
 
+        function addMonthsSameDayISO(isoDate, monthsToAdd) {
+            const [y, m, d] = (isoDate || getTodayISODate()).split('-').map(Number);
+            const targetMonthZero = (m - 1) + monthsToAdd;
+            const targetYear = y + Math.floor(targetMonthZero / 12);
+            const targetMonth = ((targetMonthZero % 12) + 12) % 12;
+            const lastDayOfTargetMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+            const clampedDay = Math.min(d, lastDayOfTargetMonth);
+            return `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+        }
+
         function getLastDayOfCurrentMonthISO() {
             const [yStr, mStr] = getTodayISODate().split('-');
             const y = parseInt(yStr, 10);
@@ -1890,6 +1921,7 @@
         let currentBankPage = 1;
         let currentCrPage = 1;
         let payableSort = { key: 'dueDate', dir: 'asc' };
+        let receivableSort = { key: 'expectedDate', dir: 'asc' };
         let pendingProtheusParsed = null;
         let pendingBankParsed = null;
         let pendingCieloParsed = null;
@@ -4726,7 +4758,6 @@
                         for (const line of plainLines) {
                             if (/N[ãa]o aprovada/i.test(line)) continue;
                             if (!/Aprovada/i.test(line)) continue;
-                            if (!/Cr[eé]dito/i.test(line)) continue;
 
                             const dateMatch = line.match(/\b(\d{2}\/\d{2}\/\d{4})\b/);
                             if (!dateMatch) continue;
@@ -4737,16 +4768,20 @@
                             const money = parseCieloMoneyTriplet(line);
                             if (!money || money.net <= 0) continue;
 
-                            const brandMatch = line.match(/\b(Visa|Mastercard|Elo|American Express|Diners|Hipercard)\b/i);
-                            const brand = brandMatch ? brandMatch[1] : 'Cielo';
+                            const meta = extractCieloPaymentMethodAndBrand(line);
+                            const isDebitSale = meta.isDebit;
+                            const isCreditSale = !isDebitSale && /Cr[eé]dito/i.test(meta.formaPagamento || line);
+                            if (!isDebitSale && !isCreditSale) continue;
 
                             let totalParcelas = 1;
-                            const parcForma = line.match(/parcelado\s+loja\s+(\d{2})x/i);
-                            if (parcForma) {
-                                totalParcelas = Math.max(1, parseInt(parcForma[1], 10));
-                            } else {
-                                const colParc = line.match(/\b(0[2-9]|1[0-9]|2[0-4])\b\s+(?:Visa|Mastercard|Elo|American|Diners|Hipercard|R\$|-R\$)/i);
-                                if (colParc) totalParcelas = parseInt(colParc[1], 10);
+                            if (isCreditSale) {
+                                const parcForma = line.match(/parcelado\s+(?:loja|adm)\s+(\d{2})x/i);
+                                if (parcForma) {
+                                    totalParcelas = Math.max(1, parseInt(parcForma[1], 10));
+                                } else {
+                                    const colParc = line.match(/\b(0[2-9]|1[0-9]|2[0-4])\b\s+(?:Visa|Mastercard|Elo|American|Diners|Hipercard|R\$|-R\$)/i);
+                                    if (colParc) totalParcelas = parseInt(colParc[1], 10);
+                                }
                             }
 
                             const baseGross = Math.floor((money.gross / totalParcelas) * 100) / 100;
@@ -4755,7 +4790,9 @@
                             const remNet = Number((money.net - baseNet * totalParcelas).toFixed(2));
 
                             for (let p = 1; p <= totalParcelas; p++) {
-                                const expectedDate = addDaysISO(saleDateISO, p * 30);
+                                const expectedDate = isDebitSale
+                                    ? addDaysISO(saleDateISO, 1)
+                                    : addMonthsSameDayISO(saleDateISO, p);
                                 const instGross = p === 1 ? Number((baseGross + remGross).toFixed(2)) : baseGross;
                                 const instNet = p === 1 ? Number((baseNet + remNet).toFixed(2)) : baseNet;
                                 const instLabel = `${String(p).padStart(2, '0')}/${String(totalParcelas).padStart(2, '0')}`;
@@ -4764,7 +4801,9 @@
                                     saleDate: saleDateISO,
                                     saleTime,
                                     expectedDate,
-                                    brand,
+                                    origin: meta.formaPagamento,
+                                    categoryGroup: isDebitSale ? 'Cartão de Débito' : 'Cartão de Crédito',
+                                    brand: meta.brand,
                                     instNum: p,
                                     instTot: totalParcelas,
                                     instLabel,
@@ -4785,11 +4824,11 @@
             const futureProjectedCount = receivablesPayments.reduce((cnt, p) => cnt + Math.max(0, (p.instTot || 1) - (p.instNum || 1)), 0);
 
             document.getElementById('cielo-preview-summary').textContent =
-                `Leitura concluída: ${receivablesPayments.length} recebimento(s) Cielo (${formatCurrency(totalRecNet)})` +
-                (futureProjectedCount > 0 ? ` • +${futureProjectedCount} parcela(s) futura(s) a projetar` : '') +
-                (salesCreditInstallments.length > 0 ? ` | ${salesCreditInstallments.length} parcela(s) de vendas (${formatCurrency(totalSalesNet)})` : '');
+                `Leitura concluída: ${salesCreditInstallments.length} lançamento(s) de vendas (${formatCurrency(totalSalesNet)})` +
+                (receivablesPayments.length > 0 ? ` | ${receivablesPayments.length} recebimento(s) Cielo (${formatCurrency(totalRecNet)})` : '') +
+                (futureProjectedCount > 0 ? ` • +${futureProjectedCount} parcela(s) futura(s)` : '');
             document.getElementById('cielo-preview-details').textContent =
-                `Baixa automaticamente títulos já lançados anteriormente; quando não existir na base, lança e baixa imediatamente com Data Prevista = Data de pagamento, Origem = Forma de pagamento e Bandeira, gerando as parcelas seguintes a receber (mês a mês).`;
+                `Vendas no débito e crédito à vista geram 1 lançamento integral; crédito parcelado divide o valor líquido em N parcelas com vencimento no mesmo dia dos meses consecutivos.`;
             document.getElementById('cielo-preview-box').classList.remove('hidden');
             document.getElementById('btn-confirm-cielo').disabled = (salesCreditInstallments.length === 0 && receivablesPayments.length === 0);
         }
@@ -4809,7 +4848,10 @@
             let addedInstallments = 0;
 
             salesCreditInstallments.forEach(inst => {
-                const occKey = `${inst.saleDate}|${inst.saleTime}|${inst.brand}|${inst.instLabel}|${inst.gross.toFixed(2)}`;
+                const saleOrigin = inst.origin || (inst.categoryGroup === 'Cartão de Débito' ? 'Débito à vista' : 'Crédito à vista');
+                const saleCatGroup = inst.categoryGroup || (/D[eé]bito/i.test(saleOrigin) ? 'Cartão de Débito' : 'Cartão de Crédito');
+                const totalSaleNet = Number((inst.totalSaleNet || (inst.net * (inst.instTot || 1))).toFixed(2));
+                const occKey = `${inst.saleDate}|${inst.saleTime}|${saleOrigin}|${inst.brand}|${inst.instLabel}|${inst.gross.toFixed(2)}`;
                 saleOccMap[occKey] = (saleOccMap[occKey] || 0) + 1;
                 const uid = `CIELO-SALE-${occKey}-${saleOccMap[occKey]}`;
                 if (!existingIds.has(uid)) {
@@ -4817,17 +4859,18 @@
                         id: uid,
                         saleDate: inst.saleDate,
                         expectedDate: inst.expectedDate,
-                        origin: 'Cartão de Crédito',
-                        categoryGroup: 'Cartão de Crédito',
+                        origin: saleOrigin,
+                        categoryGroup: saleCatGroup,
                         payerName: inst.brand,
                         brand: inst.brand,
                         installmentLabel: inst.instLabel,
                         instNum: inst.instNum,
                         instTot: inst.instTot,
                         grossAmount: inst.gross,
+                        saleTotalAmount: totalSaleNet,
                         amount: inst.net,
                         status: 'Previsto',
-                        notes: `Venda Crédito ${formatDateBR(inst.saleDate)} ${inst.saleTime} (Bruto ${formatCurrency(inst.gross)})`
+                        notes: `Venda ${saleOrigin} • ${formatDateBR(inst.saleDate)} ${inst.saleTime} (Bruto ${formatCurrency(inst.gross)})`
                     });
                     existingIds.add(uid);
                     addedInstallments++;
@@ -4889,6 +4932,7 @@
                             instNum: pay.instNum,
                             instTot: pay.instTot,
                             grossAmount: pay.gross,
+                            saleTotalAmount: Number((pay.net * (pay.instTot || 1)).toFixed(2)),
                             amount: pay.net,
                             status: 'Recebido',
                             notes: `Lanç. ${formatDateBR(pay.saleDate)} • ${pay.tipoLancamento || payOrigin} (Bruto ${formatCurrency(pay.gross)})`
@@ -4930,6 +4974,7 @@
                                     instNum: nextInst,
                                     instTot: pay.instTot,
                                     grossAmount: pay.gross,
+                                    saleTotalAmount: Number((pay.net * (pay.instTot || 1)).toFixed(2)),
                                     amount: pay.net,
                                     status: 'Previsto',
                                     notes: `Parcela futura (${nextInstLabel}) • Venda ${formatDateBR(pay.saleDate)} (Bruto ${formatCurrency(pay.gross)})`
@@ -5133,6 +5178,45 @@
             renderReceivablesModule();
         }
 
+        function clearReceivablesPeriodFilter() {
+            const sEl = document.getElementById('cr-filter-date-start');
+            const eEl = document.getElementById('cr-filter-date-end');
+            if (sEl) sEl.value = '';
+            if (eEl) eEl.value = '';
+            resetReceivablesPageAndRender();
+        }
+
+        function toggleReceivableSort(key) {
+            if (receivableSort.key === key) {
+                receivableSort.dir = receivableSort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                receivableSort.key = key;
+                receivableSort.dir = (key === 'amount' || key === 'saleTotalAmount') ? 'desc' : 'asc';
+            }
+            ['saleDate', 'expectedDate', 'origin', 'payerName', 'installmentLabel', 'notes', 'saleTotalAmount', 'amount', 'status'].forEach(k => {
+                const el = document.getElementById(`cr-sort-ind-${k}`);
+                if (el) el.textContent = receivableSort.key === k ? (receivableSort.dir === 'asc' ? '▲' : '▼') : '';
+            });
+            renderReceivablesModule();
+        }
+
+        function getReceivableSaleAmount(r) {
+            if (r.saleTotalAmount !== undefined && r.saleTotalAmount !== null && !isNaN(Number(r.saleTotalAmount))) {
+                return Number(r.saleTotalAmount);
+            }
+            const instTot = Number(r.instTot || 1);
+            return Number((Number(r.amount || 0) * (instTot > 1 ? instTot : 1)).toFixed(2));
+        }
+
+        function isFirstInstallmentReceivable(r) {
+            if (r.instNum !== undefined && r.instNum !== null) {
+                return Number(r.instNum) === 1;
+            }
+            const lbl = String(r.installmentLabel || '1/1').trim();
+            const m = lbl.match(/^(\d+)\s*\//);
+            return m ? parseInt(m[1], 10) === 1 : true;
+        }
+
         let crSearchTimer = null;
         function debouncedRenderReceivables() {
             clearTimeout(crSearchTimer);
@@ -5278,6 +5362,8 @@
             const originFilter = document.getElementById('cr-filter-origin')?.value || 'all';
             const statusFilter = document.getElementById('cr-filter-status')?.value || 'all';
             const qSearch = (document.getElementById('cr-filter-search')?.value || '').trim().toLowerCase();
+            const dateStartFilter = document.getElementById('cr-filter-date-start')?.value || '';
+            const dateEndFilter = document.getElementById('cr-filter-date-end')?.value || '';
 
             const filtered = receivables.filter(r => {
                 if (originFilter !== 'all') {
@@ -5287,12 +5373,44 @@
                     else if (originFilter === 'Convênio' && r.origin !== 'Convênio') return false;
                 }
                 if (statusFilter !== 'all' && r.status !== statusFilter) return false;
+                const saleDateStr = (r.saleDate || '').slice(0, 10);
+                if (dateStartFilter && (!saleDateStr || saleDateStr < dateStartFilter)) return false;
+                if (dateEndFilter && (!saleDateStr || saleDateStr > dateEndFilter)) return false;
                 if (qSearch) {
-                    const hay = `${r.payerName || ''} ${r.notes || ''} ${r.origin || ''} ${r.installmentLabel || ''}`.toLowerCase();
+                    const hay = `${r.payerName || ''} ${r.notes || ''} ${r.origin || ''} ${r.installmentLabel || ''} ${formatDateBR(r.saleDate)} ${formatDateBR(r.expectedDate)}`.toLowerCase();
                     if (!hay.includes(qSearch)) return false;
                 }
                 return true;
-            }).sort((a, b) => (a.expectedDate || '').localeCompare(b.expectedDate || ''));
+            });
+
+            const totalFilteredSaleVal = filtered.reduce((s, r) => s + (isFirstInstallmentReceivable(r) ? getReceivableSaleAmount(r) : 0), 0);
+            const totalFilteredInstallmentVal = filtered.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+            const topSaleEl = document.getElementById('cr-total-sale-val');
+            if (topSaleEl) topSaleEl.textContent = formatCurrency(totalFilteredSaleVal);
+            const topInstEl = document.getElementById('cr-total-installment-val');
+            if (topInstEl) topInstEl.textContent = formatCurrency(totalFilteredInstallmentVal);
+            const footSaleEl = document.getElementById('cr-tfoot-sale-total');
+            if (footSaleEl) footSaleEl.textContent = formatCurrency(totalFilteredSaleVal);
+            const footInstEl = document.getElementById('cr-tfoot-installment-total');
+            if (footInstEl) footInstEl.textContent = formatCurrency(totalFilteredInstallmentVal);
+
+            const rDirMult = receivableSort.dir === 'asc' ? 1 : -1;
+            const rKey = receivableSort.key || 'expectedDate';
+            filtered.sort((a, b) => {
+                if (rKey === 'amount') {
+                    return (Number(a.amount || 0) - Number(b.amount || 0)) * rDirMult;
+                }
+                if (rKey === 'saleTotalAmount') {
+                    return (getReceivableSaleAmount(a) - getReceivableSaleAmount(b)) * rDirMult;
+                }
+                if (rKey === 'saleDate' || rKey === 'expectedDate') {
+                    const va = String(a[rKey] || '');
+                    const vb = String(b[rKey] || '');
+                    return va.localeCompare(vb) * rDirMult;
+                }
+                return String(a[rKey] || '').localeCompare(String(b[rKey] || ''), 'pt-BR', { numeric: true }) * rDirMult;
+            });
 
             document.getElementById('cr-count-label').textContent = `${filtered.length} recebível(is)`;
             const tbody = document.getElementById('cr-tbody');
@@ -5311,12 +5429,15 @@
             if (nextCrBtn) nextCrBtn.disabled = currentCrPage >= totalCrPages;
 
             if (pageCr.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Nenhum recebível encontrado para os filtros atuais.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">Nenhum recebível encontrado para os filtros atuais.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = pageCr.map(r => `
+            tbody.innerHTML = pageCr.map(r => {
+                const saleTotalVal = getReceivableSaleAmount(r);
+                return `
                 <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${formatDateBR(r.saleDate)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(r.expectedDate)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap">
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -5331,6 +5452,7 @@
                     <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHTML(r.payerName)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${escapeHTML(r.installmentLabel || '1/1')}</td>
                     <td class="py-2.5 px-3 text-slate-500 truncate max-w-xs">${escapeHTML(r.notes || '-')}</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap font-semibold text-slate-600">${formatCurrency(saleTotalVal)}</td>
                     <td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold ${Number(r.amount || 0) < 0 ? 'text-rose-600' : 'text-unihealth-green'}">${formatCurrency(r.amount)}</td>
                     <td class="py-2.5 px-3 text-center whitespace-nowrap">
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Recebido' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
@@ -5352,7 +5474,8 @@
                         </div>
                     </td>
                 </tr>
-            `).join('');
+            `;
+            }).join('');
         }
 
         // ---------------------------------------------------------
@@ -5595,9 +5718,8 @@
                 }
             };
             BASE_ND_BUDGET_OPTIONS.forEach(addItem);
-            (debitNotes || []).forEach(n => {
-                if (Number(n.amount || 0) !== 0) addItem(n.budget);
-            });
+            (customDebitNoteBudgets || []).forEach(addItem);
+            (debitNotes || []).forEach(n => addItem(n.budget));
             if (extraBudget) addItem(extraBudget);
             return list;
         }
@@ -5666,20 +5788,6 @@
                 return typed;
             }
             return String(sel.value || '').trim().toUpperCase();
-        }
-
-        function pruneEmptyCustomDebitNoteBudgets() {
-            const activeBudgetTotals = new Map();
-            (debitNotes || []).forEach(n => {
-                const normB = String(n.budget || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
-                if (normB) {
-                    activeBudgetTotals.set(normB, (activeBudgetTotals.get(normB) || 0) + Number(n.amount || 0));
-                }
-            });
-            customDebitNoteBudgets = (customDebitNoteBudgets || []).filter(b => {
-                const normB = String(b || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
-                return Math.abs(activeBudgetTotals.get(normB) || 0) > 0.005;
-            });
         }
 
         function getCurrentSystemCompetenciaMMAAAA() {
@@ -6118,7 +6226,6 @@
                 });
             }
 
-            pruneEmptyCustomDebitNoteBudgets();
             closeDebitNoteEditModal();
             renderAllViews();
             await persistAllState(true);
@@ -6136,7 +6243,6 @@
 
         async function deleteDebitNote(noteId) {
             debitNotes = debitNotes.filter(n => n.id !== noteId);
-            pruneEmptyCustomDebitNoteBudgets();
             renderAllViews();
             await persistAllState(true);
             showToast('Nota de Débito excluída!');
