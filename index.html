@@ -485,21 +485,28 @@
                             <button onclick="openCieloImportModal()" class="px-4 py-2 bg-unihealth-green hover:bg-unihealth-greenMid text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition-all">
                                 <span>Importar Cielo (Vendas / Recebíveis .PDF)</span>
                             </button>
+                            <button onclick="openCrSpreadsheetModal()" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-unihealth-green border border-emerald-200 text-xs font-bold rounded-xl transition-all">
+                                Importar Contas a Receber (.XLSX)
+                            </button>
                             <button onclick="openConveniosModal()" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold rounded-xl transition-all">
                                 + Lançar Convênios
                             </button>
                             <button onclick="openBankPdfModal()" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold rounded-xl transition-all">
                                 Importar Movimentação CC 0001127-4
                             </button>
+                            <button type="button" onclick="openClearReceivablesModal()" title="Apagar apenas os lançamentos de Contas a Receber no banco e no Drive" class="px-2.5 py-2 text-[11px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 rounded-xl transition-all">
+                                Limpar CR
+                            </button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <!-- 4 Cards de Resumo do Contas a Receber -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div onclick="filterReceivablesByCard('all', 'Previsto')" class="bg-white p-4 rounded-2xl border border-emerald-200 hover:border-unihealth-green cursor-pointer shadow-sm transition-all">
                             <span id="cr-kpi-month-title" class="text-[11px] font-bold uppercase text-unihealth-green">A Receber no Mês Corrente</span>
                             <p id="cr-kpi-month-open" class="text-xl font-extrabold text-slate-800 mt-1.5">R$ 0,00</p>
-                            <div class="flex items-center justify-between gap-1 mt-1" onclick="event.stopPropagation()">
-                                <span id="cr-kpi-month-sub" class="text-[10px] text-slate-500">Convênios + Cartão Mês</span>
+                            <div class="flex items-center justify-between gap-2 mt-1" onclick="event.stopPropagation()">
+                                <span id="cr-kpi-month-sub" class="text-[11px] text-slate-500">0 título(s) no período</span>
                                 <label class="flex items-center gap-1 text-[10px] font-semibold text-slate-600">
                                     <span>Até:</span>
                                     <input type="date" id="cr-cutoff-date" onchange="renderReceivablesModule()" class="px-1.5 py-0.5 text-[10px] border border-slate-200 rounded bg-slate-50">
@@ -509,40 +516,71 @@
 
                         <div onclick="filterReceivablesByCard('Cartão de Crédito', 'Previsto')" class="bg-white p-4 rounded-2xl border border-sky-200 hover:border-sky-500 cursor-pointer shadow-sm transition-all">
                             <span class="text-[11px] font-bold uppercase text-sky-700">Cartão de Crédito</span>
-                            <p id="cr-kpi-cards-future" class="text-xl font-extrabold text-sky-800 mt-1.5">R$ 0,00</p>
-                            <p id="cr-kpi-cards-sub" class="text-[11px] text-slate-500 mt-0.5">Total vendas crédito a receber</p>
+                            <p id="cr-kpi-cards-future" class="text-xl font-extrabold text-sky-900 mt-1.5">R$ 0,00</p>
+                            <p id="cr-kpi-cards-sub" class="text-[11px] text-slate-500 mt-0.5">0 parcela(s) de crédito em aberto</p>
                         </div>
 
                         <div onclick="openConveniosModal()" class="bg-white p-4 rounded-2xl border border-indigo-200 hover:border-indigo-500 cursor-pointer shadow-sm transition-all group">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase text-indigo-700">Convênios</span>
-                                <span class="text-[10px] font-bold bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded-full group-hover:bg-indigo-700 group-hover:text-white transition-all">+ Lançar</span>
+                                <span class="text-[11px] font-bold uppercase text-indigo-700">Convênios &amp; Particular</span>
+                                <span class="text-[10px] font-bold bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded-full group-hover:bg-indigo-600 group-hover:text-white transition-all">+ Lançar</span>
                             </div>
-                            <p id="cr-kpi-convenios-open" class="text-xl font-extrabold text-indigo-800 mt-1.5">R$ 0,00</p>
-                            <p id="cr-kpi-convenios-sub" class="text-[11px] text-slate-500 mt-0.5">Previsão manual de convênios</p>
+                            <p id="cr-kpi-convenios-open" class="text-xl font-extrabold text-indigo-900 mt-1.5">R$ 0,00</p>
+                            <p id="cr-kpi-convenios-sub" class="text-[11px] text-slate-500 mt-0.5">0 título(s) previsto(s)</p>
                         </div>
 
-                        <div onclick="openReceivedMonthBreakdownModal()" class="bg-white p-4 rounded-2xl border border-emerald-300 hover:border-unihealth-green cursor-pointer shadow-sm transition-all group">
+                        <div onclick="openReceivedMonthBreakdownModal()" class="bg-gradient-to-br from-emerald-50 to-white p-4 rounded-2xl border border-emerald-200 hover:border-unihealth-green cursor-pointer shadow-sm transition-all group">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase text-unihealth-green">Recebidos no Mês Corrente</span>
-                                <span class="text-[10px] font-bold bg-emerald-50 text-unihealth-green px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Demonstrativo</span>
+                                <span class="text-[11px] font-bold uppercase text-emerald-700">Recebidos no Mês Corrente</span>
+                                <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Demonstrativo</span>
                             </div>
                             <p id="cr-kpi-received-month" class="text-xl font-extrabold text-unihealth-green mt-1.5">R$ 0,00</p>
-                            <p id="cr-kpi-received-sub" class="text-[10px] text-slate-500 mt-0.5 truncate">PIX • Débito • Crédito • Convênios</p>
+                            <p id="cr-kpi-received-sub" class="text-[10px] text-slate-500 mt-0.5">PIX: R$ 0,00 • Déb: R$ 0,00 • Créd: R$ 0,00 • Conv: R$ 0,00</p>
                         </div>
                     </div>
 
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h3 class="text-xs font-extrabold uppercase text-slate-700">Fluxo Futuro de Recebimentos — Cartão de Crédito (30 em 30 Dias)</h3>
-                                <p class="text-[11px] text-slate-500">Parcelas geradas a partir das vendas no crédito e baixadas automaticamente pelos recebíveis Cielo</p>
+                    <!-- Quadro Resumo Extratos Cielo + Fluxo Futuro de Recebimentos -->
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-stretch">
+                        <div class="bg-white p-4 rounded-2xl border border-sky-200 shadow-sm flex flex-col justify-between space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-xs font-extrabold uppercase text-sky-800">Resumo Extratos Cielo</h3>
+                                    <p class="text-[11px] text-slate-500">Consolidado das operações de cartão (Vendas e Recebíveis)</p>
+                                </div>
+                                <span id="cr-cielo-total-count" class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">0 lanç.</span>
                             </div>
-                            <span id="cr-card-schedule-total" class="text-xs font-extrabold text-sky-700">Total a Receber Crédito: R$ 0,00</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-100">
+                                    <span class="text-[10px] font-bold uppercase text-sky-700">Crédito a Receber</span>
+                                    <p id="cr-cielo-credit-open" class="text-sm font-extrabold text-sky-900 mt-0.5">R$ 0,00</p>
+                                    <span id="cr-cielo-credit-open-cnt" class="text-[10px] text-slate-500">0 parcela(s)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-100">
+                                    <span class="text-[10px] font-bold uppercase text-teal-700">Débito a Receber</span>
+                                    <p id="cr-cielo-debit-open" class="text-sm font-extrabold text-teal-900 mt-0.5">R$ 0,00</p>
+                                    <span id="cr-cielo-debit-open-cnt" class="text-[10px] text-slate-500">0 lançamento(s)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <span class="text-[10px] font-bold uppercase text-slate-600">Total Geral Cielo</span>
+                                    <p id="cr-cielo-grand-total" class="text-sm font-extrabold text-slate-800 mt-0.5">R$ 0,00</p>
+                                    <span class="text-[10px] text-slate-500">Previsto + Recebido</span>
+                                </div>
+                            </div>
                         </div>
-                        <div id="cr-card-months-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-xs font-extrabold uppercase text-slate-700">Fluxo Futuro de Recebimentos — Cartão de Crédito (30 em 30 dias)</h3>
+                                    <p class="text-[11px] text-slate-500">Parcelas geradas a partir das vendas no crédito e baixadas automaticamente pelos recebíveis Cielo</p>
+                                </div>
+                                <span id="cr-card-schedule-total" class="text-xs font-extrabold text-sky-800">Total a Receber Crédito: R$ 0,00</span>
+                            </div>
+                            <div id="cr-card-months-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                        </div>
                     </div>
 
+                    <!-- Filtros e Tabela Completa do Contas a Receber -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2">
@@ -550,27 +588,31 @@
                                     <option value="all">Todas as Origens</option>
                                     <option value="Cartão de Crédito">Cartão de Crédito</option>
                                     <option value="Cartão de Débito">Cartão de Débito</option>
+                                    <option value="Particular">Particular (01.01.16)</option>
+                                    <option value="Convênio">Convênios (01.01.17)</option>
                                     <option value="PIX">PIX</option>
-                                    <option value="Convênio">Convênios</option>
                                 </select>
                                 <select id="cr-filter-status" onchange="resetReceivablesPageAndRender()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">
                                     <option value="all">Todos os Status</option>
-                                    <option value="Previsto">Previsto (A Receber)</option>
-                                    <option value="Recebido">Recebido</option>
+                                    <option value="Previsto">Previsto (Em Aberto)</option>
+                                    <option value="Recebido">Recebido (Baixado)</option>
                                 </select>
-                                <input type="text" id="cr-filter-search" oninput="debouncedRenderReceivables()" placeholder="Buscar bandeira, convênio ou histórico..." class="px-3 py-2 text-xs border border-slate-200 rounded-xl w-56">
+                                <input type="text" id="cr-filter-search" oninput="debouncedRenderReceivables()" placeholder="Buscar bandeira, convênio ou histórico..." class="px-3 py-2 text-xs border border-slate-200 rounded-xl w-52">
                                 <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl text-xs">
                                     <span class="text-[10px] font-bold uppercase text-slate-500">Período Venda:</span>
-                                    <input type="date" id="cr-filter-date-start" onchange="resetReceivablesPageAndRender()" title="Data Inicial da Venda" class="px-2 py-0.5 text-xs border border-slate-200 rounded-lg bg-white">
-                                    <span class="text-slate-400 font-semibold">até</span>
-                                    <input type="date" id="cr-filter-date-end" onchange="resetReceivablesPageAndRender()" title="Data Final da Venda" class="px-2 py-0.5 text-xs border border-slate-200 rounded-lg bg-white">
-                                    <button type="button" onclick="clearReceivablesPeriodFilter()" title="Limpar período de venda" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 px-1">&times;</button>
+                                    <input type="date" id="cr-filter-date-start" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-slate-200 rounded bg-white">
+                                    <span class="text-slate-400">até</span>
+                                    <input type="date" id="cr-filter-date-end" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-slate-200 rounded bg-white">
+                                    <button type="button" onclick="clearReceivablesPeriodFilter()" title="Limpar datas" class="text-slate-400 hover:text-rose-600 font-bold px-1">&times;</button>
                                 </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-3 text-xs">
-                                <span id="cr-count-label" class="text-slate-500 font-medium">0 recebível(is)</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Total Venda: <strong id="cr-total-sale-val" class="text-slate-900">R$ 0,00</strong></span>
-                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-unihealth-green font-bold">Total Parcela: <strong id="cr-total-installment-val" class="text-unihealth-greenDark">R$ 0,00</strong></span>
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span id="cr-count-label" class="text-slate-500 font-semibold">0 recebível(is)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Total Venda: <strong id="cr-total-sale-val">R$ 0,00</strong></span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-unihealth-greenDark font-bold">Total Parcela: <strong id="cr-total-installment-val">R$ 0,00</strong></span>
+                                <button type="button" onclick="exportFilteredReceivablesXLS()" title="Baixar lista filtrada em Excel (.XLSX)" class="p-1.5 rounded-lg bg-emerald-50 hover:bg-unihealth-green text-unihealth-green hover:text-white border border-emerald-200 transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                </button>
                             </div>
                         </div>
 
@@ -587,13 +629,13 @@
                                         <th onclick="toggleReceivableSort('saleTotalAmount')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green whitespace-nowrap">Valor Venda <span id="cr-sort-ind-saleTotalAmount"></span></th>
                                         <th onclick="toggleReceivableSort('amount')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green whitespace-nowrap">Valor Parcela <span id="cr-sort-ind-amount"></span></th>
                                         <th onclick="toggleReceivableSort('status')" class="py-3 px-3 text-center cursor-pointer hover:text-unihealth-green whitespace-nowrap">Status <span id="cr-sort-ind-status"></span></th>
-                                        <th class="py-3 px-3 text-center">Ações</th>
+                                        <th class="py-3 px-3 text-center whitespace-nowrap">Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody id="cr-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
-                                <tfoot id="cr-tfoot" class="bg-slate-100/90 border-t-2 border-slate-200 text-xs font-extrabold text-slate-800">
-                                    <tr>
-                                        <td colspan="6" class="py-2.5 px-3 text-right uppercase text-[10px] tracking-wider text-slate-600">Totais dos Lançamentos Exibidos:</td>
+                                <tfoot>
+                                    <tr class="bg-slate-50 border-t-2 border-slate-200 text-xs font-extrabold text-slate-800">
+                                        <td colspan="6" class="py-2.5 px-3 text-right uppercase text-[11px] text-slate-500">Totais dos Lançamentos Exibidos:</td>
                                         <td id="cr-tfoot-sale-total" class="py-2.5 px-3 text-right whitespace-nowrap text-slate-800">R$ 0,00</td>
                                         <td id="cr-tfoot-installment-total" class="py-2.5 px-3 text-right whitespace-nowrap text-unihealth-green">R$ 0,00</td>
                                         <td colspan="2"></td>
@@ -601,6 +643,7 @@
                                 </tfoot>
                             </table>
                         </div>
+
                         <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
                             <span id="cr-pagination-info">Página 1 de 1</span>
                             <div class="flex items-center gap-2">
@@ -612,22 +655,36 @@
                 </section>
 
                 <!-- ================================================= -->
-                <!-- MÓDULO 4: FLUXO DE CAIXA (LIVRE DAS PROVISÕES)    -->
+                <!-- MÓDULO 4: FLUXO DE CAIXA PROJETADO                -->
                 <!-- ================================================= -->
                 <section id="view-cashflow" class="hidden space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                        <div onclick="switchModule('reconciliation')" class="bg-white p-4 rounded-2xl border border-slate-200 hover:border-unihealth-green cursor-pointer shadow-sm transition-all group">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-sm font-extrabold text-slate-800">Fluxo de Caixa Projetado — ICDS / Hospital Unihealth GV</h2>
+                                <p class="text-xs text-slate-500">Selecione um mês (clique simples), arraste entre meses ou use Ctrl + clique para acumular períodos</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="setCashFlowMonthsPreset('current')" class="px-3 py-1.5 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-unihealth-green border border-emerald-200 rounded-xl">Mês Corrente</button>
+                                <button type="button" onclick="setCashFlowMonthsPreset('all')" class="px-3 py-1.5 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Todos (Jan–Dez)</button>
+                            </div>
+                        </div>
+                        <div id="cf-months-filter-pills" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+                        <div onclick="switchModule('reconciliation')" class="bg-white p-4 rounded-2xl border border-emerald-200 hover:border-unihealth-green cursor-pointer shadow-sm transition-all group">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase text-slate-500">Saldo Bancário Livre (Hoje)</span>
-                                <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Conciliação</span>
+                                <span id="cf-kpi-free-title" class="text-[11px] font-bold uppercase text-unihealth-green">Saldo Bancário Livre (Hoje)</span>
+                                <span class="text-[10px] font-bold bg-emerald-50 text-unihealth-green px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Conciliação</span>
                             </div>
                             <p id="cf-kpi-free-available" class="text-xl font-extrabold text-slate-800 mt-1.5">R$ 0,00</p>
-                            <p id="cf-kpi-free-sub" class="text-[11px] text-amber-700 mt-0.5">Provisões deduzidas: R$ 0,00</p>
+                            <p id="cf-kpi-free-sub" class="text-[11px] text-slate-500 mt-0.5">Provisões deduzidas: R$ 0,00</p>
                         </div>
 
                         <div onclick="openProvisionsModal()" class="bg-white p-4 rounded-2xl border border-amber-200 hover:border-amber-500 cursor-pointer shadow-sm transition-all group">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase text-amber-800">Provisões Guardadas</span>
+                                <span id="cf-kpi-prov-title" class="text-[11px] font-bold uppercase text-amber-800">Provisões Guardadas</span>
                                 <span class="text-[10px] font-bold bg-amber-50 text-amber-800 px-2 py-0.5 rounded-full group-hover:bg-amber-600 group-hover:text-white transition-all">Editar 12m</span>
                             </div>
                             <p id="cf-kpi-provisions" class="text-xl font-extrabold text-slate-800 mt-1.5">R$ 0,00</p>
@@ -635,47 +692,31 @@
                             <p id="cf-kpi-provisions-status" class="text-[11px] font-bold text-emerald-700 mt-1">Completas</p>
                         </div>
 
-                        <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
-                            <span class="text-[11px] font-bold uppercase text-unihealth-green">(+) Entradas Previstas (Período)</span>
-                            <p id="cf-kpi-unimed-pending" class="text-xl font-extrabold text-unihealth-green mt-1.5">R$ 0,00</p>
+                        <div class="bg-white p-4 rounded-2xl border border-sky-200 shadow-sm">
+                            <span id="cf-kpi-entries-title" class="text-[11px] font-bold uppercase text-sky-700">(+) Entradas Previstas (Período)</span>
+                            <p id="cf-kpi-unimed-pending" class="text-xl font-extrabold text-sky-900 mt-1.5">R$ 0,00</p>
                             <p id="cf-kpi-entries-sub" class="text-[11px] text-slate-500 mt-0.5">Unimed + Contas a Receber</p>
                         </div>
 
                         <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
-                            <span class="text-[11px] font-bold uppercase text-rose-600">(−) Compromissos CP + Prev.</span>
+                            <span id="cf-kpi-cp-title" class="text-[11px] font-bold uppercase text-rose-600">(−) Compromissos CP + Prev.</span>
                             <p id="cf-kpi-cp-open" class="text-xl font-extrabold text-rose-600 mt-1.5">R$ 0,00</p>
-                            <p id="cf-kpi-cp-sub" class="text-[11px] text-slate-500 mt-0.5">0 título(s) no período</p>
+                            <p id="cf-kpi-cp-sub" class="text-[11px] text-slate-500 mt-0.5">0 título(s) em aberto no período</p>
                         </div>
 
-                        <div onclick="openProjectedBalanceModal()" class="bg-[#013A19] text-white p-4 rounded-2xl shadow-sm cursor-pointer hover:opacity-95 transition-all">
-                            <span id="cf-kpi-final-title" class="text-[11px] font-bold uppercase text-emerald-300">Saldo Previsto p/ Fechamento</span>
+                        <div onclick="openProjectedBalanceModal()" class="bg-[#013A19] text-white p-4 rounded-2xl shadow-sm cursor-pointer hover:bg-unihealth-green transition-all">
+                            <span id="cf-kpi-final-title" class="text-[11px] font-bold uppercase text-emerald-300">Saldo Previsto</span>
                             <p id="cf-kpi-final-balance" class="text-2xl font-extrabold text-white mt-1.5">R$ 0,00</p>
-                            <p id="cf-kpi-final-sub" class="text-[11px] text-emerald-200 mt-0.5">Fechamento do período selecionado</p>
+                            <p id="cf-kpi-final-sub" class="text-[11px] text-emerald-200 mt-0.5">Competência selecionada</p>
                         </div>
                     </div>
 
-                    <!-- Seletor de Meses e Demonstrativo de Fechamento de Caixa -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="px-5 py-3.5 bg-[#013A19] text-white flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h3 id="cf-closing-title" class="text-sm font-extrabold">Demonstrativo de Fechamento de Caixa</h3>
-                                <p id="cf-closing-subtitle" class="text-[11px] text-emerald-200">Composição consolidada por competência selecionada (meses fechados usam saldo final do extrato; mês corrente/futuros usam saldo atual)</p>
-                            </div>
-                            <span id="cf-closing-badge" class="text-[11px] font-bold bg-white/10 text-emerald-100 px-3 py-1 rounded-full">1 mês selecionado</span>
+                            <span id="cf-closing-title" class="text-sm font-extrabold">Fechamento de Caixa Previsto</span>
+                            <span id="cf-closing-badge" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-emerald-100">Competência</span>
                         </div>
-
-                        <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-1.5 select-none">
-                                <span class="text-[10px] font-bold uppercase text-slate-500 mr-1">Selecionar Meses <span class="font-normal lowercase text-slate-400">(clique = 1 mês • arraste ou Ctrl+clique = vários)</span>:</span>
-                                <div id="cf-months-filter-pills" class="flex flex-wrap items-center gap-1"></div>
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="setCashFlowMonthsPreset('current')" class="px-2.5 py-1 text-[10px] font-bold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-lg">Mês Corrente</button>
-                                <button type="button" onclick="setCashFlowMonthsPreset('all')" class="px-2.5 py-1 text-[10px] font-bold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-lg">Todos (Jan–Dez)</button>
-                            </div>
-                        </div>
-
-                        <div id="cf-closing-breakdown-body" class="divide-y divide-slate-100 text-sm"></div>
+                        <div id="cf-closing-breakdown-body" class="divide-y divide-slate-100"></div>
                     </div>
                 </section>
 
@@ -685,22 +726,22 @@
                 <section id="view-debit-notes" class="hidden space-y-4">
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-sm font-extrabold text-slate-800">Notas de Débito — Pagamentos Diretos da Operadora</h2>
-                            <p class="text-xs text-slate-500">Duplique o mês anterior por competência ou fornecedor ("+"), ajuste o valor e valide para o encontro de contas</p>
+                            <h2 class="text-sm font-extrabold text-slate-800">Notas de Débito — Pagamentos Diretos da Operadora Unimed</h2>
+                            <p class="text-xs text-slate-500">Importação de planilha, duplicação de competência anterior e validação integrada ao Encontro de Contas</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="openNewCompetenciaDebitNotesModal()" class="px-3.5 py-2 bg-violet-700 hover:bg-violet-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all">
-                                + Nova Competência
-                            </button>
-                            <button type="button" onclick="openNewDebitNoteModal()" class="px-3.5 py-2 bg-unihealth-green hover:bg-unihealth-greenMid text-white text-xs font-bold rounded-xl shadow-sm transition-all">
-                                + Nova Nota
-                            </button>
-                            <label class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition-all">
-                                <span>Importar Planilha (.XLSX / .CSV)</span>
+                            <label class="px-4 py-2 bg-unihealth-green hover:bg-unihealth-greenMid text-white text-xs font-bold rounded-xl shadow-sm cursor-pointer transition-all">
+                                <span>Importar Planilha ND (.XLSX / .CSV)</span>
                                 <input type="file" accept=".xlsx,.xls,.csv" onchange="handleDebitNotesFileImport(event)" class="hidden">
                             </label>
-                            <button type="button" onclick="exportDebitNotesExcel()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl transition-all">
-                                Exportar lançamentos
+                            <button type="button" onclick="openNewDebitNoteModal()" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-unihealth-green border border-emerald-200 text-xs font-bold rounded-xl transition-all">
+                                + Nova Nota de Débito
+                            </button>
+                            <button type="button" onclick="openNewCompetenciaDebitNotesModal()" class="px-3.5 py-2 bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 text-xs font-bold rounded-xl transition-all">
+                                Gerar Nova Competência
+                            </button>
+                            <button type="button" onclick="exportDebitNotesExcel()" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl">
+                                Exportar Excel
                             </button>
                         </div>
                     </div>
@@ -1544,33 +1585,51 @@
         </div>
     </div>
 
-    <!-- MODAL 12: CONFIGURAÇÃO GOOGLE DRIVE (APPS SCRIPT — PROTEGIDO POR SENHA) -->
-    <div id="gdrive-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                <div>
-                    <h3 class="text-sm font-extrabold text-slate-800">Sincronização Google Drive (Apps Script)</h3>
-                    <p class="text-[11px] text-slate-500">Alteração restrita mediante senha administrativa</p>
-                </div>
-                <button onclick="closeGDriveModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
+    <!-- MODAL 11B: LIMPEZA APENAS DO CONTAS A RECEBER -->
+    <div id="clear-receivables-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-rose-50 border-b border-rose-100 flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-rose-800">Limpar Lançamentos — Contas a Receber</h3>
+                <button onclick="closeClearReceivablesModal()" class="text-rose-400 hover:text-rose-600 text-lg font-bold">&times;</button>
             </div>
             <div class="p-5 space-y-3 text-xs">
-                <div>
-                    <label class="block font-bold text-slate-600 mb-1">URL do Web App (DB_Unihealth)</label>
-                    <div class="flex gap-2">
-                        <input type="url" id="gdrive-url-input" class="flex-1 px-3 py-2 border border-slate-200 rounded-xl font-mono text-[11px]">
-                        <button type="button" onclick="copyCurrentGDriveUrl()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl shrink-0">Copiar URL</button>
-                    </div>
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-600 mb-1">Senha Administrativa</label>
-                    <input type="password" id="gdrive-admin-password" placeholder="Informe a senha administrativa para alterar" class="w-full px-3 py-2 border border-slate-200 rounded-xl">
-                    <p id="gdrive-auth-error" class="hidden text-rose-600 font-semibold mt-1">Senha administrativa incorreta. Alteração bloqueada.</p>
-                </div>
+                <p class="text-slate-600">Esta ação apagará <strong>apenas os lançamentos do Contas a Receber</strong> no armazenamento local e no servidor (Google Drive), mantendo intactos o Contas a Pagar, Extratos Bancários, Notas de Débito e Encontro de Contas.</p>
+                <p id="clear-cr-count-info" class="font-bold text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-200"></p>
                 <div class="pt-2 flex justify-end gap-2">
-                    <button onclick="closeGDriveModal()" class="px-4 py-2 font-semibold text-slate-600 rounded-xl">Fechar</button>
-                    <button onclick="saveGDriveUrlAndSync()" class="px-4 py-2 font-bold text-white bg-unihealth-green rounded-xl">Validar Senha e Salvar</button>
+                    <button onclick="closeClearReceivablesModal()" class="px-4 py-2 font-semibold text-slate-600 rounded-xl">Cancelar</button>
+                    <button onclick="confirmClearAllReceivables()" class="px-4 py-2 font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl">Apagar Contas a Receber</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 11C: IMPORTAR PLANILHA CONTAS A RECEBER (.XLSX / .CSV — NATUREZAS 01.01.16 E 01.01.17) -->
+    <div id="cr-spreadsheet-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-[#013A19] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-sm font-extrabold">Importar Planilha de Contas a Receber (.XLSX / .XLS / .CSV)</h3>
+                    <p class="text-[11px] text-emerald-200">Importa exclusivamente Natureza <strong>01.01.16 (Particular)</strong> e <strong>01.01.17 (Convênios)</strong></p>
+                </div>
+                <button onclick="closeCrSpreadsheetModal()" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="border-2 border-dashed border-emerald-300 rounded-2xl p-6 text-center hover:border-unihealth-green transition-all bg-emerald-50/20">
+                    <input type="file" id="cr-spreadsheet-input" accept=".xlsx,.xls,.csv" onchange="handleCrSpreadsheetFileSelect(event)" class="hidden">
+                    <label for="cr-spreadsheet-input" class="cursor-pointer space-y-2 block">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-unihealth-green flex items-center justify-center mx-auto font-bold">+</div>
+                        <p class="text-xs font-bold text-slate-700">Clique para selecionar a planilha de Contas a Receber (.XLSX / .XLS / .CSV)</p>
+                        <p class="text-[11px] text-slate-500">Extrai apenas o nome do cliente, limpa o sufixo "P" do histórico e soma Vencidos + A Vencer</p>
+                    </label>
+                </div>
+                <div id="cr-spreadsheet-preview" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs space-y-1">
+                    <p id="cr-spreadsheet-summary" class="font-bold text-unihealth-greenDark"></p>
+                    <p id="cr-spreadsheet-details" class="text-[11px] text-emerald-800"></p>
+                </div>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+                <button onclick="closeCrSpreadsheetModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 rounded-xl">Cancelar</button>
+                <button id="btn-confirm-cr-spreadsheet" onclick="confirmCrSpreadsheetImport()" disabled class="px-4 py-2 text-xs font-bold text-white bg-unihealth-green rounded-xl disabled:opacity-40">Confirmar Importação e Salvar no Drive</button>
             </div>
         </div>
     </div>
@@ -1898,6 +1957,7 @@
         var debitNoteSort = { key: 'competencia', dir: 'asc' };
         var customDebitNoteBudgets = [];
         var accountSettlementSchedule = {};
+        var monthlyAccountSnapshots = {};
         var esVisibleMonths = {
             '2026-01': true, '2026-02': true, '2026-03': true, '2026-04': true,
             '2026-05': true, '2026-06': true, '2026-07': true, '2026-08': true,
@@ -1925,6 +1985,7 @@
         let pendingProtheusParsed = null;
         let pendingBankParsed = null;
         let pendingCieloParsed = null;
+        let pendingCrSpreadsheetParsed = null;
         let deletingPayableId = null;
 
         // ---------------------------------------------------------
@@ -2025,6 +2086,7 @@
                     payablesSettings,
                     bankAccounts,
                     bankTransactions,
+                    monthlyAccountSnapshots,
                     unimedContractSchedule,
                     provisionsSchedule,
                     plannedPayments,
@@ -2088,6 +2150,10 @@
                             bankTransactions = remoteData.bankTransactions.map(t => t.accountId === 'OPERACIONAL' ? { ...t, accountId: '0001127-4' } : t);
                             batch.push(['bank_transactions', bankTransactions]);
                         }
+                        if (remoteData.monthlyAccountSnapshots && typeof remoteData.monthlyAccountSnapshots === 'object') {
+                            monthlyAccountSnapshots = { ...monthlyAccountSnapshots, ...remoteData.monthlyAccountSnapshots };
+                            batch.push(['monthly_account_snapshots', monthlyAccountSnapshots]);
+                        }
                         if (remoteData.unimedContractSchedule && typeof remoteData.unimedContractSchedule === 'object') {
                             unimedContractSchedule = { ...unimedContractSchedule, ...remoteData.unimedContractSchedule };
                             batch.push(['unimed_contract_schedule', unimedContractSchedule]);
@@ -2139,6 +2205,7 @@
                 ['payables_settings', payablesSettings],
                 ['bank_accounts', bankAccounts],
                 ['bank_transactions', bankTransactions],
+                ['monthly_account_snapshots', monthlyAccountSnapshots],
                 ['unimed_contract_schedule', unimedContractSchedule],
                 ['provisions_schedule', provisionsSchedule],
                 ['planned_payments', plannedPayments],
@@ -2155,7 +2222,7 @@
 
         async function initCloudSync() {
             const [
-                savedPayables, savedSettings, savedAccounts, savedBankTx,
+                savedPayables, savedSettings, savedAccounts, savedBankTx, savedMonthlySnapshots,
                 savedUnimedSchedule, savedProvisions, savedPlanned,
                 savedReceivables, savedDebitNotes, savedCustomBudgets, savedSettlement
             ] = await Promise.all([
@@ -2163,6 +2230,7 @@
                 loadFromIndexedDB('payables_settings'),
                 loadFromIndexedDB('bank_accounts'),
                 loadFromIndexedDB('bank_transactions'),
+                loadFromIndexedDB('monthly_account_snapshots'),
                 loadFromIndexedDB('unimed_contract_schedule'),
                 loadFromIndexedDB('provisions_schedule'),
                 loadFromIndexedDB('planned_payments'),
@@ -2186,6 +2254,9 @@
             }
             if (Array.isArray(savedBankTx) && savedBankTx.length > 0) {
                 bankTransactions = savedBankTx.map(t => t.accountId === 'OPERACIONAL' ? { ...t, accountId: '0001127-4' } : t);
+            }
+            if (savedMonthlySnapshots && typeof savedMonthlySnapshots === 'object') {
+                monthlyAccountSnapshots = { ...monthlyAccountSnapshots, ...savedMonthlySnapshots };
             }
             if (savedUnimedSchedule && typeof savedUnimedSchedule === 'object') {
                 unimedContractSchedule = { ...unimedContractSchedule, ...savedUnimedSchedule };
@@ -3294,13 +3365,22 @@
             return { ym, contractValue, operatorPaid, isAutoFromND: ndTotals.allNotesTotal > 0, netExpected, receivedBank, pendingReceipt, txCount: txs.length };
         }
 
-        function getProvisionsMetrics() {
-            const acc3 = (bankAccounts && bankAccounts['0001133-9']) || { totalAvailable: 0, cdbBlocked: 0 };
-            const savedInStatement = Number(acc3.totalAvailable || 0) + Number(acc3.cdbBlocked || 0);
+        function getProvisionsMetrics(targetYM = null) {
+            const currYM = getTodayISODate().slice(0, 7);
+            const effectiveYM = targetYM || currYM;
+            const endSnap = getEndOfMonthBankAvailable(effectiveYM);
+            const savedInStatement = endSnap.prov;
+
             let totalDue = Number(provisionsSchedule.previousYearBalance || 0);
-            Object.values(provisionsSchedule.months || {}).forEach(v => { totalDue += Number(v || 0); });
+            const sortedMonths = Object.keys(provisionsSchedule.months || {}).sort();
+            for (let i = 0; i < sortedMonths.length; i++) {
+                const mKey = sortedMonths[i];
+                if (effectiveYM >= currYM || mKey <= effectiveYM) {
+                    totalDue += Number(provisionsSchedule.months[mKey] || 0);
+                }
+            }
             const diff = savedInStatement - totalDue;
-            return { savedInStatement, totalDue, diff };
+            return { savedInStatement, totalDue, diff, isHistorical: effectiveYM < currYM };
         }
 
         function getTreasuryProjectionMetrics() {
@@ -3852,6 +3932,10 @@
 
             const lastDayOfYM = `${ym}-31`;
             const calcAccEnd = (accId, fallback) => {
+                const snap = monthlyAccountSnapshots && monthlyAccountSnapshots[ym] && monthlyAccountSnapshots[ym][accId];
+                if (snap && snap.totalAvailable !== undefined) {
+                    return Number(snap.totalAvailable || 0);
+                }
                 const afterTxs = (bankTransactions || []).filter(t => t.accountId === accId && (t.date || '') > lastDayOfYM);
                 const netAfter = afterTxs.reduce((s, t) => s + Number(t.credit || 0) - Number(t.debit || 0), 0);
                 return Math.max(0, Number((fallback - netAfter).toFixed(2)));
@@ -3859,8 +3943,20 @@
 
             const end1 = calcAccEnd('0001234-3', Number(acc1.totalAvailable || 0));
             const end2 = calcAccEnd('0001127-4', Number(acc2.totalAvailable || 0));
-            const end3Disp = calcAccEnd('0001133-9', Number(acc3.totalAvailable || 0));
-            const endProv = end3Disp + Number(acc3.cdbBlocked || 0);
+
+            const snap3 = monthlyAccountSnapshots && monthlyAccountSnapshots[ym] && monthlyAccountSnapshots[ym]['0001133-9'];
+            let endProv = 0;
+            if (snap3 && snap3.totalAvailable !== undefined) {
+                const snapCdb = snap3.cdbBlocked !== undefined ? Number(snap3.cdbBlocked || 0) : Number(acc3.cdbBlocked || 0);
+                endProv = Number(snap3.totalAvailable || 0) + snapCdb;
+            } else {
+                const end3Disp = calcAccEnd('0001133-9', Number(acc3.totalAvailable || 0));
+                const provTxsUpToYM = (bankTransactions || []).filter(t => t.accountId === '0001133-9' && (t.date || '') <= lastDayOfYM);
+                const netProvContrib = provTxsUpToYM.reduce((s, t) => s + Number(t.credit || 0) - Number(t.debit || 0), 0);
+                const baselineProv = Number(provisionsSchedule.previousYearBalance || 0) + netProvContrib;
+                endProv = end3Disp > 10 ? (end3Disp + Number(acc3.cdbBlocked || 0)) : Math.max(0, baselineProv);
+            }
+
             const endFree = end1 + end2;
             return { gross: endFree + endProv, free: endFree, prov: endProv, isClosed: true };
         }
@@ -3891,26 +3987,27 @@
                 }).join('');
             }
 
+            const currYM = getTodayISODate().slice(0, 7);
             const selectedYMs = UNIMED_12_MONTHS.map(m => m.ym).filter(ym => !!cfSelectedMonths[ym]);
-            const effectiveYMs = selectedYMs.length > 0 ? selectedYMs : [getTodayISODate().slice(0, 7)];
+            const effectiveYMs = selectedYMs.length > 0 ? selectedYMs : [currYM];
             const lastYM = effectiveYMs[effectiveYMs.length - 1];
             const [ly, lm] = lastYM.split('-');
             const lastDayNum = new Date(parseInt(ly, 10), parseInt(lm, 10), 0).getDate();
             const closingDateBR = `${String(lastDayNum).padStart(2, '0')}/${lm}/${ly}`;
 
-            const todayMetrics = getTreasuryProjectionMetrics();
-            const pm = getProvisionsMetrics();
+            const pm = getProvisionsMetrics(lastYM);
             const sets = buildSettingsSets();
             const allCP = getCombinedPayablesWithPlanned();
 
             const endSnapshot = getEndOfMonthBankAvailable(lastYM);
+            const isPastPeriod = endSnapshot.isClosed;
 
             let totalContractValue = 0;
             let totalUnimedReceived = 0;
             let totalUnimedPending = 0;
-            let totalCrOpen = 0;
+            let totalCrAmount = 0;
             let totalCrCount = 0;
-            let totalCpOpen = 0;
+            let totalCpAmount = 0;
             let totalCpCount = 0;
             let totalPlanned = 0;
 
@@ -3920,33 +4017,80 @@
                 totalUnimedReceived += uSum.receivedBank;
                 totalUnimedPending += uSum.pendingReceipt;
 
-                const crItems = (receivables || []).filter(r => r.status !== 'Recebido' && (r.expectedDate || '').startsWith(ym));
-                totalCrOpen += crItems.reduce((s, r) => s + Number(r.amount || 0), 0);
-                totalCrCount += crItems.length;
+                if (ym < currYM) {
+                    const recSummary = getReceivedCurrentMonthConsolidated(ym);
+                    totalCrAmount += recSummary.grandTotal;
+                    totalCrCount += recSummary.items.length;
 
-                for (let i = 0; i < allCP.length; i++) {
-                    const p = allCP[i];
-                    if (p.status === 'Pago') continue;
-                    if (!isItemVisibleFast(p, sets)) continue;
-                    if ((p.dueDate || '').startsWith(ym)) {
-                        const val = Number(p.balance || p.originalAmount || 0);
-                        totalCpOpen += val;
-                        totalCpCount++;
-                        if (p.isPlanned) totalPlanned += val;
+                    let paidCpSum = 0;
+                    let paidCpCnt = 0;
+                    for (let i = 0; i < allCP.length; i++) {
+                        const p = allCP[i];
+                        if (!isItemVisibleFast(p, sets)) continue;
+                        if (p.status === 'Pago' && (p.dueDate || '').startsWith(ym)) {
+                            paidCpSum += Number(p.paidAmount || p.originalAmount || 0);
+                            paidCpCnt++;
+                        }
+                    }
+                    const bankOutTxs = (bankTransactions || []).filter(t =>
+                        t.accountId === '0001127-4' &&
+                        Number(t.debit || 0) > 0 &&
+                        (t.date || '').startsWith(ym) &&
+                        t.category !== 'Transferência Entre Contas ICDS' &&
+                        t.category !== 'Aplicação / Resgate Invest Fácil'
+                    );
+                    const bankOutSum = bankOutTxs.reduce((s, t) => s + Number(t.debit || 0), 0);
+
+                    if (bankOutSum > 0 && bankOutSum >= paidCpSum) {
+                        totalCpAmount += bankOutSum;
+                        totalCpCount += bankOutTxs.length;
+                    } else {
+                        totalCpAmount += paidCpSum;
+                        totalCpCount += paidCpCnt;
+                    }
+                } else {
+                    const crItems = (receivables || []).filter(r => r.status !== 'Recebido' && (r.expectedDate || '').startsWith(ym));
+                    totalCrAmount += crItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+                    totalCrCount += crItems.length;
+
+                    for (let i = 0; i < allCP.length; i++) {
+                        const p = allCP[i];
+                        if (p.status === 'Pago') continue;
+                        if (!isItemVisibleFast(p, sets)) continue;
+                        if ((p.dueDate || '').startsWith(ym)) {
+                            const val = Number(p.balance || p.originalAmount || 0);
+                            totalCpAmount += val;
+                            totalCpCount++;
+                            if (p.isPlanned) totalPlanned += val;
+                        }
                     }
                 }
             });
 
-            const totalEntries = totalUnimedPending + totalCrOpen;
-            const closingBalance = endSnapshot.isClosed
+            const totalEntries = isPastPeriod
+                ? (totalUnimedReceived + totalCrAmount)
+                : (totalUnimedPending + totalCrAmount);
+            const closingBalance = isPastPeriod
                 ? endSnapshot.free
-                : (endSnapshot.free + totalEntries - totalCpOpen);
+                : (endSnapshot.free + totalEntries - totalCpAmount);
 
-            freeEl.textContent = formatCurrency(todayMetrics.totalAvailable);
-            document.getElementById('cf-kpi-free-sub').textContent = `Provisões deduzidas: ${formatCurrency(pm.savedInStatement)}`;
+            const freeTitleEl = document.getElementById('cf-kpi-free-title');
+            if (freeTitleEl) {
+                freeTitleEl.textContent = isPastPeriod
+                    ? `Saldo Livre em ${closingDateBR}`
+                    : 'Saldo Bancário Livre (Hoje)';
+            }
+            freeEl.textContent = formatCurrency(endSnapshot.free);
+            document.getElementById('cf-kpi-free-sub').textContent = `Provisões deduzidas: ${formatCurrency(endSnapshot.prov)}`;
 
+            const provTitleEl = document.getElementById('cf-kpi-prov-title');
+            if (provTitleEl) {
+                provTitleEl.textContent = isPastPeriod
+                    ? `Provisões Guardadas (${shortMonthNames[lastYM]})`
+                    : 'Provisões Guardadas';
+            }
             document.getElementById('cf-kpi-provisions').textContent = formatCurrency(pm.savedInStatement);
-            document.getElementById('cf-kpi-provisions-due').textContent = `Devido calculado: ${formatCurrency(pm.totalDue)}`;
+            document.getElementById('cf-kpi-provisions-due').textContent = `Devido até ${shortMonthNames[lastYM]}: ${formatCurrency(pm.totalDue)}`;
             const cfProvSt = document.getElementById('cf-kpi-provisions-status');
             if (Math.abs(pm.diff) < 0.01) {
                 cfProvSt.textContent = 'Completas (100% cobertas)';
@@ -3959,12 +4103,29 @@
                 cfProvSt.className = 'text-[11px] font-bold text-rose-600 mt-1';
             }
 
+            const entriesTitleEl = document.getElementById('cf-kpi-entries-title');
+            if (entriesTitleEl) {
+                entriesTitleEl.textContent = isPastPeriod
+                    ? '(+) Total Recebido no Período'
+                    : '(+) Entradas Previstas (Período)';
+            }
             document.getElementById('cf-kpi-unimed-pending').textContent = formatCurrency(totalEntries);
-            document.getElementById('cf-kpi-entries-sub').textContent = `Unimed: ${formatCurrency(totalUnimedPending)} + CR: ${formatCurrency(totalCrOpen)}`;
-            document.getElementById('cf-kpi-cp-open').textContent = formatCurrency(totalCpOpen);
-            document.getElementById('cf-kpi-cp-sub').textContent = `${totalCpCount} título(s) no período`;
+            document.getElementById('cf-kpi-entries-sub').textContent = isPastPeriod
+                ? `Unimed: ${formatCurrency(totalUnimedReceived)} + Receb.: ${formatCurrency(totalCrAmount)}`
+                : `Unimed: ${formatCurrency(totalUnimedPending)} + A Receber: ${formatCurrency(totalCrAmount)}`;
 
-            document.getElementById('cf-kpi-final-title').textContent = endSnapshot.isClosed
+            const cpTitleEl = document.getElementById('cf-kpi-cp-title');
+            if (cpTitleEl) {
+                cpTitleEl.textContent = isPastPeriod
+                    ? '(−) Total Pago no Período'
+                    : '(−) Compromissos CP + Prev.';
+            }
+            document.getElementById('cf-kpi-cp-open').textContent = formatCurrency(totalCpAmount);
+            document.getElementById('cf-kpi-cp-sub').textContent = isPastPeriod
+                ? `${totalCpCount} pagamento(s) realizado(s)`
+                : `${totalCpCount} título(s) em aberto no período`;
+
+            document.getElementById('cf-kpi-final-title').textContent = isPastPeriod
                 ? `Saldo Fechado em ${closingDateBR}`
                 : `Saldo Previsto p/ ${closingDateBR}`;
             const finalEl = document.getElementById('cf-kpi-final-balance');
@@ -3974,7 +4135,7 @@
                 : 'text-2xl font-extrabold text-white mt-1.5';
             document.getElementById('cf-kpi-final-sub').textContent = effectiveYMs.map(ym => shortMonthNames[ym]).join(', ');
 
-            document.getElementById('cf-closing-title').textContent = endSnapshot.isClosed
+            document.getElementById('cf-closing-title').textContent = isPastPeriod
                 ? `Fechamento de Caixa Consolidado — Posição em ${closingDateBR} (Mês Fechado)`
                 : `Fechamento de Caixa Previsto — Posição em ${closingDateBR}`;
             document.getElementById('cf-closing-badge').textContent = `${effectiveYMs.length} mês(es): ${effectiveYMs.map(ym => shortMonthNames[ym]).join(', ')}`;
@@ -4007,10 +4168,10 @@
                     <div onclick="switchModule('reconciliation')" class="p-4 flex items-center justify-between bg-white hover:bg-slate-50 cursor-pointer transition-all group">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">(+) ${endSnapshot.isClosed ? `Valor Disponível Bruto no Final de ${shortMonthNames[lastYM]}` : 'Valor Disponível Bruto Atual em Contas Bancárias'}</span>
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">(+) ${isPastPeriod ? `Valor Disponível Bruto no Final de ${shortMonthNames[lastYM]}` : 'Valor Disponível Bruto Atual em Contas Bancárias'}</span>
                                 <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Conciliação</span>
                             </div>
-                            <div class="text-xs text-slate-500 mt-0.5">${endSnapshot.isClosed ? 'Saldo apurado no fechamento do extrato da competência' : 'Soma dos saldos atuais das 3 contas (CC 1234-3 + CC 1127-4 + CC 1133-9)'}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${isPastPeriod ? 'Saldo apurado no fechamento do extrato da competência' : 'Soma dos saldos atuais das 3 contas (CC 1234-3 + CC 1127-4 + CC 1133-9)'}</div>
                         </div>
                         <div class="text-base font-extrabold text-slate-800">${formatCurrency(endSnapshot.gross)}</div>
                     </div>
@@ -4018,10 +4179,10 @@
                     <div onclick="openProvisionsModal()" class="p-4 flex items-center justify-between bg-amber-50/40 hover:bg-amber-100/70 cursor-pointer transition-all group">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-sm font-bold text-amber-900 group-hover:underline">(−) Provisões Guardadas (CC 0001133-9)</span>
+                                <span class="text-sm font-bold text-amber-900 group-hover:underline">(−) Provisões Guardadas (CC 0001133-9) ${isPastPeriod ? `em ${shortMonthNames[lastYM]}` : ''}</span>
                                 <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full group-hover:bg-amber-600 group-hover:text-white transition-all">Provisões 12m</span>
                             </div>
-                            <div class="text-xs text-amber-700 mt-0.5">Recurso segregado de provisões trabalhistas</div>
+                            <div class="text-xs text-amber-700 mt-0.5">${isPastPeriod ? `Saldo reservado na conta de provisões no fechamento de ${shortMonthNames[lastYM]}` : 'Recurso segregado de provisões trabalhistas'}</div>
                         </div>
                         <div class="text-base font-extrabold text-amber-800">- ${formatCurrency(endSnapshot.prov)}</div>
                     </div>
@@ -4040,43 +4201,43 @@
                     <div onclick="openUnimedContractModal()" class="p-4 flex items-center justify-between bg-white hover:bg-emerald-50/50 cursor-pointer transition-all group">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">(+) Valor Pendente de Repasse pela Operadora (${effectiveYMs.length > 1 ? 'Período' : 'Mês'})</span>
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-unihealth-green group-hover:underline">${isPastPeriod ? 'Valor Pendente de Repasse pela Operadora (Informativo)' : `(+) Valor Pendente de Repasse pela Operadora (${effectiveYMs.length > 1 ? 'Período' : 'Mês'})`}</span>
                                 <span class="text-[10px] font-bold bg-emerald-50 text-unihealth-green px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Contrato 12m</span>
                             </div>
-                            <div class="text-xs text-slate-500 mt-0.5">Contrato − Pagos Operadora − Recebido no Extrato</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${isPastPeriod ? 'Contrato − Pagos Operadora − Recebido no Extrato (não soma no fechamento passado)' : 'Contrato − Pagos Operadora − Recebido no Extrato'}</div>
                         </div>
                         <div class="text-base font-extrabold text-unihealth-green">${formatCurrency(totalUnimedPending)}</div>
                     </div>
 
-                    <div onclick="switchModule('receivables'); filterReceivablesByCard('all', 'Previsto');" class="p-4 flex items-center justify-between bg-white hover:bg-sky-50/60 cursor-pointer transition-all group">
+                    <div onclick="switchModule('receivables'); filterReceivablesByCard('all', '${isPastPeriod ? 'Recebido' : 'Previsto'}');" class="p-4 flex items-center justify-between bg-white hover:bg-sky-50/60 cursor-pointer transition-all group">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-sm font-bold text-slate-800 group-hover:text-sky-700 group-hover:underline">(+) Contas a Receber Previsto no Período (Cartões + Convênios)</span>
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-sky-700 group-hover:underline">${isPastPeriod ? 'Total Recebido no Período (Cartões + Convênios + PIX)' : '(+) Contas a Receber Previsto no Período (Cartões + Convênios)'}</span>
                                 <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full group-hover:bg-sky-700 group-hover:text-white transition-all">Contas a Receber</span>
                             </div>
-                            <div class="text-xs text-slate-500 mt-0.5">${totalCrCount} recebível(is) previsto(s) no período selecionado</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${isPastPeriod ? `${totalCrCount} recebimento(s) efetivado(s) na competência selecionada` : `${totalCrCount} recebível(is) previsto(s) no período selecionado`}</div>
                         </div>
-                        <div class="text-base font-extrabold text-sky-700">${formatCurrency(totalCrOpen)}</div>
+                        <div class="text-base font-extrabold text-sky-700">${formatCurrency(totalCrAmount)}</div>
                     </div>
 
                     <div onclick="switchModule('payables')" class="p-4 flex items-center justify-between bg-white hover:bg-rose-50/50 cursor-pointer transition-all group">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-sm font-bold text-slate-800 group-hover:text-rose-700 group-hover:underline">(−) Total a Pagar no Período (CP + Previstos)</span>
+                                <span class="text-sm font-bold text-slate-800 group-hover:text-rose-700 group-hover:underline">${isPastPeriod ? 'Total Pago no Período (Saídas / Liquidações)' : '(−) Total a Pagar no Período (CP + Previstos)'}</span>
                                 <span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full group-hover:bg-rose-600 group-hover:text-white transition-all">Contas a Pagar</span>
                             </div>
-                            <div class="text-xs text-slate-500 mt-0.5">${totalCpCount} título(s) em aberto (inclui ${formatCurrency(totalPlanned)} de pagamentos previstos)</div>
+                            <div class="text-xs text-slate-500 mt-0.5">${isPastPeriod ? `${totalCpCount} pagamento(s) liquidado(s) no período selecionado` : `${totalCpCount} título(s) em aberto (inclui ${formatCurrency(totalPlanned)} de pagamentos previstos)`}</div>
                         </div>
-                        <div class="text-base font-extrabold text-rose-600">- ${formatCurrency(totalCpOpen)}</div>
+                        <div class="text-base font-extrabold text-rose-600">${isPastPeriod ? '' : '- '}${formatCurrency(totalCpAmount)}</div>
                     </div>
 
                     <div onclick="openProjectedBalanceModal()" class="p-5 flex items-center justify-between bg-emerald-50 hover:bg-emerald-100/80 cursor-pointer transition-all group">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-base font-extrabold text-unihealth-greenDark group-hover:underline">(=) ${endSnapshot.isClosed ? `Saldo Total no Fechamento de ${closingDateBR}` : `Saldo Previsto para ${closingDateBR}`}</span>
+                                <span class="text-base font-extrabold text-unihealth-greenDark group-hover:underline">(=) ${isPastPeriod ? `Saldo Total no Fechamento de ${closingDateBR}` : `Saldo Previsto para ${closingDateBR}`}</span>
                                 <span class="text-[10px] font-bold bg-emerald-200/80 text-unihealth-greenDark px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Memória</span>
                             </div>
-                            <div class="text-xs text-emerald-800 mt-0.5">${endSnapshot.isClosed ? 'Saldo disponível livre das provisões apurado em conta no fechamento do mês' : '(Base Disponível Livre) + Pendente Unimed + Contas a Receber − Total a Pagar'}</div>
+                            <div class="text-xs text-emerald-800 mt-0.5">${isPastPeriod ? 'Saldo disponível livre das provisões apurado em conta no fechamento do mês' : '(Base Disponível Livre) + Pendente Unimed + Contas a Receber − Total a Pagar'}</div>
                         </div>
                         <div class="text-xl font-extrabold ${closingBalance < 0 ? 'text-rose-600' : 'text-unihealth-greenDark'}">${formatCurrency(closingBalance)}</div>
                     </div>
@@ -4372,11 +4533,18 @@
                     const summaryHeaderMatch = fullText.match(/03502\s*\|?\s*000(1234-3|1133-9|1127-4)\s+([\d\.]+,\d{2})(?:\s+([\d\.]+,\d{2}))?(?:\s+([\d\.]+,\d{2}))?/);
                     const dispMatch = summaryHeaderMatch ||
                                       fullText.match(/Total Dispon[ií]vel\s*\(R\$\)[\s\S]{0,140}?([\d\.]+,\d{2})/i);
+                    let statementPeriodYM = '';
+                    const periodMatch = fullText.match(/Entre\s+\d{2}\/(\d{2})\/(\d{4})\s+e\s+\d{2}\/(\d{2})\/(\d{4})/i);
+                    if (periodMatch) {
+                        statementPeriodYM = `${periodMatch[4]}-${periodMatch[3]}`;
+                    }
+
                     if (dispMatch) {
                         const rawDispVal = summaryHeaderMatch ? summaryHeaderMatch[2] : dispMatch[1];
                         const parsedTotalDisp = parseCurrencyBR(rawDispVal);
                         updatedBalances[accountId] = updatedBalances[accountId] || {};
                         updatedBalances[accountId].totalAvailable = parsedTotalDisp;
+                        if (statementPeriodYM) updatedBalances[accountId].statementYM = statementPeriodYM;
 
                         if (summaryHeaderMatch && summaryHeaderMatch[3] && summaryHeaderMatch[4]) {
                             updatedBalances[accountId].cdbBlocked = parseCurrencyBR(summaryHeaderMatch[3]);
@@ -4514,23 +4682,30 @@
             if (!pendingBankParsed) return;
             const { extractedTxs, updatedBalances, importedAccountMonths } = pendingBankParsed;
 
+            const currYM = getTodayISODate().slice(0, 7);
             Object.keys(updatedBalances).forEach(accId => {
-                if (bankAccounts[accId]) {
+                const upd = updatedBalances[accId];
+                const snapYM = upd.statementYM || (importedAccountMonths || []).filter(k => k.startsWith(`${accId}|`)).map(k => k.split('|')[1]).sort().pop() || currYM;
+                if (snapYM) {
+                    monthlyAccountSnapshots[snapYM] = monthlyAccountSnapshots[snapYM] || {};
+                    monthlyAccountSnapshots[snapYM][accId] = {
+                        totalAvailable: Number(upd.totalAvailable || 0),
+                        cdbBlocked: upd.cdbBlocked !== undefined ? Number(upd.cdbBlocked || 0) : Number((bankAccounts[accId] && bankAccounts[accId].cdbBlocked) || 0),
+                        investFacil: upd.investFacil !== undefined ? Number(upd.investFacil || 0) : Number((bankAccounts[accId] && bankAccounts[accId].investFacil) || 0)
+                    };
+                }
+                if (bankAccounts[accId] && snapYM >= currYM) {
+                    const { statementYM, ...cleanUpd } = upd;
                     bankAccounts[accId] = {
                         ...bankAccounts[accId],
-                        ...updatedBalances[accId],
+                        ...cleanUpd,
                         lastSync: formatDateBR(getTodayISODate())
                     };
                 }
             });
 
-            const replacedSet = new Set(importedAccountMonths || []);
-            const keptExisting = bankTransactions.filter(oldTx => {
-                const key = `${oldTx.accountId}|${(oldTx.date || '').slice(0, 7)}`;
-                return !replacedSet.has(key);
-            });
-
-            const existingMap = new Map(keptExisting.map(t => [t.id, t]));
+            // Preserva todos os registros anteriores no banco, sobrescrevendo/atualizando apenas os lançamentos já existentes pela chave única
+            const existingMap = new Map(bankTransactions.map(t => [t.id, t]));
             extractedTxs.forEach(t => existingMap.set(t.id, t));
             bankTransactions = Array.from(existingMap.values());
 
@@ -4672,6 +4847,8 @@
             const brand = brandMatch ? (brandMatch[1].toLowerCase() === 'american express' ? 'American Express' : brandMatch[1][0].toUpperCase() + brandMatch[1].slice(1).toLowerCase()) : 'Cielo';
 
             const formaPatterns = [
+                /Cr[eé]dito parcelado loja \d{2}x/i,
+                /Cr[eé]dito parcelado adm \d{2}x/i,
                 /Cr[eé]dito parcelado loja \d{2}\/\d{2}/i,
                 /Cr[eé]dito parcelado adm \d{2}\/\d{2}/i,
                 /Cr[eé]dito [àa] vista/i,
@@ -4694,14 +4871,46 @@
                 else forma = 'Crédito à vista';
             }
 
-            const instMatch = forma.match(/\b(\d{2})\/(\d{2})\b/) || line.match(/\b(\d{2})\/(\d{2})\b/);
-            const instNum = instMatch ? parseInt(instMatch[1], 10) : 1;
-            const instTot = instMatch ? parseInt(instMatch[2], 10) : 1;
+            const instSlashMatch = forma.match(/\b(\d{2})\/(\d{2})\b/);
+            const instXMatch = forma.match(/\b(\d{2})x\b/i);
+            const instNum = instSlashMatch ? parseInt(instSlashMatch[1], 10) : 1;
+            const instTot = instSlashMatch ? parseInt(instSlashMatch[2], 10) : (instXMatch ? Math.max(1, parseInt(instXMatch[1], 10)) : 1);
             const instLabel = `${String(instNum).padStart(2, '0')}/${String(instTot).padStart(2, '0')}`;
             const isDebit = /D[eé]bito/i.test(forma) || /Venda d[eé]bito/i.test(line);
             const isFee = /Aluguel de m[aá]quina|Tarifa|Ajuste/i.test(line);
 
             return { formaPagamento: forma, brand, instNum, instTot, instLabel, isDebit, isFee };
+        }
+
+        function splitMergedCieloSalesLines(plainLines) {
+            const expanded = [];
+            for (const rawLine of plainLines) {
+                const line = String(rawLine || '').trim();
+                if (!line) continue;
+                const doubleSaleMatch = line.match(/^(\d{2}\/\d{2}\/\d{4})\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})\s+(\d{2}:\d{2})\s+(\d{6,14})\s+(\d{6,14})\s+(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\s+(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\s+(.+)$/);
+                if (doubleSaleMatch) {
+                    const [, d1, d2, h1, h2, est1, est2, cnpj1, cnpj2, rest] = doubleSaleMatch;
+                    const moneyTokens = [...rest.matchAll(/-?R\$\s*[\d\.]+,\d{2}/g)];
+                    if (moneyTokens.length >= 6) {
+                        const splitAt = moneyTokens[2].index + moneyTokens[2][0].length;
+                        const part1Rest = rest.slice(0, splitAt).trim();
+                        const part2Rest = rest.slice(splitAt).trim();
+                        const formaRx = /^(Cr[eé]dito parcelado loja \d{2}x(?:\s+\d{2})?|Cr[eé]dito parcelado adm \d{2}x(?:\s+\d{2})?|Cr[eé]dito [àa] vista|D[eé]bito pr[eé]-pago|D[eé]bito [àa] vista)\s+(.+)$/i;
+                        const f1Match = part1Rest.match(formaRx);
+                        const f2Match = part2Rest.match(formaRx);
+                        const brandRx = /^(Visa|Mastercard|Elo|American Express|Diners|Hipercard)\s+(.+)$/i;
+                        const b1Match = f1Match ? f1Match[2].match(brandRx) : null;
+                        const b2Match = f2Match ? f2Match[2].match(brandRx) : null;
+                        if (f1Match && f2Match && b1Match && b2Match) {
+                            expanded.push(`${d1} ${h1} ${est1} ${cnpj1} ${f1Match[1]} ${b1Match[1]} ${b1Match[2]} Aprovada`);
+                            expanded.push(`${d2} ${h2} ${est2} ${cnpj2} ${f2Match[1]} ${b2Match[1]} ${b2Match[2]}`);
+                            continue;
+                        }
+                    }
+                }
+                expanded.push(line);
+            }
+            return expanded;
         }
 
         async function handleCieloFilesSelect(event) {
@@ -4715,13 +4924,13 @@
                 try {
                     const rowGroups = await extractTextFromPdfFile(file);
                     const rawPlainLines = rowGroups.map(g => g.map(it => it.str).join(' '));
-                    const plainLines = splitMergedCieloReceivablesLines(rawPlainLines);
-                    const fullText = plainLines.join('\n');
+                    const fullText = rawPlainLines.join('\n');
 
                     const isReceivablesReport = /Receb[ií]veis Detalhado|Data de pagamento/i.test(fullText);
                     const isSalesReport = /Detalhado de vendas Cielo|Hora da venda/i.test(fullText);
 
                     if (isReceivablesReport) {
+                        const plainLines = splitMergedCieloReceivablesLines(rawPlainLines);
                         for (const line of plainLines) {
                             if (/^Data de pagamento\b|^Totalizador\b|^Filtros:/i.test(line)) continue;
                             const dateMatches = [...line.matchAll(/\b(\d{2}\/\d{2}\/\d{4})\b/g)];
@@ -4755,6 +4964,7 @@
                             });
                         }
                     } else if (isSalesReport) {
+                        const plainLines = splitMergedCieloSalesLines(rawPlainLines);
                         for (const line of plainLines) {
                             if (/N[ãa]o aprovada/i.test(line)) continue;
                             if (!/Aprovada/i.test(line)) continue;
@@ -4774,13 +4984,13 @@
                             if (!isDebitSale && !isCreditSale) continue;
 
                             let totalParcelas = 1;
-                            if (isCreditSale) {
-                                const parcForma = line.match(/parcelado\s+(?:loja|adm)\s+(\d{2})x/i);
+                            if (isCreditSale && /parcelado/i.test(meta.formaPagamento)) {
+                                const parcForma = meta.formaPagamento.match(/(\d{2})x/i);
                                 if (parcForma) {
                                     totalParcelas = Math.max(1, parseInt(parcForma[1], 10));
                                 } else {
-                                    const colParc = line.match(/\b(0[2-9]|1[0-9]|2[0-4])\b\s+(?:Visa|Mastercard|Elo|American|Diners|Hipercard|R\$|-R\$)/i);
-                                    if (colParc) totalParcelas = parseInt(colParc[1], 10);
+                                    const colParc = line.match(/parcelado\s+(?:loja|adm)\s+\d{2}x\s+(\d{2})\b/i);
+                                    if (colParc) totalParcelas = Math.max(1, parseInt(colParc[1], 10));
                                 }
                             }
 
@@ -4808,6 +5018,7 @@
                                     instTot: totalParcelas,
                                     instLabel,
                                     gross: instGross,
+                                    totalSaleNet: money.net,
                                     net: instNet
                                 });
                             }
@@ -5217,6 +5428,80 @@
             return m ? parseInt(m[1], 10) === 1 : true;
         }
 
+        function getFilteredAndSortedReceivables() {
+            const originFilter = document.getElementById('cr-filter-origin')?.value || 'all';
+            const statusFilter = document.getElementById('cr-filter-status')?.value || 'all';
+            const dateStartFilter = document.getElementById('cr-filter-date-start')?.value || '';
+            const dateEndFilter = document.getElementById('cr-filter-date-end')?.value || '';
+            const qSearch = (document.getElementById('cr-filter-search')?.value || '').trim().toLowerCase();
+
+            const filtered = receivables.filter(r => {
+                if (originFilter !== 'all') {
+                    if (originFilter === 'PIX' && r.origin !== 'PIX') return false;
+                    else if (originFilter === 'Particular' && r.origin !== 'Particular') return false;
+                    else if (originFilter === 'Cartão de Crédito' && !isCreditCardReceivableItem(r)) return false;
+                    else if (originFilter === 'Cartão de Débito' && !isDebitCardReceivableItem(r)) return false;
+                    else if (originFilter === 'Convênio' && r.origin !== 'Convênio') return false;
+                }
+                if (statusFilter !== 'all' && r.status !== statusFilter) return false;
+                const saleDateStr = (r.saleDate || '').slice(0, 10);
+                if (dateStartFilter && (!saleDateStr || saleDateStr < dateStartFilter)) return false;
+                if (dateEndFilter && (!saleDateStr || saleDateStr > dateEndFilter)) return false;
+                if (qSearch) {
+                    const hay = `${r.payerName || ''} ${r.notes || ''} ${r.origin || ''} ${r.installmentLabel || ''} ${formatDateBR(r.saleDate)} ${formatDateBR(r.expectedDate)}`.toLowerCase();
+                    if (!hay.includes(qSearch)) return false;
+                }
+                return true;
+            });
+
+            const rDirMult = receivableSort.dir === 'asc' ? 1 : -1;
+            const rKey = receivableSort.key || 'expectedDate';
+            filtered.sort((a, b) => {
+                if (rKey === 'amount') {
+                    return (Number(a.amount || 0) - Number(b.amount || 0)) * rDirMult;
+                }
+                if (rKey === 'saleTotalAmount') {
+                    return (getReceivableSaleAmount(a) - getReceivableSaleAmount(b)) * rDirMult;
+                }
+                if (rKey === 'saleDate' || rKey === 'expectedDate') {
+                    const va = String(a[rKey] || '');
+                    const vb = String(b[rKey] || '');
+                    return va.localeCompare(vb) * rDirMult;
+                }
+                return String(a[rKey] || '').localeCompare(String(b[rKey] || ''), 'pt-BR', { numeric: true }) * rDirMult;
+            });
+
+            return filtered;
+        }
+
+        function exportFilteredReceivablesXLS() {
+            const filteredRows = getFilteredAndSortedReceivables();
+            if (filteredRows.length === 0) {
+                showToast('Nenhum lançamento filtrado para exportar.');
+                return;
+            }
+            const sheetData = filteredRows.map(r => ({
+                'Data da Venda': r.saleDate ? formatDateBR(r.saleDate) : '',
+                'Data Prevista': r.expectedDate ? formatDateBR(r.expectedDate) : '',
+                'Origem': r.origin || '',
+                'Convênio / Bandeira / Pagador': r.payerName || '',
+                'Parcela': r.installmentLabel || '1/1',
+                'Histórico / Observação': r.notes || '',
+                'Valor Venda (R$)': Number(getReceivableSaleAmount(r).toFixed(2)),
+                'Valor Parcela (R$)': Number(Number(r.amount || 0).toFixed(2)),
+                'Status': r.status || 'Previsto'
+            }));
+            const ws = XLSX.utils.json_to_sheet(sheetData);
+            ws['!cols'] = [
+                { wch: 15 }, { wch: 15 }, { wch: 24 }, { wch: 30 },
+                { wch: 10 }, { wch: 42 }, { wch: 18 }, { wch: 18 }, { wch: 13 }
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Contas_a_Receber');
+            XLSX.writeFile(wb, `Contas_a_Receber_Filtrado_${getTodayISODate()}.xlsx`);
+            showToast(`Planilha Excel baixada com ${filteredRows.length} título(s) filtrado(s)!`);
+        }
+
         let crSearchTimer = null;
         function debouncedRenderReceivables() {
             clearTimeout(crSearchTimer);
@@ -5312,7 +5597,7 @@
             const creditOpenItems = receivables.filter(r => r.status !== 'Recebido' && isCreditCardReceivableItem(r));
             const cardsTotalOpen = creditOpenItems.reduce((s, r) => s + Number(r.amount || 0), 0);
 
-            const conveniosOpenItems = receivables.filter(r => r.status !== 'Recebido' && r.origin === 'Convênio');
+            const conveniosOpenItems = receivables.filter(r => r.status !== 'Recebido' && (r.origin === 'Convênio' || r.origin === 'Particular'));
             const conveniosOpen = conveniosOpenItems.reduce((s, r) => s + Number(r.amount || 0), 0);
 
             const receivedMonth = receivedSummary.grandTotal;
@@ -5330,58 +5615,72 @@
             document.getElementById('cr-kpi-cards-sub').textContent = `${creditOpenItems.length} parcela(s) de crédito em aberto`;
 
             document.getElementById('cr-kpi-convenios-open').textContent = formatCurrency(conveniosOpen);
-            document.getElementById('cr-kpi-convenios-sub').textContent = `${conveniosOpenItems.length} convênio(s) previsto(s)`;
+            document.getElementById('cr-kpi-convenios-sub').textContent = `${conveniosOpenItems.length} título(s) previsto(s)`;
 
             document.getElementById('cr-kpi-received-month').textContent = formatCurrency(receivedMonth);
             document.getElementById('cr-kpi-received-sub').textContent =
                 `PIX: ${formatCurrency(receivedSummary.pixTotal)} • Déb: ${formatCurrency(receivedSummary.debitTotal)} • Créd: ${formatCurrency(receivedSummary.creditTotal)} • Conv: ${formatCurrency(receivedSummary.convenioTotal)}`;
 
-            const cardGrid = document.getElementById('cr-card-months-grid');
-            const scheduleTotalEl = document.getElementById('cr-card-schedule-total');
-            if (cardGrid) {
-                const byYm = {};
+            // Quadro Resumo Extratos Cielo
+            const cieloItems = receivables.filter(r =>
+                String(r.id || '').startsWith('CIELO-') ||
+                isCreditCardReceivableItem(r) ||
+                isDebitCardReceivableItem(r)
+            );
+            const cieloCreditOpen = cieloItems.filter(r => r.status !== 'Recebido' && isCreditCardReceivableItem(r));
+            const cieloDebitOpen = cieloItems.filter(r => r.status !== 'Recebido' && isDebitCardReceivableItem(r));
+            const cieloSettled = cieloItems.filter(r => r.status === 'Recebido');
+
+            const sumCieloCreditOpen = cieloCreditOpen.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const sumCieloDebitOpen = cieloDebitOpen.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const sumCieloSettled = cieloSettled.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const sumCieloGrand = sumCieloCreditOpen + sumCieloDebitOpen + sumCieloSettled;
+
+            const cieloCntEl = document.getElementById('cr-cielo-total-count');
+            if (cieloCntEl) cieloCntEl.textContent = `${cieloItems.length} lanç.`;
+            const cieloCrOpenEl = document.getElementById('cr-cielo-credit-open');
+            if (cieloCrOpenEl) cieloCrOpenEl.textContent = formatCurrency(sumCieloCreditOpen);
+            const cieloCrOpenCntEl = document.getElementById('cr-cielo-credit-open-cnt');
+            if (cieloCrOpenCntEl) cieloCrOpenCntEl.textContent = `${cieloCreditOpen.length} parcela(s)`;
+            const cieloDbOpenEl = document.getElementById('cr-cielo-debit-open');
+            if (cieloDbOpenEl) cieloDbOpenEl.textContent = formatCurrency(sumCieloDebitOpen);
+            const cieloDbOpenCntEl = document.getElementById('cr-cielo-debit-open-cnt');
+            if (cieloDbOpenCntEl) cieloDbOpenCntEl.textContent = `${cieloDebitOpen.length} lançamento(s)`;
+            const cieloSetEl = document.getElementById('cr-cielo-settled-total');
+            if (cieloSetEl) cieloSetEl.textContent = formatCurrency(sumCieloSettled);
+            const cieloSetCntEl = document.getElementById('cr-cielo-settled-cnt');
+            if (cieloSetCntEl) cieloSetCntEl.textContent = `${cieloSettled.length} baixado(s)`;
+            const cieloGrandEl = document.getElementById('cr-cielo-grand-total');
+            if (cieloGrandEl) cieloGrandEl.textContent = formatCurrency(sumCieloGrand);
+
+            const scheduleTotEl = document.getElementById('cr-card-schedule-total');
+            if (scheduleTotEl) scheduleTotEl.textContent = `Total a Receber Crédito: ${formatCurrency(cardsTotalOpen)}`;
+
+            const monthsGridEl = document.getElementById('cr-card-months-grid');
+            if (monthsGridEl) {
+                const byMonthMap = {};
                 creditOpenItems.forEach(r => {
                     const ym = (r.expectedDate || '').slice(0, 7);
-                    if (ym) byYm[ym] = (byYm[ym] || 0) + Number(r.amount || 0);
+                    if (!ym) return;
+                    byMonthMap[ym] = (byMonthMap[ym] || 0) + Number(r.amount || 0);
                 });
-                const sortedYms = Object.keys(byYm).sort().slice(0, 6);
-                if (scheduleTotalEl) scheduleTotalEl.textContent = `Total a Receber Crédito: ${formatCurrency(cardsTotalOpen)}`;
-
-                if (sortedYms.length === 0) {
-                    cardGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-2">Nenhuma parcela futura de cartão de crédito em aberto. Clique em <strong>Importar Cielo (Vendas / Recebíveis .PDF)</strong> acima.</div>`;
+                const monthKeys = Object.keys(byMonthMap).sort().slice(0, 6);
+                if (monthKeys.length === 0) {
+                    monthsGridEl.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-2">Nenhuma parcela futura de cartão de crédito em aberto.</div>`;
                 } else {
-                    cardGrid.innerHTML = sortedYms.map(ym => `
-                        <div class="p-3 rounded-xl border border-sky-200 bg-sky-50/50">
-                            <span class="text-[10px] font-bold uppercase text-sky-700">${ym.slice(5, 7)}/${ym.slice(0, 4)}</span>
-                            <p class="text-sm font-extrabold text-slate-800 mt-0.5">${formatCurrency(byYm[ym])}</p>
-                        </div>
-                    `).join('');
+                    monthsGridEl.innerHTML = monthKeys.map(ym => {
+                        const [y, m] = ym.split('-');
+                        return `
+                            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
+                                <div class="text-[11px] font-bold text-sky-700">${m}/${y}</div>
+                                <div class="text-sm font-extrabold text-slate-800 mt-0.5">${formatCurrency(byMonthMap[ym])}</div>
+                            </div>
+                        `;
+                    }).join('');
                 }
             }
 
-            const originFilter = document.getElementById('cr-filter-origin')?.value || 'all';
-            const statusFilter = document.getElementById('cr-filter-status')?.value || 'all';
-            const qSearch = (document.getElementById('cr-filter-search')?.value || '').trim().toLowerCase();
-            const dateStartFilter = document.getElementById('cr-filter-date-start')?.value || '';
-            const dateEndFilter = document.getElementById('cr-filter-date-end')?.value || '';
-
-            const filtered = receivables.filter(r => {
-                if (originFilter !== 'all') {
-                    if (originFilter === 'PIX' && r.origin !== 'PIX' && r.origin !== 'Particular') return false;
-                    else if (originFilter === 'Cartão de Crédito' && !isCreditCardReceivableItem(r)) return false;
-                    else if (originFilter === 'Cartão de Débito' && !isDebitCardReceivableItem(r)) return false;
-                    else if (originFilter === 'Convênio' && r.origin !== 'Convênio') return false;
-                }
-                if (statusFilter !== 'all' && r.status !== statusFilter) return false;
-                const saleDateStr = (r.saleDate || '').slice(0, 10);
-                if (dateStartFilter && (!saleDateStr || saleDateStr < dateStartFilter)) return false;
-                if (dateEndFilter && (!saleDateStr || saleDateStr > dateEndFilter)) return false;
-                if (qSearch) {
-                    const hay = `${r.payerName || ''} ${r.notes || ''} ${r.origin || ''} ${r.installmentLabel || ''} ${formatDateBR(r.saleDate)} ${formatDateBR(r.expectedDate)}`.toLowerCase();
-                    if (!hay.includes(qSearch)) return false;
-                }
-                return true;
-            });
+            const filtered = getFilteredAndSortedReceivables();
 
             const totalFilteredSaleVal = filtered.reduce((s, r) => s + (isFirstInstallmentReceivable(r) ? getReceivableSaleAmount(r) : 0), 0);
             const totalFilteredInstallmentVal = filtered.reduce((s, r) => s + Number(r.amount || 0), 0);
@@ -5394,23 +5693,6 @@
             if (footSaleEl) footSaleEl.textContent = formatCurrency(totalFilteredSaleVal);
             const footInstEl = document.getElementById('cr-tfoot-installment-total');
             if (footInstEl) footInstEl.textContent = formatCurrency(totalFilteredInstallmentVal);
-
-            const rDirMult = receivableSort.dir === 'asc' ? 1 : -1;
-            const rKey = receivableSort.key || 'expectedDate';
-            filtered.sort((a, b) => {
-                if (rKey === 'amount') {
-                    return (Number(a.amount || 0) - Number(b.amount || 0)) * rDirMult;
-                }
-                if (rKey === 'saleTotalAmount') {
-                    return (getReceivableSaleAmount(a) - getReceivableSaleAmount(b)) * rDirMult;
-                }
-                if (rKey === 'saleDate' || rKey === 'expectedDate') {
-                    const va = String(a[rKey] || '');
-                    const vb = String(b[rKey] || '');
-                    return va.localeCompare(vb) * rDirMult;
-                }
-                return String(a[rKey] || '').localeCompare(String(b[rKey] || ''), 'pt-BR', { numeric: true }) * rDirMult;
-            });
 
             document.getElementById('cr-count-label').textContent = `${filtered.length} recebível(is)`;
             const tbody = document.getElementById('cr-tbody');
@@ -5443,7 +5725,8 @@
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             isCreditCardReceivableItem(r) ? 'bg-sky-100 text-sky-700' :
                             isDebitCardReceivableItem(r) ? 'bg-teal-100 text-teal-700' :
-                            (r.origin === 'PIX' || r.origin === 'Particular') ? 'bg-emerald-100 text-emerald-700' :
+                            r.origin === 'Particular' ? 'bg-amber-100 text-amber-800' :
+                            r.origin === 'PIX' ? 'bg-emerald-100 text-emerald-700' :
                             'bg-indigo-100 text-indigo-700'
                         }">
                             ${escapeHTML(r.origin)}
@@ -5693,8 +5976,218 @@
             showToast('Base do Contas a Pagar zerada com sucesso!');
         }
 
+        function openClearReceivablesModal() {
+            const infoEl = document.getElementById('clear-cr-count-info');
+            if (infoEl) {
+                infoEl.textContent = `Registros atuais no Contas a Receber: ${receivables.length} lançamento(s).`;
+            }
+            const m = document.getElementById('clear-receivables-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeClearReceivablesModal() {
+            const m = document.getElementById('clear-receivables-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function confirmClearAllReceivables() {
+            receivables = [];
+            currentCrPage = 1;
+            closeClearReceivablesModal();
+            renderAllViews();
+            await persistAllState(false);
+            await pushToGoogleDrive(false);
+            showToast('Lançamentos de Contas a Receber apagados com sucesso!');
+        }
+
         // ---------------------------------------------------------
-        // 12. MÓDULO 5: NOTAS DE DÉBITO (COMPETÊNCIA, "+", EDITAR, VALIDAR)
+        // 11B. IMPORTADOR PLANILHA CONTAS A RECEBER (01.01.16 E 01.01.17)
+        // ---------------------------------------------------------
+        function openCrSpreadsheetModal() {
+            pendingCrSpreadsheetParsed = null;
+            const inp = document.getElementById('cr-spreadsheet-input');
+            if (inp) inp.value = '';
+            const prev = document.getElementById('cr-spreadsheet-preview');
+            if (prev) prev.classList.add('hidden');
+            const btn = document.getElementById('btn-confirm-cr-spreadsheet');
+            if (btn) btn.disabled = true;
+            const m = document.getElementById('cr-spreadsheet-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeCrSpreadsheetModal() {
+            const m = document.getElementById('cr-spreadsheet-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function extractOnlyCustomerName(rawClient) {
+            let s = String(rawClient || '').trim();
+            if (!s) return '';
+            s = s.replace(/^\d{3,10}\s*-\s*\d{1,4}\s*-\s*/, '').trim();
+            s = s.replace(/^\d{3,10}\s*-\s*/, '').trim();
+            return s.toUpperCase();
+        }
+
+        function cleanReceivableHistorySuffix(rawHist) {
+            let s = String(rawHist || '');
+            s = s.replace(/\s+P\s*$/i, '').trim();
+            return s;
+        }
+
+        async function handleCrSpreadsheetFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            try {
+                const buf = await file.arrayBuffer();
+                let wb;
+                if (file.name.toLowerCase().endsWith('.csv')) {
+                    let text = new TextDecoder('utf-8').decode(buf);
+                    if (text.includes('\uFFFD')) text = new TextDecoder('windows-1252').decode(buf);
+                    wb = XLSX.read(text, { type: 'string', raw: false });
+                } else {
+                    wb = XLSX.read(buf, { type: 'array', cellDates: true });
+                }
+
+                const parsedRows = [];
+                let countParticular = 0;
+                let countConvenios = 0;
+                const occMap = {};
+
+                for (const sheetName of wb.SheetNames) {
+                    const sheet = wb.Sheets[sheetName];
+                    if (!sheet) continue;
+                    const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: true });
+                    if (!aoa || aoa.length < 2) continue;
+
+                    let headerIdx = -1;
+                    for (let r = 0; r < Math.min(35, aoa.length); r++) {
+                        const cols = (aoa[r] || []).map(normalizeColKey);
+                        const hasClient = cols.some(c => c.includes('cliente') || c.includes('codigolj'));
+                        const hasNat = cols.some(c => c.includes('naturez'));
+                        const hasDateOrVal = cols.some(c => c.includes('emissao') || c.includes('vencto') || c.includes('vencidos') || c.includes('vencer'));
+                        if ((hasClient || hasNat) && hasDateOrVal) {
+                            headerIdx = r;
+                            break;
+                        }
+                    }
+                    if (headerIdx === -1) continue;
+
+                    const headers = aoa[headerIdx] || [];
+                    for (let r = headerIdx + 1; r < aoa.length; r++) {
+                        const row = aoa[r];
+                        if (!row || row.every(c => String(c || '').trim() === '')) continue;
+
+                        const normObj = {};
+                        headers.forEach((h, idx) => {
+                            const nk = normalizeColKey(h);
+                            if (nk && (normObj[nk] === undefined || String(normObj[nk]).trim() === '')) {
+                                normObj[nk] = row[idx];
+                            }
+                        });
+
+                        const rawNatureza = String(pickColumnValue(normObj, ['natureza', 'codnatureza', 'nat'], ['naturez']) || '').trim();
+                        const natMatch = rawNatureza.match(/\b(01\.01\.16|01\.01\.17)\b/);
+                        if (!natMatch) continue;
+
+                        const natCode = natMatch[1];
+                        const isParticular = natCode === '01.01.16';
+
+                        const rawClientCol = row[0] !== undefined && String(row[0]).trim() !== ''
+                            ? row[0]
+                            : pickColumnValue(normObj, ['codigoljnomedocliente', 'nomedocliente', 'cliente'], ['cliente']);
+                        const clientName = extractOnlyCustomerName(rawClientCol);
+                        if (!clientName || /^total\b/i.test(clientName)) continue;
+
+                        const saleDate = normalizeDateISO(pickColumnValue(normObj, ['datadeemissao', 'dataemissao', 'dtemissao', 'emissao'], ['emiss']));
+                        const expectedDate = normalizeDateISO(pickColumnValue(normObj, ['venctotitulo', 'vencimentotitulo', 'datavencimento', 'vencimento'], ['venct', 'venc'])) || saleDate || getTodayISODate();
+
+                        const valVencidos = parseCurrencyBR(pickColumnValue(normObj, ['titvencidosvalorcorrigido', 'vencidosvalorcorrigido', 'valorcorrigido'], ['vencidos']));
+                        const valAVencer = parseCurrencyBR(pickColumnValue(normObj, ['titulosavencervaloratual', 'avencervaloratual', 'valoratual'], ['vencer']));
+                        const totalVal = Number((valVencidos + valAVencer).toFixed(2));
+                        if (totalVal === 0) continue;
+
+                        const rawHist = pickColumnValue(normObj, ['historico', 'observacao', 'obs'], ['hist']);
+                        const cleanedHist = cleanReceivableHistorySuffix(rawHist);
+                        const numTitulo = String(pickColumnValue(normObj, ['prfnumeroparcela', 'numero', 'titulo'], ['numero', 'titulo']) || '').trim();
+
+                        const origin = isParticular ? 'Particular' : 'Convênio';
+                        const payerName = isParticular ? 'Particular' : clientName;
+                        const finalHistory = isParticular
+                            ? `${clientName}${cleanedHist ? ' • ' + cleanedHist : ''}`
+                            : (cleanedHist || clientName);
+
+                        const baseKey = `CR-PLAN-${natCode}|${clientName}|${numTitulo}|${saleDate}|${expectedDate}|${totalVal.toFixed(2)}`;
+                        occMap[baseKey] = (occMap[baseKey] || 0) + 1;
+                        const uid = `${baseKey}#${occMap[baseKey]}`;
+
+                        parsedRows.push({
+                            id: uid,
+                            naturezaCode: natCode,
+                            saleDate: saleDate || expectedDate,
+                            expectedDate,
+                            origin,
+                            categoryGroup: origin,
+                            payerName,
+                            installmentLabel: '01/01',
+                            instNum: 1,
+                            instTot: 1,
+                            saleTotalAmount: totalVal,
+                            amount: totalVal,
+                            status: 'Previsto',
+                            notes: finalHistory
+                        });
+
+                        if (isParticular) countParticular++;
+                        else countConvenios++;
+                    }
+                }
+
+                pendingCrSpreadsheetParsed = parsedRows;
+                const grandTotal = parsedRows.reduce((s, r) => s + r.amount, 0);
+
+                document.getElementById('cr-spreadsheet-summary').textContent =
+                    `Arquivo "${file.name}": ${parsedRows.length} título(s) válido(s) prontos para importação (${formatCurrency(grandTotal)})`;
+                document.getElementById('cr-spreadsheet-details').textContent =
+                    `Particular (01.01.16): ${countParticular} lançamento(s) • Convênios (01.01.17): ${countConvenios} lançamento(s) • Demais naturezas descartadas.`;
+                document.getElementById('cr-spreadsheet-preview').classList.remove('hidden');
+                document.getElementById('btn-confirm-cr-spreadsheet').disabled = parsedRows.length === 0;
+            } catch (err) {
+                showToast('Erro ao ler planilha de Contas a Receber. Verifique o formato.');
+            }
+        }
+
+        async function confirmCrSpreadsheetImport() {
+            if (!pendingCrSpreadsheetParsed || pendingCrSpreadsheetParsed.length === 0) return;
+
+            const existingMap = new Map(receivables.map(r => [r.id, r]));
+            let inserted = 0;
+            let updated = 0;
+
+            pendingCrSpreadsheetParsed.forEach(item => {
+                if (existingMap.has(item.id)) {
+                    const prev = existingMap.get(item.id);
+                    existingMap.set(item.id, { ...item, status: prev.status === 'Recebido' ? 'Recebido' : item.status });
+                    updated++;
+                } else {
+                    existingMap.set(item.id, item);
+                    inserted++;
+                }
+            });
+
+            receivables = Array.from(existingMap.values());
+            closeCrSpreadsheetModal();
+            renderAllViews();
+            await persistAllState(true);
+            showToast(`Contas a Receber importado: ${inserted} novo(s) e ${updated} atualizado(s)!`);
+        }
+
+        // ---------------------------------------------------------
+        // 12. MÓDULO 5: NOTAS DE DÉBITO (COMPETÊNCIAS E CONFERÊNCIA)
         // ---------------------------------------------------------
         const BASE_ND_BUDGET_OPTIONS = [
             'MATERIAIS E MEDICAMENTOS DE USO NO PACIENTE',
@@ -5709,11 +6202,12 @@
         function getDebitNoteBudgetList(extraBudget = '') {
             const seen = new Set();
             const list = [];
-            const addItem = (val) => {
-                const clean = String(val || '').replace(/\s+/g, ' ').trim().toUpperCase();
-                if (!clean || clean === '__NEW__') return;
-                if (!seen.has(clean)) {
-                    seen.add(clean);
+            const addItem = (raw) => {
+                const clean = String(raw || '').replace(/\s+/g, ' ').trim().toUpperCase();
+                if (!clean) return;
+                const norm = clean.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                if (!seen.has(norm)) {
+                    seen.add(norm);
                     list.push(clean);
                 }
             };
