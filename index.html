@@ -317,34 +317,40 @@
 
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-xs text-slate-500">
                             <span id="table-summary-label">Carregando títulos...</span>
-                            <button onclick="clearPayablesFilters()" class="text-xs font-semibold text-unihealth-green hover:underline">Limpar filtros</button>
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="clearPayablesFilters()" class="text-xs font-semibold text-unihealth-green hover:underline">Limpar filtros</button>
+                                <button type="button" onclick="exportFilteredPayablesXLS()" title="Baixar títulos filtrados em Excel (.XLSX)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-unihealth-green text-unihealth-green hover:text-white border border-emerald-200 font-bold text-[11px] transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Baixar Filtrados (.XLSX)</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Tabela de Títulos -->
+                    <!-- Tabela de Títulos do Contas a Pagar -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
+                            <table class="w-full text-left border-collapse text-xs">
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500 select-none">
-                                        <th onclick="togglePayableSort('number')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Título / Tipo <span id="sort-ind-number"></span></th>
-                                        <th onclick="togglePayableSort('supplier')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Fornecedor <span id="sort-ind-supplier"></span></th>
-                                        <th onclick="togglePayableSort('issueDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Emissão <span id="sort-ind-issueDate"></span></th>
-                                        <th onclick="togglePayableSort('dueDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Vencimento <span id="sort-ind-dueDate">▲</span></th>
-                                        <th onclick="togglePayableSort('originalAmount')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green">Vlr. Original <span id="sort-ind-originalAmount"></span></th>
-                                        <th onclick="togglePayableSort('balance')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green">Saldo Aberto <span id="sort-ind-balance"></span></th>
-                                        <th onclick="togglePayableSort('status')" class="py-3 px-3 text-center cursor-pointer hover:text-unihealth-green">Status <span id="sort-ind-status"></span></th>
-                                        <th class="py-3 px-3 text-center">Ações</th>
+                                        <th onclick="togglePayableSort('number')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Título / Tipo <span id="sort-ind-number"></span></th>
+                                        <th onclick="togglePayableSort('supplier')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Fornecedor / Histórico <span id="sort-ind-supplier"></span></th>
+                                        <th onclick="togglePayableSort('issueDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Emissão <span id="sort-ind-issueDate"></span></th>
+                                        <th onclick="togglePayableSort('dueDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Vencimento <span id="sort-ind-dueDate">▲</span></th>
+                                        <th onclick="togglePayableSort('originalAmount')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green whitespace-nowrap">Vlr. Original <span id="sort-ind-originalAmount"></span></th>
+                                        <th onclick="togglePayableSort('balance')" class="py-3 px-3 text-right cursor-pointer hover:text-unihealth-green whitespace-nowrap">Saldo Aberto <span id="sort-ind-balance"></span></th>
+                                        <th onclick="togglePayableSort('status')" class="py-3 px-3 text-center cursor-pointer hover:text-unihealth-green whitespace-nowrap">Status <span id="sort-ind-status"></span></th>
+                                        <th class="py-3 px-3 text-center whitespace-nowrap">Ações</th>
                                     </tr>
                                 </thead>
-                                <tbody id="payables-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+                                <tbody id="payables-tbody" class="divide-y divide-slate-100"></tbody>
                             </table>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
                             <span id="pagination-info">Página 1 de 1</span>
                             <div class="flex items-center gap-2">
-                                <button id="btn-prev-page" onclick="changePage(-1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Anterior</button>
-                                <button id="btn-next-page" onclick="changePage(1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Próxima</button>
+                                <button id="btn-prev-page" onclick="changePage(-1)" disabled class="px-3 py-1 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Anterior</button>
+                                <button id="btn-next-page" onclick="changePage(1)" disabled class="px-3 py-1 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Próxima</button>
                             </div>
                         </div>
                     </div>
@@ -441,11 +447,17 @@
                                 </select>
                                 <input type="text" id="bank-filter-search" oninput="debouncedRenderBank()" placeholder="Buscar histórico, convênio ou dcto..." class="px-3 py-2 text-xs border border-slate-200 rounded-xl w-56">
                             </div>
-                            <span id="bank-tx-count-label" class="text-xs text-slate-500">0 lançamentos</span>
+                            <div class="flex items-center gap-2">
+                                <span id="bank-tx-count-label" class="text-xs text-slate-500">0 lançamentos</span>
+                                <button type="button" onclick="exportFilteredBankTransactionsXLS()" title="Baixar lançamentos bancários filtrados em Excel (.XLSX)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-unihealth-green text-unihealth-green hover:text-white border border-emerald-200 font-bold text-[11px] transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Baixar (.XLSX)</span>
+                                </button>
+                            </div>
                         </div>
 
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
+                            <table class="w-full text-left border-collapse text-xs">
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500">
                                         <th class="py-3 px-3">Data</th>
@@ -459,21 +471,21 @@
                                         <th class="py-3 px-3 text-center">Ação</th>
                                     </tr>
                                 </thead>
-                                <tbody id="bank-tx-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+                                <tbody id="bank-tx-tbody" class="divide-y divide-slate-100"></tbody>
                             </table>
                         </div>
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
                             <span id="bank-pagination-info">Página 1 de 1</span>
                             <div class="flex items-center gap-2">
-                                <button id="btn-prev-bank-page" onclick="changeBankPage(-1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Anterior</button>
-                                <button id="btn-next-bank-page" onclick="changeBankPage(1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Próxima</button>
+                                <button id="btn-prev-bank-page" onclick="changeBankPage(-1)" disabled class="px-3 py-1 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Anterior</button>
+                                <button id="btn-next-bank-page" onclick="changeBankPage(1)" disabled class="px-3 py-1 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Próxima</button>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- ================================================= -->
-                <!-- MÓDULO 3: CONTAS A RECEBER & CARTÕES PARCELADOS   -->
+                <!-- MÓDULO 3: CONTAS A RECEBER (CARTÕES & CONVÊNIOS)  -->
                 <!-- ================================================= -->
                 <section id="view-receivables" class="hidden space-y-5">
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -482,30 +494,30 @@
                             <p class="text-xs text-slate-500">Parcelas de crédito (30 em 30 dias), baixa automática por recebíveis Cielo, convênios manuais e recebimentos da CC 0001127-4</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="openCieloImportModal()" class="px-4 py-2 bg-unihealth-green hover:bg-unihealth-greenMid text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition-all">
-                                <span>Importar Cielo (Vendas / Recebíveis .PDF)</span>
+                            <button type="button" onclick="openCieloImportModal()" class="px-4 py-2 bg-unihealth-green hover:bg-unihealth-greenMid text-white text-xs font-bold rounded-xl shadow-sm transition-all">
+                                Importar Cielo (Vendas / Recebíveis .PDF)
                             </button>
-                            <button onclick="openCrSpreadsheetModal()" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-unihealth-green border border-emerald-200 text-xs font-bold rounded-xl transition-all">
+                            <button type="button" onclick="openCrSpreadsheetModal()" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-unihealth-green border border-emerald-200 text-xs font-bold rounded-xl transition-all">
                                 Importar Contas a Receber (.XLSX)
                             </button>
-                            <button onclick="openConveniosModal()" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold rounded-xl transition-all">
+                            <button type="button" onclick="openConveniosModal()" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold rounded-xl transition-all">
                                 + Lançar Convênios
                             </button>
-                            <button onclick="openBankPdfModal()" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold rounded-xl transition-all">
+                            <button type="button" onclick="openBankPdfModal()" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold rounded-xl transition-all">
                                 Importar Movimentação CC 0001127-4
                             </button>
-                            <button type="button" onclick="openClearReceivablesModal()" title="Apagar apenas os lançamentos de Contas a Receber no banco e no Drive" class="px-2.5 py-2 text-[11px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 rounded-xl transition-all">
+                            <button type="button" onclick="openClearReceivablesModal()" title="Apagar apenas os lançamentos de Contas a Receber" class="px-2.5 py-2 text-[11px] font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 rounded-xl transition-all">
                                 Limpar CR
                             </button>
                         </div>
                     </div>
 
                     <!-- 4 Cards de Resumo do Contas a Receber -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                         <div onclick="filterReceivablesByCard('all', 'Previsto')" class="bg-white p-4 rounded-2xl border border-emerald-200 hover:border-unihealth-green cursor-pointer shadow-sm transition-all">
                             <span id="cr-kpi-month-title" class="text-[11px] font-bold uppercase text-unihealth-green">A Receber no Mês Corrente</span>
                             <p id="cr-kpi-month-open" class="text-xl font-extrabold text-slate-800 mt-1.5">R$ 0,00</p>
-                            <div class="flex items-center justify-between gap-2 mt-1" onclick="event.stopPropagation()">
+                            <div class="flex items-center justify-between gap-1 mt-1" onclick="event.stopPropagation()">
                                 <span id="cr-kpi-month-sub" class="text-[11px] text-slate-500">0 título(s) no período</span>
                                 <label class="flex items-center gap-1 text-[10px] font-semibold text-slate-600">
                                     <span>Até:</span>
@@ -525,103 +537,121 @@
                                 <span class="text-[11px] font-bold uppercase text-indigo-700">Convênios &amp; Particular</span>
                                 <span class="text-[10px] font-bold bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded-full group-hover:bg-indigo-600 group-hover:text-white transition-all">+ Lançar</span>
                             </div>
-                            <p id="cr-kpi-convenios-open" class="text-xl font-extrabold text-indigo-900 mt-1.5">R$ 0,00</p>
+                            <p id="cr-kpi-convenios-open" class="text-xl font-extrabold text-indigo-950 mt-1.5">R$ 0,00</p>
                             <p id="cr-kpi-convenios-sub" class="text-[11px] text-slate-500 mt-0.5">0 título(s) previsto(s)</p>
                         </div>
 
                         <div onclick="openReceivedMonthBreakdownModal()" class="bg-gradient-to-br from-emerald-50 to-white p-4 rounded-2xl border border-emerald-200 hover:border-unihealth-green cursor-pointer shadow-sm transition-all group">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase text-emerald-700">Recebidos no Mês Corrente</span>
-                                <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Demonstrativo</span>
+                                <span class="text-[11px] font-bold uppercase text-unihealth-green">Recebidos no Mês Corrente</span>
+                                <span class="text-[10px] font-bold bg-emerald-100 text-unihealth-green px-2 py-0.5 rounded-full group-hover:bg-unihealth-green group-hover:text-white transition-all">Demonstrativo</span>
                             </div>
                             <p id="cr-kpi-received-month" class="text-xl font-extrabold text-unihealth-green mt-1.5">R$ 0,00</p>
-                            <p id="cr-kpi-received-sub" class="text-[10px] text-slate-500 mt-0.5">PIX: R$ 0,00 • Déb: R$ 0,00 • Créd: R$ 0,00 • Conv: R$ 0,00</p>
+                            <p id="cr-kpi-received-sub" class="text-[10px] text-slate-500 mt-0.5 truncate">PIX: R$ 0,00 • Déb: R$ 0,00 • Créd: R$ 0,00 • Conv: R$ 0,00</p>
                         </div>
                     </div>
 
                     <!-- Quadro Resumo Extratos Cielo + Fluxo Futuro de Recebimentos -->
-                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-stretch">
-                        <div class="bg-white p-4 rounded-2xl border border-sky-200 shadow-sm flex flex-col justify-between space-y-3">
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+                        <div class="xl:col-span-5 bg-white p-3.5 rounded-2xl border border-sky-200 shadow-sm flex flex-col justify-between space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
-                                <div>
-                                    <h3 class="text-xs font-extrabold uppercase text-sky-800">Resumo Extratos Cielo</h3>
-                                    <p class="text-[11px] text-slate-500">Consolidado das operações de cartão (Vendas e Recebíveis)</p>
+                                <div class="min-w-0">
+                                    <h3 class="text-xs font-extrabold uppercase text-sky-800 truncate">Resumo Extratos Cielo</h3>
+                                    <p class="text-[10.5px] text-slate-500 truncate">Consolidado das operações de cartão (Vendas e Recebíveis)</p>
                                 </div>
-                                <span id="cr-cielo-total-count" class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">0 lanç.</span>
+                                <span id="cr-cielo-total-count" class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full shrink-0">0 lanç.</span>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                                <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-100">
-                                    <span class="text-[10px] font-bold uppercase text-sky-700">Crédito a Receber</span>
-                                    <p id="cr-cielo-credit-open" class="text-sm font-extrabold text-sky-900 mt-0.5">R$ 0,00</p>
-                                    <span id="cr-cielo-credit-open-cnt" class="text-[10px] text-slate-500">0 parcela(s)</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                <div class="p-2 rounded-xl bg-sky-50/70 border border-sky-100 min-w-0">
+                                    <span class="block text-[9.5px] font-bold uppercase text-sky-700 truncate">Crédito a Receber</span>
+                                    <p id="cr-cielo-credit-open" class="text-[13px] font-extrabold text-sky-900 mt-0.5 truncate">R$ 0,00</p>
+                                    <span id="cr-cielo-credit-open-cnt" class="block text-[9.5px] text-slate-500 truncate">0 parcela(s)</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-100">
-                                    <span class="text-[10px] font-bold uppercase text-teal-700">Débito a Receber</span>
-                                    <p id="cr-cielo-debit-open" class="text-sm font-extrabold text-teal-900 mt-0.5">R$ 0,00</p>
-                                    <span id="cr-cielo-debit-open-cnt" class="text-[10px] text-slate-500">0 lançamento(s)</span>
+                                <div class="p-2 rounded-xl bg-teal-50/70 border border-teal-100 min-w-0">
+                                    <span class="block text-[9.5px] font-bold uppercase text-teal-700 truncate">Débito a Receber</span>
+                                    <p id="cr-cielo-debit-open" class="text-[13px] font-extrabold text-teal-900 mt-0.5 truncate">R$ 0,00</p>
+                                    <span id="cr-cielo-debit-open-cnt" class="block text-[9.5px] text-slate-500 truncate">0 lançamento(s)</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                                    <span class="text-[10px] font-bold uppercase text-slate-600">Total Geral Cielo</span>
-                                    <p id="cr-cielo-grand-total" class="text-sm font-extrabold text-slate-800 mt-0.5">R$ 0,00</p>
-                                    <span class="text-[10px] text-slate-500">Previsto + Recebido</span>
+                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+                                    <span class="block text-[9.5px] font-bold uppercase text-slate-600 truncate">Total Geral Cielo</span>
+                                    <p id="cr-cielo-grand-total" class="text-[13px] font-extrabold text-slate-800 mt-0.5 truncate">R$ 0,00</p>
+                                    <span class="block text-[9.5px] text-slate-500 truncate">Previsto + Recebido</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-3">
+                        <div class="xl:col-span-7 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div>
+                                <div class="min-w-0">
                                     <h3 class="text-xs font-extrabold uppercase text-slate-700">Fluxo Futuro de Recebimentos — Cartão de Crédito (30 em 30 dias)</h3>
-                                    <p class="text-[11px] text-slate-500">Parcelas geradas a partir das vendas no crédito e baixadas automaticamente pelos recebíveis Cielo</p>
+                                    <p class="text-[10.5px] text-slate-500">Parcelas geradas a partir das vendas no crédito e baixadas automaticamente pelos recebíveis Cielo</p>
                                 </div>
-                                <span id="cr-card-schedule-total" class="text-xs font-extrabold text-sky-800">Total a Receber Crédito: R$ 0,00</span>
+                                <span id="cr-card-schedule-total" class="text-xs font-extrabold text-sky-800 whitespace-nowrap">Total a Receber Crédito: R$ 0,00</span>
                             </div>
-                            <div id="cr-card-months-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                            <div id="cr-card-months-grid" class="grid grid-cols-2 sm:flex sm:flex-nowrap items-stretch gap-2"></div>
                         </div>
                     </div>
 
-                    <!-- Filtros e Tabela Completa do Contas a Receber -->
+                    <!-- Filtros, Totalizadores e Tabela Completa do Contas a Receber -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2">
+                                <select id="cr-filter-source" onchange="resetReceivablesPageAndRender()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">
+                                    <option value="all">Todas as Fontes</option>
+                                    <option value="Cielo">Cielo</option>
+                                    <option value="Protheus">Protheus</option>
+                                    <option value="CC 0001127-4">CC 0001127-4</option>
+                                </select>
                                 <select id="cr-filter-origin" onchange="resetReceivablesPageAndRender()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">
                                     <option value="all">Todas as Origens</option>
                                     <option value="Cartão de Crédito">Cartão de Crédito</option>
                                     <option value="Cartão de Débito">Cartão de Débito</option>
-                                    <option value="Particular">Particular (01.01.16)</option>
-                                    <option value="Convênio">Convênios (01.01.17)</option>
+                                    <option value="Particular">Particular</option>
+                                    <option value="Convênio">Convênio</option>
                                     <option value="PIX">PIX</option>
                                 </select>
-                                <select id="cr-filter-status" onchange="resetReceivablesPageAndRender()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">
+                                <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1" role="group" aria-label="Filtro rápido de status">
+                                    <button type="button" id="cr-btn-status-Previsto" onclick="setReceivablesQuickStatus('Previsto')" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-amber-800 transition-all">Previsto</button>
+                                    <button type="button" id="cr-btn-status-Recebido" onclick="setReceivablesQuickStatus('Recebido')" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-emerald-800 transition-all">Recebido</button>
+                                </div>
+                                <select id="cr-filter-status" onchange="resetReceivablesPageAndRender()" class="hidden">
                                     <option value="all">Todos os Status</option>
-                                    <option value="Previsto">Previsto (Em Aberto)</option>
-                                    <option value="Recebido">Recebido (Baixado)</option>
+                                    <option value="Previsto">Previsto</option>
+                                    <option value="Recebido">Recebido</option>
                                 </select>
-                                <input type="text" id="cr-filter-search" oninput="debouncedRenderReceivables()" placeholder="Buscar bandeira, convênio ou histórico..." class="px-3 py-2 text-xs border border-slate-200 rounded-xl w-52">
-                                <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl text-xs">
-                                    <span class="text-[10px] font-bold uppercase text-slate-500">Período Venda:</span>
-                                    <input type="date" id="cr-filter-date-start" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-slate-200 rounded bg-white">
-                                    <span class="text-slate-400">até</span>
-                                    <input type="date" id="cr-filter-date-end" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-slate-200 rounded bg-white">
-                                    <button type="button" onclick="clearReceivablesPeriodFilter()" title="Limpar datas" class="text-slate-400 hover:text-rose-600 font-bold px-1">&times;</button>
+                                <input type="text" id="cr-filter-search" oninput="debouncedRenderReceivables()" placeholder="Buscar bandeira, convênio ou histórico..." class="px-3 py-2 text-xs border border-slate-200 rounded-xl w-44">
+                                <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 px-2 py-1 rounded-xl">
+                                    <span class="text-[10px] font-bold uppercase text-slate-500">Venda:</span>
+                                    <input type="date" id="cr-filter-date-start" onchange="resetReceivablesPageAndRender()" class="text-[11px] border border-slate-200 rounded-lg px-1.5 py-0.5 bg-white">
+                                    <span class="text-[10px] text-slate-400">a</span>
+                                    <input type="date" id="cr-filter-date-end" onchange="resetReceivablesPageAndRender()" class="text-[11px] border border-slate-200 rounded-lg px-1.5 py-0.5 bg-white">
+                                    <button type="button" onclick="clearReceivablesPeriodFilter()" title="Limpar período de venda" class="text-xs font-bold text-slate-400 hover:text-rose-600 px-0.5">&times;</button>
+                                </div>
+                                <div class="flex items-center gap-1 bg-emerald-50/60 border border-emerald-200 px-2 py-1 rounded-xl">
+                                    <span class="text-[10px] font-bold uppercase text-unihealth-green">Recebido:</span>
+                                    <input type="date" id="cr-filter-rec-start" onchange="resetReceivablesPageAndRender()" class="text-[11px] border border-emerald-200 rounded-lg px-1.5 py-0.5 bg-white">
+                                    <span class="text-[10px] text-slate-400">a</span>
+                                    <input type="date" id="cr-filter-rec-end" onchange="resetReceivablesPageAndRender()" class="text-[11px] border border-emerald-200 rounded-lg px-1.5 py-0.5 bg-white">
+                                    <button type="button" onclick="clearReceivablesReceivedPeriodFilter()" title="Limpar período de recebimento" class="text-xs font-bold text-slate-400 hover:text-rose-600 px-0.5">&times;</button>
                                 </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 text-xs">
-                                <span id="cr-count-label" class="text-slate-500 font-semibold">0 recebível(is)</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">Total Venda: <strong id="cr-total-sale-val">R$ 0,00</strong></span>
-                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-unihealth-greenDark font-bold">Total Parcela: <strong id="cr-total-installment-val">R$ 0,00</strong></span>
-                                <button type="button" onclick="exportFilteredReceivablesXLS()" title="Baixar lista filtrada em Excel (.XLSX)" class="p-1.5 rounded-lg bg-emerald-50 hover:bg-unihealth-green text-unihealth-green hover:text-white border border-emerald-200 transition-all">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="cr-count-label" class="text-xs text-slate-500">0 recebível(is)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Total Venda: <strong id="cr-total-sale-val">R$ 0,00</strong></span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-unihealth-greenDark text-xs font-bold">Total Parcela: <strong id="cr-total-installment-val">R$ 0,00</strong></span>
+                                <button type="button" onclick="exportFilteredReceivablesXLS()" title="Baixar títulos filtrados em Excel (.XLSX)" class="p-2 rounded-xl bg-emerald-50 hover:bg-unihealth-green text-unihealth-green hover:text-white border border-emerald-200 transition-all">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                                 </button>
                             </div>
                         </div>
 
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
+                            <table class="w-full text-left border-collapse text-xs">
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500 select-none">
                                         <th onclick="toggleReceivableSort('saleDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Data da Venda <span id="cr-sort-ind-saleDate"></span></th>
                                         <th onclick="toggleReceivableSort('expectedDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Data Prevista <span id="cr-sort-ind-expectedDate">▲</span></th>
+                                        <th onclick="toggleReceivableSort('receivedDate')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Data Recebimento <span id="cr-sort-ind-receivedDate"></span></th>
                                         <th onclick="toggleReceivableSort('origin')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Origem <span id="cr-sort-ind-origin"></span></th>
                                         <th onclick="toggleReceivableSort('payerName')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green">Convênio / Bandeira / Pagador <span id="cr-sort-ind-payerName"></span></th>
                                         <th onclick="toggleReceivableSort('installmentLabel')" class="py-3 px-3 cursor-pointer hover:text-unihealth-green whitespace-nowrap">Parcela <span id="cr-sort-ind-installmentLabel"></span></th>
@@ -632,23 +662,22 @@
                                         <th class="py-3 px-3 text-center whitespace-nowrap">Ações</th>
                                     </tr>
                                 </thead>
-                                <tbody id="cr-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+                                <tbody id="cr-tbody" class="divide-y divide-slate-100"></tbody>
                                 <tfoot>
                                     <tr class="bg-slate-50 border-t-2 border-slate-200 text-xs font-extrabold text-slate-800">
-                                        <td colspan="6" class="py-2.5 px-3 text-right uppercase text-[11px] text-slate-500">Totais dos Lançamentos Exibidos:</td>
-                                        <td id="cr-tfoot-sale-total" class="py-2.5 px-3 text-right whitespace-nowrap text-slate-800">R$ 0,00</td>
+                                        <td colspan="7" class="py-2.5 px-3 text-right uppercase text-[10px] text-slate-500">Totais dos Lançamentos Exibidos:</td>
+                                        <td id="cr-tfoot-sale-total" class="py-2.5 px-3 text-right whitespace-nowrap text-slate-700">R$ 0,00</td>
                                         <td id="cr-tfoot-installment-total" class="py-2.5 px-3 text-right whitespace-nowrap text-unihealth-green">R$ 0,00</td>
                                         <td colspan="2"></td>
                                     </tr>
                                 </tfoot>
                             </table>
                         </div>
-
-                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
                             <span id="cr-pagination-info">Página 1 de 1</span>
                             <div class="flex items-center gap-2">
-                                <button id="btn-prev-cr-page" onclick="changeReceivablesPage(-1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Anterior</button>
-                                <button id="btn-next-cr-page" onclick="changeReceivablesPage(1)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Próxima</button>
+                                <button id="btn-prev-cr-page" onclick="changeReceivablesPage(-1)" disabled class="px-3 py-1 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Anterior</button>
+                                <button id="btn-next-cr-page" onclick="changeReceivablesPage(1)" disabled class="px-3 py-1 bg-white border border-slate-200 rounded-lg font-semibold disabled:opacity-40">Próxima</button>
                             </div>
                         </div>
                     </div>
@@ -714,7 +743,13 @@
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="px-5 py-3.5 bg-[#013A19] text-white flex flex-wrap items-center justify-between gap-2">
                             <span id="cf-closing-title" class="text-sm font-extrabold">Fechamento de Caixa Previsto</span>
-                            <span id="cf-closing-badge" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-emerald-100">Competência</span>
+                            <div class="flex items-center gap-2">
+                                <span id="cf-closing-badge" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-emerald-100">Competência</span>
+                                <button type="button" onclick="exportCashFlowClosingXLS()" title="Baixar Fechamento de Caixa exibido em Excel (.XLSX)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white hover:text-[#013A19] text-white font-bold text-xs transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Baixar (.XLSX)</span>
+                                </button>
+                            </div>
                         </div>
                         <div id="cf-closing-breakdown-body" class="divide-y divide-slate-100"></div>
                     </div>
@@ -771,6 +806,10 @@
                                     </button>
                                 </div>
                                 <span id="nd-count-label" class="text-xs text-slate-500">0 lançamento(s)</span>
+                                <button type="button" onclick="exportDebitNotesExcel()" title="Baixar Notas de Débito filtradas em Excel (.XLSX)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-unihealth-green text-unihealth-green hover:text-white border border-emerald-200 font-bold text-[11px] transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Baixar (.XLSX)</span>
+                                </button>
                             </div>
                         </div>
 
@@ -1292,33 +1331,66 @@
         </div>
     </div>
 
-    <!-- MODAL 7E: IMPORTAR EXTRATO DE VENDAS E RECEBÍVEIS CIELO (.PDF) -->
+    <!-- MODAL 7E: IMPORTAR CIELO (.PDF VENDAS & RECEBÍVEIS) -->
     <div id="cielo-import-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-5 py-4 bg-sky-900 text-white flex items-center justify-between">
+            <div class="px-5 py-4 bg-[#013A19] text-white flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold">Importar Extratos Cielo — Vendas &amp; Recebíveis (.PDF)</h3>
-                    <p class="text-[11px] text-sky-200">Selecione juntos ou separadamente o <strong>Extrato de Vendas</strong> e o <strong>Extrato de Recebíveis</strong> (carga inicial ou atualização diária)</p>
+                    <h3 class="text-sm font-extrabold">Importar Relatórios Cielo (.PDF — Vendas &amp; Recebíveis)</h3>
+                    <p class="text-[11px] text-emerald-200">Lê vendas diárias (gera parcelas 30 em 30 dias) e baixa automaticamente pelo extrato de recebíveis</p>
                 </div>
                 <button onclick="closeCieloImportModal()" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
             </div>
             <div class="p-5 space-y-4">
-                <div class="border-2 border-dashed border-sky-300 rounded-2xl p-6 text-center hover:border-sky-600 transition-all bg-sky-50/30">
+                <div class="border-2 border-dashed border-emerald-300 rounded-2xl p-6 text-center hover:border-unihealth-green transition-all bg-emerald-50/20">
                     <input type="file" id="cielo-pdf-input" accept=".pdf" multiple onchange="handleCieloFilesSelect(event)" class="hidden">
                     <label for="cielo-pdf-input" class="cursor-pointer space-y-2 block">
-                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mx-auto font-bold">+</div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-unihealth-green flex items-center justify-center mx-auto font-bold">+</div>
                         <p class="text-xs font-bold text-slate-700">Clique para selecionar os arquivos PDF da Cielo (Vendas e/ou Recebíveis)</p>
-                        <p class="text-[11px] text-slate-500">Baixa parcelas existentes ou cria + baixa imediatamente e projeta parcelas seguintes de 30 em 30 dias</p>
+                        <p class="text-[11px] text-slate-500">Suporta seleção múltipla simultânea • Baixa 1-para-1 e agrupada sem duplicidades</p>
                     </label>
                 </div>
-                <div id="cielo-preview-box" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs space-y-1">
-                    <p id="cielo-preview-summary" class="font-bold text-sky-900"></p>
-                    <p id="cielo-preview-details" class="text-[11px] text-sky-700"></p>
+                <div id="cielo-preview-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs space-y-1">
+                    <p id="cielo-preview-summary" class="font-bold text-unihealth-greenDark"></p>
+                    <p id="cielo-preview-details" class="text-[11px] text-emerald-800"></p>
                 </div>
             </div>
             <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
-                <button onclick="closeCieloImportModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 rounded-xl">Cancelar</button>
-                <button id="btn-confirm-cielo" onclick="confirmCieloImport()" disabled class="px-4 py-2 text-xs font-bold text-white bg-unihealth-green rounded-xl disabled:opacity-40">Confirmar Processamento e Salvar no Drive</button>
+                <button type="button" onclick="closeCieloImportModal()" class="px-4 py-2 font-semibold text-slate-600 rounded-xl">Cancelar</button>
+                <button id="btn-confirm-cielo" onclick="confirmCieloImport()" disabled class="px-4 py-2 font-bold text-white bg-unihealth-green rounded-xl disabled:opacity-40">Confirmar Processamento e Salvar no Drive</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 7E-2: RELATÓRIO DE CONCILIAÇÃO / ITENS NÃO LOCALIZADOS NA BAIXA CIELO -->
+    <div id="cielo-unmatched-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-amber-300 overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 bg-amber-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-sm font-extrabold">Conferência Manual — Recebíveis Cielo Não Localizados</h3>
+                    <p id="cielo-unmatched-subtitle" class="text-[11px] text-amber-100">Os registros abaixo constam no extrato de recebíveis, mas não encontraram venda em aberto correspondente</p>
+                </div>
+                <button onclick="closeCieloUnmatchedModal()" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+            </div>
+            <div class="p-4 overflow-y-auto flex-1 space-y-2 text-xs">
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-500">
+                                <th class="py-2 px-3">Data Pgto</th>
+                                <th class="py-2 px-3">Data Lançamento</th>
+                                <th class="py-2 px-3">Forma / Parcela</th>
+                                <th class="py-2 px-3">Bandeira</th>
+                                <th class="py-2 px-3 text-right">Valor Líquido</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cielo-unmatched-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+                <p class="text-[11px] text-slate-500">Verifique se o extrato de vendas da data correspondente já foi importado ou realize a baixa manual na grade do Contas a Receber.</p>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeCieloUnmatchedModal()" class="px-4 py-2 text-xs font-bold text-white bg-unihealth-green rounded-xl">Entendi, Conferir Depois</button>
             </div>
         </div>
     </div>
@@ -1630,6 +1702,37 @@
             <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
                 <button onclick="closeCrSpreadsheetModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 rounded-xl">Cancelar</button>
                 <button id="btn-confirm-cr-spreadsheet" onclick="confirmCrSpreadsheetImport()" disabled class="px-4 py-2 text-xs font-bold text-white bg-unihealth-green rounded-xl disabled:opacity-40">Confirmar Importação e Salvar no Drive</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 12: CONFIGURAÇÃO GOOGLE DRIVE SYNC -->
+    <div id="gdrive-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-[#013A19] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-sm font-extrabold">Sincronização em Nuvem — Google Drive (DB_Unihealth)</h3>
+                    <p class="text-[11px] text-emerald-200">Endereço do Web App Google Apps Script</p>
+                </div>
+                <button onclick="closeGDriveModal()" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+            </div>
+            <div class="p-5 space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">URL do Google Apps Script</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="gdrive-url-input" class="flex-1 px-3 py-2 border border-slate-200 rounded-xl font-mono text-[11px]">
+                        <button type="button" onclick="copyCurrentGDriveUrl()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">Copiar</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-600 mb-1">Senha Administrativa para Alterar URL</label>
+                    <input type="password" id="gdrive-admin-password" placeholder="Digite a senha administrativa" class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+                    <p id="gdrive-auth-error" class="hidden text-rose-600 font-semibold mt-1">Senha administrativa incorreta.</p>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeGDriveModal()" class="px-4 py-2 font-semibold text-slate-600 rounded-xl">Fechar</button>
+                    <button type="button" onclick="saveGDriveUrlAndSync()" class="px-4 py-2 font-bold text-white bg-unihealth-green rounded-xl">Salvar e Sincronizar</button>
+                </div>
             </div>
         </div>
     </div>
@@ -2543,6 +2646,11 @@
             renderPayablesTable();
         }
 
+        let lastFilteredPayablesCache = [];
+        let lastFilteredBankTxCache = [];
+        let lastCashFlowExportRows = [];
+        let lastCashFlowExportMeta = { title: 'Fechamento de Caixa', badge: '' };
+
         function renderPayablesTable() {
             const tbody = document.getElementById('payables-tbody');
             if (!tbody) return;
@@ -2642,6 +2750,8 @@
                     return (va < vb ? -1 : (va > vb ? 1 : 0)) * dirMult;
                 });
             }
+
+            lastFilteredPayablesCache = filtered.slice();
 
             document.getElementById('table-summary-label').textContent =
                 `Exibindo ${filtered.length} título(s) • Total filtrado: ${formatCurrency(totalFilteredVal)}`;
@@ -3049,11 +3159,40 @@
             a.click();
         }
 
-        // ---------------------------------------------------------
-        // 6. IMPORTADOR TOTVS PROTHEUS (.CSV / .XLSX — TODAS AS ABAS)
-        // ---------------------------------------------------------
-        function normalizeColKey(k) {
-            return String(k || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        function exportFilteredPayablesXLS() {
+            const rowsToExport = lastFilteredPayablesCache || [];
+            if (rowsToExport.length === 0) {
+                showToast('Nenhum título filtrado para exportar.');
+                return;
+            }
+            const statusLabels = {
+                vencido: 'Vencido',
+                hoje: 'Vence Hoje',
+                '7dias': 'Até 7 dias',
+                '7a15dias': '7 a 15 dias',
+                futuro: 'A Vencer',
+                pago: 'Pago'
+            };
+            const sheetData = rowsToExport.map(item => ({
+                'Título / NF': item.number || '',
+                'Tipo': item.type || 'NF',
+                'Fornecedor': item.supplier || '',
+                'Emissão': formatDateBR(item.issueDate),
+                'Vencimento': formatDateBR(item.dueDate),
+                'Vlr. Original (R$)': Number(Number(item.originalAmount || 0).toFixed(2)),
+                'Saldo Aberto (R$)': Number(Number(item.balance || 0).toFixed(2)),
+                'Status': statusLabels[item._bucket] || item.status || 'Aberto',
+                'Histórico': item.history || ''
+            }));
+            const ws = XLSX.utils.json_to_sheet(sheetData);
+            ws['!cols'] = [
+                { wch: 18 }, { wch: 8 }, { wch: 38 }, { wch: 13 },
+                { wch: 13 }, { wch: 18 }, { wch: 18 }, { wch: 14 }, { wch: 40 }
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Contas_a_Pagar');
+            XLSX.writeFile(wb, `Contas_a_Pagar_Filtrado_${getTodayISODate()}.xlsx`);
+            showToast(`Planilha Excel baixada com ${rowsToExport.length} título(s) filtrado(s)!`);
         }
 
         function pickColumnValue(normObj, exactKeys, partialKeys) {
@@ -3068,6 +3207,14 @@
                 }
             }
             return '';
+        }
+
+        function normalizeColKey(raw) {
+            return String(raw || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toLowerCase();
         }
 
         function openProtheusModal() {
@@ -3567,6 +3714,8 @@
                 return da < db ? 1 : (da > db ? -1 : 0);
             });
 
+            lastFilteredBankTxCache = filteredTx.slice();
+
             document.getElementById('bank-tx-count-label').textContent = `${filteredTx.length} lançamento(s)`;
             const tbody = document.getElementById('bank-tx-tbody');
             if (!tbody) return;
@@ -3652,7 +3801,34 @@
             showToast(`${count} lançamento(s) conciliado(s) automaticamente!`);
         }
 
-        // Modal Contrato Unimed 12 Meses
+        function exportFilteredBankTransactionsXLS() {
+            const rowsToExport = lastFilteredBankTxCache || [];
+            if (rowsToExport.length === 0) {
+                showToast('Nenhum lançamento bancário filtrado para exportar.');
+                return;
+            }
+            const sheetData = rowsToExport.map(t => ({
+                'Data': formatDateBR(t.date),
+                'Conta': t.accountId || '',
+                'Documento': t.doc || '-',
+                'Lançamento / Histórico': t.description || '',
+                'Pagador / Convênio': t.payerName || 'Não identificado',
+                'Categoria': t.category || 'Movimentação',
+                'Crédito (R$)': Number(Number(t.credit || 0).toFixed(2)),
+                'Débito (R$)': Number(Number(t.debit || 0).toFixed(2)),
+                'Status': t.status || 'Pendente'
+            }));
+            const ws = XLSX.utils.json_to_sheet(sheetData);
+            ws['!cols'] = [
+                { wch: 13 }, { wch: 13 }, { wch: 14 }, { wch: 44 },
+                { wch: 28 }, { wch: 26 }, { wch: 16 }, { wch: 16 }, { wch: 14 }
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Conciliacao_Bancaria');
+            XLSX.writeFile(wb, `Conciliacao_Bancaria_Filtrada_${getTodayISODate()}.xlsx`);
+            showToast(`Planilha Excel baixada com ${rowsToExport.length} lançamento(s) bancário(s)!`);
+        }
+
         function openUnimedContractModal() {
             renderUnimedContractTable();
             const m = document.getElementById('unimed-contract-modal');
@@ -4140,6 +4316,58 @@
                 : `Fechamento de Caixa Previsto — Posição em ${closingDateBR}`;
             document.getElementById('cf-closing-badge').textContent = `${effectiveYMs.length} mês(es): ${effectiveYMs.map(ym => shortMonthNames[ym]).join(', ')}`;
 
+            lastCashFlowExportMeta = {
+                title: document.getElementById('cf-closing-title').textContent,
+                badge: document.getElementById('cf-closing-badge').textContent
+            };
+            lastCashFlowExportRows = [
+                {
+                    descricao: `Valor do Contrato Unimed (${effectiveYMs.length > 1 ? 'Período' : 'Competência'})`,
+                    detalhe: `Valor contratual bruto previsto para ${effectiveYMs.map(ym => shortMonthNames[ym]).join(', ')}`,
+                    valor: Number(totalContractValue.toFixed(2))
+                },
+                {
+                    descricao: `Valor Recebido pela Operadora (${effectiveYMs.length > 1 ? 'Período' : 'Competência'})`,
+                    detalhe: 'Repasses efetivamente recebidos na CC 0001234-3 no período selecionado',
+                    valor: Number(totalUnimedReceived.toFixed(2))
+                },
+                {
+                    descricao: `(+) ${isPastPeriod ? `Valor Disponível Bruto no Final de ${shortMonthNames[lastYM]}` : 'Valor Disponível Bruto Atual em Contas Bancárias'}`,
+                    detalhe: isPastPeriod ? 'Saldo apurado no fechamento do extrato da competência' : 'Soma dos saldos atuais das 3 contas (CC 1234-3 + CC 1127-4 + CC 1133-9)',
+                    valor: Number(endSnapshot.gross.toFixed(2))
+                },
+                {
+                    descricao: `(−) Provisões Guardadas (CC 0001133-9) ${isPastPeriod ? `em ${shortMonthNames[lastYM]}` : ''}`.trim(),
+                    detalhe: isPastPeriod ? `Saldo reservado na conta de provisões no fechamento de ${shortMonthNames[lastYM]}` : 'Recurso segregado de provisões trabalhistas',
+                    valor: Number((-Math.abs(endSnapshot.prov)).toFixed(2))
+                },
+                {
+                    descricao: '(=) Base Disponível Livre das Provisões',
+                    detalhe: 'Total Disponível − Provisões Guardadas',
+                    valor: Number(endSnapshot.free.toFixed(2))
+                },
+                {
+                    descricao: isPastPeriod ? 'Valor Pendente de Repasse pela Operadora (Informativo)' : `(+) Valor Pendente de Repasse pela Operadora (${effectiveYMs.length > 1 ? 'Período' : 'Mês'})`,
+                    detalhe: isPastPeriod ? 'Contrato − Pagos Operadora − Recebido no Extrato (não soma no fechamento passado)' : 'Contrato − Pagos Operadora − Recebido no Extrato',
+                    valor: Number(totalUnimedPending.toFixed(2))
+                },
+                {
+                    descricao: isPastPeriod ? 'Total Recebido no Período (Cartões + Convênios + PIX)' : '(+) Contas a Receber Previsto no Período (Cartões + Convênios)',
+                    detalhe: isPastPeriod ? `${totalCrCount} recebimento(s) efetivado(s) na competência selecionada` : `${totalCrCount} recebível(is) previsto(s) no período selecionado`,
+                    valor: Number(totalCrAmount.toFixed(2))
+                },
+                {
+                    descricao: isPastPeriod ? 'Total Pago no Período (Saídas / Liquidações)' : '(−) Total a Pagar no Período (CP + Previstos)',
+                    detalhe: isPastPeriod ? `${totalCpCount} pagamento(s) liquidado(s) no período selecionado` : `${totalCpCount} título(s) em aberto (inclui ${formatCurrency(totalPlanned)} de pagamentos previstos)`,
+                    valor: Number((isPastPeriod ? totalCpAmount : -Math.abs(totalCpAmount)).toFixed(2))
+                },
+                {
+                    descricao: `(=) ${isPastPeriod ? `Saldo Total no Fechamento de ${closingDateBR}` : `Saldo Previsto para ${closingDateBR}`}`,
+                    detalhe: isPastPeriod ? 'Saldo disponível livre das provisões apurado em conta no fechamento do mês' : '(Base Disponível Livre) + Pendente Unimed + Contas a Receber − Total a Pagar',
+                    valor: Number(closingBalance.toFixed(2))
+                }
+            ];
+
             const bodyEl = document.getElementById('cf-closing-breakdown-body');
             if (bodyEl) {
                 bodyEl.innerHTML = `
@@ -4245,14 +4473,31 @@
             }
         }
 
-        // ---------------------------------------------------------
-        // 9. IMPORTADOR DE EXTRATOS PDF BRADESCO E PLANILHAS CC 0001127-4
-        // ---------------------------------------------------------
+        function exportCashFlowClosingXLS() {
+            if (!lastCashFlowExportRows || lastCashFlowExportRows.length === 0) {
+                renderCashFlowModule();
+            }
+            const aoa = [
+                [lastCashFlowExportMeta.title || 'Fechamento de Caixa', '', lastCashFlowExportMeta.badge || ''],
+                ['Linha do Demonstrativo', 'Memória / Observação', 'Valor (R$)'],
+                ...lastCashFlowExportRows.map(r => [r.descricao, r.detalhe, r.valor])
+            ];
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = [{ wch: 56 }, { wch: 58 }, { wch: 20 }];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Fluxo_de_Caixa');
+            XLSX.writeFile(wb, `Fluxo_de_Caixa_${getTodayISODate()}.xlsx`);
+            showToast('Fechamento do Fluxo de Caixa exportado para Excel (.XLSX)!');
+        }
+
         function openBankPdfModal() {
             pendingBankParsed = null;
-            document.getElementById('bank-pdf-input').value = '';
-            document.getElementById('bank-pdf-preview').classList.add('hidden');
-            document.getElementById('btn-confirm-bank-pdf').disabled = true;
+            const inp = document.getElementById('bank-pdf-input');
+            if (inp) inp.value = '';
+            const prev = document.getElementById('bank-pdf-preview');
+            if (prev) prev.classList.add('hidden');
+            const btn = document.getElementById('btn-confirm-bank-pdf');
+            if (btn) btn.disabled = true;
             const m = document.getElementById('bank-pdf-modal');
             m.classList.remove('hidden');
             m.classList.add('flex');
@@ -4743,6 +4988,7 @@
                             id: `CR-${tx.id}`,
                             bankTxId: tx.id,
                             expectedDate: tx.date,
+                            receivedDate: tx.date,
                             origin,
                             payerName: tx.payerName || 'A identificar (CC 0001127-4)',
                             installmentLabel: '1/1',
@@ -4788,6 +5034,60 @@
             const m = document.getElementById('cielo-import-modal');
             m.classList.add('hidden');
             m.classList.remove('flex');
+        }
+
+        function openCieloUnmatchedModal(unmatchedList, settledSummaryText) {
+            const subEl = document.getElementById('cielo-unmatched-subtitle');
+            if (subEl) subEl.textContent = settledSummaryText;
+            const tbody = document.getElementById('cielo-unmatched-tbody');
+            if (tbody) {
+                tbody.innerHTML = (unmatchedList || []).map(u => `
+                    <tr class="hover:bg-amber-50/40">
+                        <td class="py-2 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(u.payDate)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(u.saleDate)}</td>
+                        <td class="py-2 px-3 text-slate-600">${escapeHTML(u.formaPagamento || u.tipoLancamento || '-')}</td>
+                        <td class="py-2 px-3 font-bold text-slate-800">${escapeHTML(u.brand || '-')}</td>
+                        <td class="py-2 px-3 text-right whitespace-nowrap font-extrabold text-amber-800">${formatCurrency(u.net)}</td>
+                    </tr>
+                `).join('');
+            }
+            const m = document.getElementById('cielo-unmatched-modal');
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+
+        function closeCieloUnmatchedModal() {
+            const m = document.getElementById('cielo-unmatched-modal');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function findUniqueSubsetMatchingAmount(candidates, targetNet, tolerance = 0.05) {
+            const n = candidates.length;
+            if (n < 2 || n > 14) return null;
+            const matches = [];
+            const maxMask = 1 << n;
+            for (let mask = 3; mask < maxMask; mask++) {
+                // Garante pelo menos 2 itens no subconjunto
+                if ((mask & (mask - 1)) === 0) continue;
+                let sum = 0;
+                const subset = [];
+                for (let i = 0; i < n; i++) {
+                    if (mask & (1 << i)) {
+                        sum += Number(candidates[i].amount || 0);
+                        subset.push(candidates[i]);
+                    }
+                }
+                if (Math.abs(sum - targetNet) <= tolerance) {
+                    matches.push(subset);
+                    if (matches.length > 1) return null; // Há ambiguidade entre combinações diferentes
+                }
+            }
+            return matches.length === 1 ? matches[0] : null;
         }
 
         function parseCieloMoneyTriplet(line) {
@@ -5089,1075 +5389,108 @@
             });
 
             let settledCount = 0;
-            let createdAndSettledCount = 0;
-            let futureInstallmentsCreated = 0;
+            let groupedSettledCount = 0;
+            let feesRecordedCount = 0;
+            const unmatchedReceivables = [];
             const recOccMap = {};
 
+            const normalizeBrandKey = (b) => String(b || '').trim().toLowerCase();
+            const isSameModality = (r, isDebitPay) => isDebitPay ? isDebitCardReceivableItem(r) : isCreditCardReceivableItem(r);
+
             receivablesPayments.forEach((pay) => {
-                const instLabel = pay.instLabel || `${String(pay.instNum).padStart(2, '0')}/${String(pay.instTot).padStart(2, '0')}`;
-                const payOrigin = pay.formaPagamento || pay.origin || 'Crédito à vista';
-                const payCategoryGroup = pay.categoryGroup || (/D[eé]bito/i.test(payOrigin) ? 'Cartão de Débito' : 'Cartão de Crédito');
+                // Ignora status não pago caso exista no extrato
+                if (/rejeitad|cancelad|pendente/i.test(pay.rawStatus || '')) return;
 
-                const match = !pay.isFee
-                    ? (receivables.find(r =>
-                        r.status !== 'Recebido' &&
-                        (r.categoryGroup === payCategoryGroup || r.origin === payCategoryGroup || /Cr[eé]dito/i.test(r.origin || '')) &&
-                        r.saleDate === pay.saleDate &&
-                        r.installmentLabel === instLabel &&
-                        Math.abs(Number(r.grossAmount || r.amount) - pay.gross) <= 0.25
-                    ) || receivables.find(r =>
-                        r.status !== 'Recebido' &&
-                        (r.categoryGroup === payCategoryGroup || r.origin === payCategoryGroup || /Cr[eé]dito/i.test(r.origin || '')) &&
-                        r.saleDate === pay.saleDate &&
-                        r.installmentLabel === instLabel &&
-                        Math.abs(Number(r.amount) - pay.net) <= 0.25
-                    ))
-                    : null;
-
-                if (match) {
-                    match.status = 'Recebido';
-                    match.expectedDate = pay.payDate;
-                    match.origin = payOrigin;
-                    match.categoryGroup = payCategoryGroup;
-                    match.payerName = pay.brand;
-                    match.brand = pay.brand;
-                    match.installmentLabel = instLabel;
-                    match.amount = pay.net;
-                    match.notes = `Lanç. ${formatDateBR(pay.saleDate)} • ${pay.tipoLancamento || payOrigin} • Baixado em ${formatDateBR(pay.payDate)}`;
-                    settledCount++;
-                } else {
-                    const occBase = `${pay.payDate}|${pay.saleDate}|${payOrigin}|${pay.brand}|${instLabel}|${pay.net.toFixed(2)}`;
-                    recOccMap[occBase] = (recOccMap[occBase] || 0) + 1;
-                    const recUid = `CIELO-REC-${occBase}#${recOccMap[occBase]}`;
-
-                    if (!existingIds.has(recUid)) {
+                if (pay.isFee) {
+                    const feeBase = `CIELO-FEE-${pay.payDate}|${pay.saleDate}|${pay.formaPagamento}|${pay.net.toFixed(2)}`;
+                    recOccMap[feeBase] = (recOccMap[feeBase] || 0) + 1;
+                    const feeUid = `${feeBase}#${recOccMap[feeBase]}`;
+                    if (!existingIds.has(feeUid)) {
                         receivables.push({
-                            id: recUid,
+                            id: feeUid,
                             saleDate: pay.saleDate,
                             expectedDate: pay.payDate,
-                            origin: payOrigin,
-                            categoryGroup: payCategoryGroup,
-                            payerName: pay.brand,
-                            brand: pay.brand,
-                            installmentLabel: instLabel,
-                            instNum: pay.instNum,
-                            instTot: pay.instTot,
+                            receivedDate: pay.payDate,
+                            origin: pay.formaPagamento || 'Tarifa Cielo',
+                            categoryGroup: 'Cartão de Crédito',
+                            payerName: pay.brand || 'Cielo',
+                            brand: pay.brand || 'Cielo',
+                            installmentLabel: '01/01',
+                            instNum: 1,
+                            instTot: 1,
                             grossAmount: pay.gross,
-                            saleTotalAmount: Number((pay.net * (pay.instTot || 1)).toFixed(2)),
+                            saleTotalAmount: pay.net,
                             amount: pay.net,
                             status: 'Recebido',
-                            notes: `Lanç. ${formatDateBR(pay.saleDate)} • ${pay.tipoLancamento || payOrigin} (Bruto ${formatCurrency(pay.gross)})`
+                            notes: `Tarifa / Ajuste Cielo • Lanç. ${formatDateBR(pay.saleDate)} • Pgto ${formatDateBR(pay.payDate)}`
                         });
-                        existingIds.add(recUid);
-                        createdAndSettledCount++;
+                        existingIds.add(feeUid);
+                        feesRecordedCount++;
                     }
+                    return;
                 }
 
-                // Se houver parcelas seguintes a receber (ex.: 01/03 -> gera 02/03 e 03/03), projeta mês a mês (+30 dias por parcela)
-                if (!pay.isFee && pay.instTot > 1 && pay.instNum < pay.instTot) {
-                    for (let nextInst = pay.instNum + 1; nextInst <= pay.instTot; nextInst++) {
-                        const monthsAhead = nextInst - pay.instNum;
-                        const nextExpectedDate = addDaysISO(pay.payDate, monthsAhead * 30);
-                        const nextInstLabel = `${String(nextInst).padStart(2, '0')}/${String(pay.instTot).padStart(2, '0')}`;
-                        const nextOrigin = payOrigin.replace(/\b\d{2}\/\d{2}\b/, nextInstLabel);
+                const instLabel = pay.instLabel || `${String(pay.instNum).padStart(2, '0')}/${String(pay.instTot).padStart(2, '0')}`;
+                const payBrandKey = normalizeBrandKey(pay.brand);
+                const isDebitPay = !!pay.isDebit || pay.categoryGroup === 'Cartão de Débito';
 
-                        const alreadyExists = receivables.some(r =>
-                            r.saleDate === pay.saleDate &&
-                            r.installmentLabel === nextInstLabel &&
-                            String(r.brand || r.payerName || '').toLowerCase() === String(pay.brand || '').toLowerCase() &&
-                            Math.abs(Number(r.grossAmount || r.amount) - pay.gross) <= 0.25
-                        );
+                // Candidatos em aberto na mesma Data do Lançamento (saleDate), Bandeira e Modalidade (Débito ou Crédito)
+                const openCandidates = receivables.filter(r =>
+                    r.status !== 'Recebido' &&
+                    isSameModality(r, isDebitPay) &&
+                    r.saleDate === pay.saleDate &&
+                    normalizeBrandKey(r.brand || r.payerName) === payBrandKey &&
+                    (isDebitPay || !pay.instTot || pay.instTot <= 1 || r.installmentLabel === instLabel)
+                );
 
-                        if (!alreadyExists) {
-                            const futBase = `CIELO-FUT-${pay.saleDate}|${pay.brand}|${nextInstLabel}|${pay.net.toFixed(2)}`;
-                            recOccMap[futBase] = (recOccMap[futBase] || 0) + 1;
-                            const futUid = `${futBase}#${recOccMap[futBase]}`;
-                            if (!existingIds.has(futUid)) {
-                                receivables.push({
-                                    id: futUid,
-                                    saleDate: pay.saleDate,
-                                    expectedDate: nextExpectedDate,
-                                    origin: nextOrigin,
-                                    categoryGroup: 'Cartão de Crédito',
-                                    payerName: pay.brand,
-                                    brand: pay.brand,
-                                    installmentLabel: nextInstLabel,
-                                    instNum: nextInst,
-                                    instTot: pay.instTot,
-                                    grossAmount: pay.gross,
-                                    saleTotalAmount: Number((pay.net * (pay.instTot || 1)).toFixed(2)),
-                                    amount: pay.net,
-                                    status: 'Previsto',
-                                    notes: `Parcela futura (${nextInstLabel}) • Venda ${formatDateBR(pay.saleDate)} (Bruto ${formatCurrency(pay.gross)})`
-                                });
-                                existingIds.add(futUid);
-                                futureInstallmentsCreated++;
-                            }
-                        }
-                    }
+                // 1) Tentativa 1-para-1 exata pelo Valor Líquido (tolerância R$ 0,05)
+                let singleMatch = openCandidates.find(r => Math.abs(Number(r.amount || 0) - pay.net) <= 0.05);
+
+                // 2) Fallback 1-para-1 pelo Valor Bruto se houver apenas 1 candidato compatível
+                if (!singleMatch && pay.gross > 0) {
+                    const grossMatches = openCandidates.filter(r => Math.abs(Number(r.grossAmount || 0) - pay.gross) <= 0.05);
+                    if (grossMatches.length === 1) singleMatch = grossMatches[0];
                 }
+
+                if (singleMatch) {
+                    singleMatch.status = 'Recebido';
+                    singleMatch.receivedDate = pay.payDate;
+                    singleMatch.amount = pay.net;
+                    singleMatch.notes = `${singleMatch.notes || pay.formaPagamento} • Baixado Cielo em ${formatDateBR(pay.payDate)}`;
+                    settledCount++;
+                    return;
+                }
+
+                // 3) Tentativa N-para-1 (dois ou mais lançamentos de venda cuja soma líquida bate exatamente com o recebimento, sem ambiguidade)
+                const uniqueSubset = findUniqueSubsetMatchingAmount(openCandidates, pay.net, 0.05);
+                if (uniqueSubset && uniqueSubset.length >= 2) {
+                    uniqueSubset.forEach((item, idx) => {
+                        item.status = 'Recebido';
+                        item.receivedDate = pay.payDate;
+                        item.notes = `${item.notes || pay.formaPagamento} • Baixa agrupada (${idx + 1}/${uniqueSubset.length}) em ${formatDateBR(pay.payDate)}`;
+                        settledCount++;
+                    });
+                    groupedSettledCount++;
+                    return;
+                }
+
+                // 4) Não localizado: não cria lançamento duplicado; registra para conferência manual no alerta final
+                unmatchedReceivables.push(pay);
             });
 
             closeCieloImportModal();
             renderAllViews();
             await persistAllState(true);
-            showToast(`Recebíveis Cielo: ${settledCount} baixado(s), ${createdAndSettledCount} lançado(s) e baixado(s), +${futureInstallmentsCreated} parcela(s) futura(s) projetada(s)!`);
-        }
 
-        function openEditBankPayerModal(txId) {
-            const tx = bankTransactions.find(t => t.id === txId);
-            if (!tx) return;
-            document.getElementById('ebp-id').value = tx.id;
-            document.getElementById('ebp-tx-summary').innerHTML = `
-                <div><strong>${formatDateBR(tx.date)}</strong> • Conta ${escapeHTML(tx.accountId)} • ${formatCurrency(tx.credit || tx.debit)}</div>
-                <div class="mt-0.5 text-slate-500">${escapeHTML(tx.description)}</div>
-            `;
-            document.getElementById('ebp-payer').value = tx.payerName || '';
-            const catSel = document.getElementById('ebp-category');
-            if ([...catSel.options].some(o => o.value === tx.category)) {
-                catSel.value = tx.category;
+            if (unmatchedReceivables.length > 0) {
+                const summaryMsg = `${settledCount} lançamento(s) baixado(s) com sucesso` +
+                    (groupedSettledCount > 0 ? ` (${groupedSettledCount} lote(s) agrupado(s))` : '') +
+                    ` • ${unmatchedReceivables.length} registro(s) não localizado(s) para conferência manual.`;
+                openCieloUnmatchedModal(unmatchedReceivables, summaryMsg);
+            } else if (receivablesPayments.length > 0) {
+                showToast(`Tudo certo! ${settledCount} lançamento(s) baixado(s) com sucesso` + (groupedSettledCount > 0 ? ` (${groupedSettledCount} lote(s) agrupado(s))` : '') + '!');
             } else {
-                catSel.value = 'Recebimento Convênio';
-            }
-            const m = document.getElementById('edit-bank-payer-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeEditBankPayerModal() {
-            const m = document.getElementById('edit-bank-payer-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        async function saveEditedBankPayer(e) {
-            e.preventDefault();
-            const txId = document.getElementById('ebp-id').value;
-            const payer = document.getElementById('ebp-payer').value.trim();
-            const category = document.getElementById('ebp-category').value;
-            const tx = bankTransactions.find(t => t.id === txId);
-            if (!tx) return;
-
-            tx.payerName = payer;
-            tx.category = category;
-
-            const linkedCr = receivables.find(r => r.bankTxId === txId);
-            if (linkedCr) {
-                linkedCr.payerName = payer;
-                if (category === 'Recebimento Cartão de Crédito') linkedCr.origin = 'Cartão de Crédito';
-                else if (category === 'Recebimento Cartão de Débito') linkedCr.origin = 'Cartão de Débito';
-                else if (category === 'Recebimento PIX' || category === 'Recebimento Particular') linkedCr.origin = 'PIX';
-                else linkedCr.origin = 'Convênio';
-            }
-
-            closeEditBankPayerModal();
-            renderAllViews();
-            await persistAllState(true);
-            showToast('Convênio / Pagador atualizado com sucesso!');
-        }
-
-        // Imput Manual de Convênios a Receber
-        function openConveniosModal() {
-            const existingConvenios = receivables.filter(r => r.origin === 'Convênio' && r.status !== 'Recebido');
-            conveniosDraft = JSON.parse(JSON.stringify(existingConvenios));
-            while (conveniosDraft.length < 6) {
-                conveniosDraft.push({
-                    id: `CONV-${Date.now()}-${conveniosDraft.length}`,
-                    origin: 'Convênio',
-                    payerName: '',
-                    amount: 0,
-                    expectedDate: getTodayISODate(),
-                    installmentLabel: '1/1',
-                    status: 'Previsto',
-                    notes: ''
-                });
-            }
-            renderConveniosModalRows();
-            const m = document.getElementById('convenios-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeConveniosModal() {
-            const m = document.getElementById('convenios-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function renderConveniosModalRows() {
-            const tbody = document.getElementById('convenios-modal-tbody');
-            if (!tbody) return;
-            tbody.innerHTML = conveniosDraft.map((row, idx) => `
-                <tr>
-                    <td class="py-1.5 px-2 text-slate-400 font-bold">${idx + 1}</td>
-                    <td class="py-1.5 px-2">
-                        <input type="text" value="${escapeHTML(row.payerName || '')}" oninput="updateConvenioDraft(${idx}, 'payerName', this.value)" placeholder="Ex.: CEMIG SAÚDE, VALE / PASA, VITAPLAN, IPREM, IPSM..." class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg font-semibold">
-                    </td>
-                    <td class="py-1.5 px-2">
-                        <input type="number" step="0.01" value="${row.amount || ''}" oninput="updateConvenioDraft(${idx}, 'amount', this.value)" placeholder="0,00" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-right font-bold">
-                    </td>
-                    <td class="py-1.5 px-2">
-                        <input type="date" value="${escapeHTML(row.expectedDate || getTodayISODate())}" onchange="updateConvenioDraft(${idx}, 'expectedDate', this.value)" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
-                    </td>
-                    <td class="py-1.5 px-2">
-                        <input type="text" value="${escapeHTML(row.notes || '')}" oninput="updateConvenioDraft(${idx}, 'notes', this.value)" placeholder="Faturamento / Lote / Competência..." class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
-                    </td>
-                    <td class="py-1.5 px-2 text-center">
-                        <button type="button" onclick="removeConvenioRow(${idx})" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg font-bold">&times;</button>
-                    </td>
-                </tr>
-            `).join('');
-            updateConveniosModalTotal();
-        }
-
-        function updateConvenioDraft(idx, field, val) {
-            if (!conveniosDraft[idx]) return;
-            conveniosDraft[idx][field] = field === 'amount' ? (parseFloat(val) || 0) : val;
-            updateConveniosModalTotal();
-        }
-
-        function updateConveniosModalTotal() {
-            const sum = conveniosDraft.reduce((s, r) => s + Number(r.amount || 0), 0);
-            const el = document.getElementById('convenios-modal-total');
-            if (el) el.textContent = formatCurrency(sum);
-        }
-
-        function addConvenioRow() {
-            conveniosDraft.push({
-                id: `CONV-${Date.now()}-${conveniosDraft.length}`,
-                origin: 'Convênio',
-                payerName: '',
-                amount: 0,
-                expectedDate: getTodayISODate(),
-                installmentLabel: '1/1',
-                status: 'Previsto',
-                notes: ''
-            });
-            renderConveniosModalRows();
-        }
-
-        function removeConvenioRow(idx) {
-            conveniosDraft.splice(idx, 1);
-            renderConveniosModalRows();
-        }
-
-        async function saveConveniosModal() {
-            const validConvenios = conveniosDraft
-                .filter(r => (r.payerName || '').trim() !== '' && Number(r.amount || 0) > 0)
-                .map((r, i) => ({
-                    id: r.id || `CONV-${Date.now()}-${i}`,
-                    origin: 'Convênio',
-                    payerName: r.payerName.trim().toUpperCase(),
-                    amount: Number(r.amount || 0),
-                    expectedDate: r.expectedDate || getTodayISODate(),
-                    installmentLabel: '1/1',
-                    status: 'Previsto',
-                    notes: (r.notes || '').trim()
-                }));
-
-            const nonOpenConvenios = receivables.filter(r => !(r.origin === 'Convênio' && r.status !== 'Recebido'));
-            receivables = [...nonOpenConvenios, ...validConvenios];
-
-            closeConveniosModal();
-            renderAllViews();
-            await persistAllState(true);
-            showToast(`${validConvenios.length} convênio(s) a receber salvo(s) e integrado(s) às projeções!`);
-        }
-
-        function isCreditCardReceivableItem(r) {
-            return r.categoryGroup === 'Cartão de Crédito' || r.origin === 'Cartão de Crédito' || /Cr[eé]dito/i.test(r.origin || '');
-        }
-
-        function isDebitCardReceivableItem(r) {
-            return r.categoryGroup === 'Cartão de Débito' || r.origin === 'Cartão de Débito' || /D[eé]bito/i.test(r.origin || '');
-        }
-
-        function filterReceivablesByCard(origin, status) {
-            document.getElementById('cr-filter-origin').value = origin;
-            document.getElementById('cr-filter-status').value = status;
-            currentCrPage = 1;
-            renderReceivablesModule();
-        }
-
-        function resetReceivablesPageAndRender() {
-            currentCrPage = 1;
-            renderReceivablesModule();
-        }
-
-        function changeReceivablesPage(delta) {
-            currentCrPage += delta;
-            renderReceivablesModule();
-        }
-
-        function clearReceivablesPeriodFilter() {
-            const sEl = document.getElementById('cr-filter-date-start');
-            const eEl = document.getElementById('cr-filter-date-end');
-            if (sEl) sEl.value = '';
-            if (eEl) eEl.value = '';
-            resetReceivablesPageAndRender();
-        }
-
-        function toggleReceivableSort(key) {
-            if (receivableSort.key === key) {
-                receivableSort.dir = receivableSort.dir === 'asc' ? 'desc' : 'asc';
-            } else {
-                receivableSort.key = key;
-                receivableSort.dir = (key === 'amount' || key === 'saleTotalAmount') ? 'desc' : 'asc';
-            }
-            ['saleDate', 'expectedDate', 'origin', 'payerName', 'installmentLabel', 'notes', 'saleTotalAmount', 'amount', 'status'].forEach(k => {
-                const el = document.getElementById(`cr-sort-ind-${k}`);
-                if (el) el.textContent = receivableSort.key === k ? (receivableSort.dir === 'asc' ? '▲' : '▼') : '';
-            });
-            renderReceivablesModule();
-        }
-
-        function getReceivableSaleAmount(r) {
-            if (r.saleTotalAmount !== undefined && r.saleTotalAmount !== null && !isNaN(Number(r.saleTotalAmount))) {
-                return Number(r.saleTotalAmount);
-            }
-            const instTot = Number(r.instTot || 1);
-            return Number((Number(r.amount || 0) * (instTot > 1 ? instTot : 1)).toFixed(2));
-        }
-
-        function isFirstInstallmentReceivable(r) {
-            if (r.instNum !== undefined && r.instNum !== null) {
-                return Number(r.instNum) === 1;
-            }
-            const lbl = String(r.installmentLabel || '1/1').trim();
-            const m = lbl.match(/^(\d+)\s*\//);
-            return m ? parseInt(m[1], 10) === 1 : true;
-        }
-
-        function getFilteredAndSortedReceivables() {
-            const originFilter = document.getElementById('cr-filter-origin')?.value || 'all';
-            const statusFilter = document.getElementById('cr-filter-status')?.value || 'all';
-            const dateStartFilter = document.getElementById('cr-filter-date-start')?.value || '';
-            const dateEndFilter = document.getElementById('cr-filter-date-end')?.value || '';
-            const qSearch = (document.getElementById('cr-filter-search')?.value || '').trim().toLowerCase();
-
-            const filtered = receivables.filter(r => {
-                if (originFilter !== 'all') {
-                    if (originFilter === 'PIX' && r.origin !== 'PIX') return false;
-                    else if (originFilter === 'Particular' && r.origin !== 'Particular') return false;
-                    else if (originFilter === 'Cartão de Crédito' && !isCreditCardReceivableItem(r)) return false;
-                    else if (originFilter === 'Cartão de Débito' && !isDebitCardReceivableItem(r)) return false;
-                    else if (originFilter === 'Convênio' && r.origin !== 'Convênio') return false;
-                }
-                if (statusFilter !== 'all' && r.status !== statusFilter) return false;
-                const saleDateStr = (r.saleDate || '').slice(0, 10);
-                if (dateStartFilter && (!saleDateStr || saleDateStr < dateStartFilter)) return false;
-                if (dateEndFilter && (!saleDateStr || saleDateStr > dateEndFilter)) return false;
-                if (qSearch) {
-                    const hay = `${r.payerName || ''} ${r.notes || ''} ${r.origin || ''} ${r.installmentLabel || ''} ${formatDateBR(r.saleDate)} ${formatDateBR(r.expectedDate)}`.toLowerCase();
-                    if (!hay.includes(qSearch)) return false;
-                }
-                return true;
-            });
-
-            const rDirMult = receivableSort.dir === 'asc' ? 1 : -1;
-            const rKey = receivableSort.key || 'expectedDate';
-            filtered.sort((a, b) => {
-                if (rKey === 'amount') {
-                    return (Number(a.amount || 0) - Number(b.amount || 0)) * rDirMult;
-                }
-                if (rKey === 'saleTotalAmount') {
-                    return (getReceivableSaleAmount(a) - getReceivableSaleAmount(b)) * rDirMult;
-                }
-                if (rKey === 'saleDate' || rKey === 'expectedDate') {
-                    const va = String(a[rKey] || '');
-                    const vb = String(b[rKey] || '');
-                    return va.localeCompare(vb) * rDirMult;
-                }
-                return String(a[rKey] || '').localeCompare(String(b[rKey] || ''), 'pt-BR', { numeric: true }) * rDirMult;
-            });
-
-            return filtered;
-        }
-
-        function exportFilteredReceivablesXLS() {
-            const filteredRows = getFilteredAndSortedReceivables();
-            if (filteredRows.length === 0) {
-                showToast('Nenhum lançamento filtrado para exportar.');
-                return;
-            }
-            const sheetData = filteredRows.map(r => ({
-                'Data da Venda': r.saleDate ? formatDateBR(r.saleDate) : '',
-                'Data Prevista': r.expectedDate ? formatDateBR(r.expectedDate) : '',
-                'Origem': r.origin || '',
-                'Convênio / Bandeira / Pagador': r.payerName || '',
-                'Parcela': r.installmentLabel || '1/1',
-                'Histórico / Observação': r.notes || '',
-                'Valor Venda (R$)': Number(getReceivableSaleAmount(r).toFixed(2)),
-                'Valor Parcela (R$)': Number(Number(r.amount || 0).toFixed(2)),
-                'Status': r.status || 'Previsto'
-            }));
-            const ws = XLSX.utils.json_to_sheet(sheetData);
-            ws['!cols'] = [
-                { wch: 15 }, { wch: 15 }, { wch: 24 }, { wch: 30 },
-                { wch: 10 }, { wch: 42 }, { wch: 18 }, { wch: 18 }, { wch: 13 }
-            ];
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Contas_a_Receber');
-            XLSX.writeFile(wb, `Contas_a_Receber_Filtrado_${getTodayISODate()}.xlsx`);
-            showToast(`Planilha Excel baixada com ${filteredRows.length} título(s) filtrado(s)!`);
-        }
-
-        let crSearchTimer = null;
-        function debouncedRenderReceivables() {
-            clearTimeout(crSearchTimer);
-            crSearchTimer = setTimeout(() => {
-                currentCrPage = 1;
-                renderReceivablesModule();
-            }, 150);
-        }
-
-        async function markReceivableAsReceived(id) {
-            const item = receivables.find(r => r.id === id);
-            if (!item) return;
-            item.status = 'Recebido';
-            renderAllViews();
-            await persistAllState(true);
-            showToast('Recebível baixado como recebido!');
-        }
-
-        function openEditReceivableModal(id) {
-            const item = receivables.find(r => r.id === id);
-            if (!item) return;
-            document.getElementById('er-id').value = item.id;
-            const erOriginEl = document.getElementById('er-origin');
-            if (item.origin && ![...erOriginEl.options].some(o => o.value === item.origin)) {
-                const dynOpt = document.createElement('option');
-                dynOpt.value = item.origin;
-                dynOpt.textContent = item.origin;
-                erOriginEl.appendChild(dynOpt);
-            }
-            erOriginEl.value = item.origin || 'Cartão de Crédito';
-            document.getElementById('er-status').value = item.status === 'Recebido' ? 'Recebido' : 'Previsto';
-            document.getElementById('er-payer').value = item.payerName || '';
-            document.getElementById('er-date').value = item.expectedDate || getTodayISODate();
-            document.getElementById('er-installment').value = item.installmentLabel || '1/1';
-            document.getElementById('er-amount').value = Number(item.amount || 0);
-            document.getElementById('er-notes').value = item.notes || '';
-            const m = document.getElementById('edit-receivable-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeEditReceivableModal() {
-            const m = document.getElementById('edit-receivable-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        async function saveEditedReceivable(e) {
-            e.preventDefault();
-            const id = document.getElementById('er-id').value;
-            const item = receivables.find(r => r.id === id);
-            if (!item) return;
-            item.origin = document.getElementById('er-origin').value;
-            item.status = document.getElementById('er-status').value;
-            item.payerName = document.getElementById('er-payer').value.trim();
-            item.expectedDate = document.getElementById('er-date').value;
-            item.installmentLabel = document.getElementById('er-installment').value.trim() || '1/1';
-            item.amount = parseFloat(document.getElementById('er-amount').value) || 0;
-            item.notes = document.getElementById('er-notes').value.trim();
-
-            closeEditReceivableModal();
-            renderAllViews();
-            await persistAllState(true);
-            showToast('Lançamento do Contas a Receber atualizado!');
-        }
-
-        async function deleteReceivableItem(id) {
-            receivables = receivables.filter(r => r.id !== id);
-            renderAllViews();
-            await persistAllState(true);
-            showToast('Recebível removido!');
-        }
-
-        function renderReceivablesModule() {
-            const monthOpenEl = document.getElementById('cr-kpi-month-open');
-            if (!monthOpenEl) return;
-
-            ensureReceivablesCutoffInit();
-            const currentYM = getTodayISODate().slice(0, 7);
-            const firstDayMonthISO = `${currentYM}-01`;
-            const defaultLastDayISO = getLastDayOfCurrentMonthISO();
-            const cutoffISO = document.getElementById('cr-cutoff-date')?.value || defaultLastDayISO;
-
-            const receivedSummary = getReceivedCurrentMonthConsolidated(currentYM);
-
-            const periodOpenItems = receivables.filter(r =>
-                r.status !== 'Recebido' &&
-                (r.expectedDate || '') >= firstDayMonthISO &&
-                (r.expectedDate || '') <= cutoffISO
-            );
-            const monthOpen = periodOpenItems.reduce((s, r) => s + Number(r.amount || 0), 0);
-
-            const creditOpenItems = receivables.filter(r => r.status !== 'Recebido' && isCreditCardReceivableItem(r));
-            const cardsTotalOpen = creditOpenItems.reduce((s, r) => s + Number(r.amount || 0), 0);
-
-            const conveniosOpenItems = receivables.filter(r => r.status !== 'Recebido' && (r.origin === 'Convênio' || r.origin === 'Particular'));
-            const conveniosOpen = conveniosOpenItems.reduce((s, r) => s + Number(r.amount || 0), 0);
-
-            const receivedMonth = receivedSummary.grandTotal;
-
-            const titleEl = document.getElementById('cr-kpi-month-title');
-            if (titleEl) {
-                titleEl.textContent = cutoffISO === defaultLastDayISO
-                    ? 'A Receber no Mês Corrente'
-                    : `A Receber até ${formatDateBR(cutoffISO)}`;
-            }
-            monthOpenEl.textContent = formatCurrency(monthOpen);
-            document.getElementById('cr-kpi-month-sub').textContent = `${periodOpenItems.length} título(s) no período`;
-
-            document.getElementById('cr-kpi-cards-future').textContent = formatCurrency(cardsTotalOpen);
-            document.getElementById('cr-kpi-cards-sub').textContent = `${creditOpenItems.length} parcela(s) de crédito em aberto`;
-
-            document.getElementById('cr-kpi-convenios-open').textContent = formatCurrency(conveniosOpen);
-            document.getElementById('cr-kpi-convenios-sub').textContent = `${conveniosOpenItems.length} título(s) previsto(s)`;
-
-            document.getElementById('cr-kpi-received-month').textContent = formatCurrency(receivedMonth);
-            document.getElementById('cr-kpi-received-sub').textContent =
-                `PIX: ${formatCurrency(receivedSummary.pixTotal)} • Déb: ${formatCurrency(receivedSummary.debitTotal)} • Créd: ${formatCurrency(receivedSummary.creditTotal)} • Conv: ${formatCurrency(receivedSummary.convenioTotal)}`;
-
-            // Quadro Resumo Extratos Cielo
-            const cieloItems = receivables.filter(r =>
-                String(r.id || '').startsWith('CIELO-') ||
-                isCreditCardReceivableItem(r) ||
-                isDebitCardReceivableItem(r)
-            );
-            const cieloCreditOpen = cieloItems.filter(r => r.status !== 'Recebido' && isCreditCardReceivableItem(r));
-            const cieloDebitOpen = cieloItems.filter(r => r.status !== 'Recebido' && isDebitCardReceivableItem(r));
-            const cieloSettled = cieloItems.filter(r => r.status === 'Recebido');
-
-            const sumCieloCreditOpen = cieloCreditOpen.reduce((s, r) => s + Number(r.amount || 0), 0);
-            const sumCieloDebitOpen = cieloDebitOpen.reduce((s, r) => s + Number(r.amount || 0), 0);
-            const sumCieloSettled = cieloSettled.reduce((s, r) => s + Number(r.amount || 0), 0);
-            const sumCieloGrand = sumCieloCreditOpen + sumCieloDebitOpen + sumCieloSettled;
-
-            const cieloCntEl = document.getElementById('cr-cielo-total-count');
-            if (cieloCntEl) cieloCntEl.textContent = `${cieloItems.length} lanç.`;
-            const cieloCrOpenEl = document.getElementById('cr-cielo-credit-open');
-            if (cieloCrOpenEl) cieloCrOpenEl.textContent = formatCurrency(sumCieloCreditOpen);
-            const cieloCrOpenCntEl = document.getElementById('cr-cielo-credit-open-cnt');
-            if (cieloCrOpenCntEl) cieloCrOpenCntEl.textContent = `${cieloCreditOpen.length} parcela(s)`;
-            const cieloDbOpenEl = document.getElementById('cr-cielo-debit-open');
-            if (cieloDbOpenEl) cieloDbOpenEl.textContent = formatCurrency(sumCieloDebitOpen);
-            const cieloDbOpenCntEl = document.getElementById('cr-cielo-debit-open-cnt');
-            if (cieloDbOpenCntEl) cieloDbOpenCntEl.textContent = `${cieloDebitOpen.length} lançamento(s)`;
-            const cieloSetEl = document.getElementById('cr-cielo-settled-total');
-            if (cieloSetEl) cieloSetEl.textContent = formatCurrency(sumCieloSettled);
-            const cieloSetCntEl = document.getElementById('cr-cielo-settled-cnt');
-            if (cieloSetCntEl) cieloSetCntEl.textContent = `${cieloSettled.length} baixado(s)`;
-            const cieloGrandEl = document.getElementById('cr-cielo-grand-total');
-            if (cieloGrandEl) cieloGrandEl.textContent = formatCurrency(sumCieloGrand);
-
-            const scheduleTotEl = document.getElementById('cr-card-schedule-total');
-            if (scheduleTotEl) scheduleTotEl.textContent = `Total a Receber Crédito: ${formatCurrency(cardsTotalOpen)}`;
-
-            const monthsGridEl = document.getElementById('cr-card-months-grid');
-            if (monthsGridEl) {
-                const byMonthMap = {};
-                creditOpenItems.forEach(r => {
-                    const ym = (r.expectedDate || '').slice(0, 7);
-                    if (!ym) return;
-                    byMonthMap[ym] = (byMonthMap[ym] || 0) + Number(r.amount || 0);
-                });
-                const monthKeys = Object.keys(byMonthMap).sort().slice(0, 6);
-                if (monthKeys.length === 0) {
-                    monthsGridEl.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-2">Nenhuma parcela futura de cartão de crédito em aberto.</div>`;
-                } else {
-                    monthsGridEl.innerHTML = monthKeys.map(ym => {
-                        const [y, m] = ym.split('-');
-                        return `
-                            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
-                                <div class="text-[11px] font-bold text-sky-700">${m}/${y}</div>
-                                <div class="text-sm font-extrabold text-slate-800 mt-0.5">${formatCurrency(byMonthMap[ym])}</div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-
-            const filtered = getFilteredAndSortedReceivables();
-
-            const totalFilteredSaleVal = filtered.reduce((s, r) => s + (isFirstInstallmentReceivable(r) ? getReceivableSaleAmount(r) : 0), 0);
-            const totalFilteredInstallmentVal = filtered.reduce((s, r) => s + Number(r.amount || 0), 0);
-
-            const topSaleEl = document.getElementById('cr-total-sale-val');
-            if (topSaleEl) topSaleEl.textContent = formatCurrency(totalFilteredSaleVal);
-            const topInstEl = document.getElementById('cr-total-installment-val');
-            if (topInstEl) topInstEl.textContent = formatCurrency(totalFilteredInstallmentVal);
-            const footSaleEl = document.getElementById('cr-tfoot-sale-total');
-            if (footSaleEl) footSaleEl.textContent = formatCurrency(totalFilteredSaleVal);
-            const footInstEl = document.getElementById('cr-tfoot-installment-total');
-            if (footInstEl) footInstEl.textContent = formatCurrency(totalFilteredInstallmentVal);
-
-            document.getElementById('cr-count-label').textContent = `${filtered.length} recebível(is)`;
-            const tbody = document.getElementById('cr-tbody');
-            if (!tbody) return;
-
-            const totalCrPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-            if (currentCrPage > totalCrPages) currentCrPage = totalCrPages;
-            const crStart = (currentCrPage - 1) * PAGE_SIZE;
-            const pageCr = filtered.slice(crStart, crStart + PAGE_SIZE);
-
-            const crInfoEl = document.getElementById('cr-pagination-info');
-            if (crInfoEl) crInfoEl.textContent = `Página ${currentCrPage} de ${totalCrPages} (${filtered.length} registros)`;
-            const prevCrBtn = document.getElementById('btn-prev-cr-page');
-            const nextCrBtn = document.getElementById('btn-next-cr-page');
-            if (prevCrBtn) prevCrBtn.disabled = currentCrPage <= 1;
-            if (nextCrBtn) nextCrBtn.disabled = currentCrPage >= totalCrPages;
-
-            if (pageCr.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">Nenhum recebível encontrado para os filtros atuais.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = pageCr.map(r => {
-                const saleTotalVal = getReceivableSaleAmount(r);
-                return `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${formatDateBR(r.saleDate)}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(r.expectedDate)}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            isCreditCardReceivableItem(r) ? 'bg-sky-100 text-sky-700' :
-                            isDebitCardReceivableItem(r) ? 'bg-teal-100 text-teal-700' :
-                            r.origin === 'Particular' ? 'bg-amber-100 text-amber-800' :
-                            r.origin === 'PIX' ? 'bg-emerald-100 text-emerald-700' :
-                            'bg-indigo-100 text-indigo-700'
-                        }">
-                            ${escapeHTML(r.origin)}
-                        </span>
-                    </td>
-                    <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHTML(r.payerName)}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${escapeHTML(r.installmentLabel || '1/1')}</td>
-                    <td class="py-2.5 px-3 text-slate-500 truncate max-w-xs">${escapeHTML(r.notes || '-')}</td>
-                    <td class="py-2.5 px-3 text-right whitespace-nowrap font-semibold text-slate-600">${formatCurrency(saleTotalVal)}</td>
-                    <td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold ${Number(r.amount || 0) < 0 ? 'text-rose-600' : 'text-unihealth-green'}">${formatCurrency(r.amount)}</td>
-                    <td class="py-2.5 px-3 text-center whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Recebido' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                            ${escapeHTML(r.status)}
-                        </span>
-                    </td>
-                    <td class="py-2.5 px-3 text-center whitespace-nowrap">
-                        <div class="inline-flex items-center gap-1.5">
-                            ${r.status !== 'Recebido'
-                                ? `<button onclick="markReceivableAsReceived('${escapeHTML(r.id)}')" class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 hover:bg-unihealth-green hover:text-white text-unihealth-green rounded-lg transition-all">Baixar</button>`
-                                : `<span class="text-[10px] text-slate-400">OK</span>`
-                            }
-                            <button onclick="openEditReceivableModal('${escapeHTML(r.id)}')" title="Editar recebível" class="p-1 text-slate-500 hover:text-unihealth-green hover:bg-emerald-50 rounded-lg transition-all">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                            </button>
-                            <button onclick="deleteReceivableItem('${escapeHTML(r.id)}')" title="Excluir recebível" class="p-1 text-rose-600 hover:bg-rose-50 rounded-lg">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `;
-            }).join('');
-        }
-
-        // ---------------------------------------------------------
-        // 10B. DEMONSTRATIVO CONSOLIDADO: RECEBIDOS NO MÊS CORRENTE
-        // ---------------------------------------------------------
-        let receivedModalFilterModality = 'all';
-        let receivedModalFilterSource = 'all';
-
-        function getReceivedCurrentMonthConsolidated(ym) {
-            const targetYM = ym || getTodayISODate().slice(0, 7);
-            const hasCieloMonthData = receivables.some(r =>
-                r.status === 'Recebido' &&
-                (r.expectedDate || '').startsWith(targetYM) &&
-                String(r.id || '').startsWith('CIELO-')
-            );
-
-            const items = [];
-            const seenBankIds = new Set();
-
-            receivables.forEach(r => {
-                if (r.status !== 'Recebido' || !(r.expectedDate || '').startsWith(targetYM)) return;
-                if (r.bankTxId) {
-                    seenBankIds.add(r.bankTxId);
-                    if (hasCieloMonthData && (isCreditCardReceivableItem(r) || isDebitCardReceivableItem(r) || /CIELO/i.test(`${r.payerName || ''} ${r.notes || ''}`))) {
-                        return;
-                    }
-                }
-                let modality = 'Convênio';
-                if (r.origin === 'PIX' || r.origin === 'Particular') modality = 'PIX';
-                else if (isDebitCardReceivableItem(r)) modality = 'Cartão de Débito';
-                else if (isCreditCardReceivableItem(r)) modality = 'Cartão de Crédito';
-
-                items.push({
-                    date: r.expectedDate,
-                    modality,
-                    source: (r.payerName || 'Não identificado').toUpperCase(),
-                    notes: r.notes || r.origin,
-                    amount: Number(r.amount || 0)
-                });
-            });
-
-            bankTransactions.forEach(tx => {
-                if (tx.accountId !== '0001127-4' || Number(tx.credit || 0) <= 0) return;
-                if (!(tx.date || '').startsWith(targetYM)) return;
-                if (seenBankIds.has(tx.id)) return;
-                if (tx.category === 'Transferência Entre Contas ICDS' || tx.category === 'Aplicação / Resgate Invest Fácil') return;
-
-                const descUp = String(tx.description || '').toUpperCase();
-                const isCardOp = tx.category === 'Recebimento Cartão de Crédito' || tx.category === 'Recebimento Cartão de Débito' || /CIELO|REDECARD|GETNET|STONE|PAGSEGURO|SIPAG/.test(descUp);
-                if (isCardOp && hasCieloMonthData) return;
-
-                const detected = detectPayerAndRevenueType(tx.description, true, '0001127-4');
-                const finalCat = tx.category || detected.category;
-                const finalPayer = (tx.payerName || detected.payerName || 'OUTRAS FONTES').toUpperCase();
-
-                let modality = 'Convênio';
-                if (finalCat === 'Recebimento PIX' || finalCat === 'Recebimento Particular') modality = 'PIX';
-                else if (finalCat === 'Recebimento Cartão de Débito') modality = 'Cartão de Débito';
-                else if (finalCat === 'Recebimento Cartão de Crédito') modality = 'Cartão de Crédito';
-
-                items.push({
-                    date: tx.date,
-                    modality,
-                    source: finalPayer,
-                    notes: tx.description,
-                    amount: Number(tx.credit || 0)
-                });
-            });
-
-            let pixTotal = 0, pixCount = 0;
-            let debitTotal = 0, debitCount = 0;
-            let creditTotal = 0, creditCount = 0;
-            let convenioTotal = 0, convenioCount = 0;
-            const bySource = {};
-
-            items.forEach(it => {
-                if (it.modality === 'PIX') { pixTotal += it.amount; pixCount++; }
-                else if (it.modality === 'Cartão de Débito') { debitTotal += it.amount; debitCount++; }
-                else if (it.modality === 'Cartão de Crédito') { creditTotal += it.amount; creditCount++; }
-                else {
-                    convenioTotal += it.amount;
-                    convenioCount++;
-                    bySource[it.source] = (bySource[it.source] || 0) + it.amount;
-                }
-            });
-
-            return {
-                items,
-                pixTotal, pixCount,
-                debitTotal, debitCount,
-                creditTotal, creditCount,
-                convenioTotal, convenioCount,
-                bySource,
-                grandTotal: pixTotal + debitTotal + creditTotal + convenioTotal
-            };
-        }
-
-        function openReceivedMonthBreakdownModal() {
-            receivedModalFilterModality = 'all';
-            receivedModalFilterSource = 'all';
-            renderReceivedMonthBreakdownModal();
-            const m = document.getElementById('received-month-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeReceivedMonthBreakdownModal() {
-            const m = document.getElementById('received-month-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function filterReceivedModalTab(modality) {
-            receivedModalFilterModality = modality;
-            receivedModalFilterSource = 'all';
-            renderReceivedMonthBreakdownModal();
-        }
-
-        function filterReceivedModalSource(sourceName) {
-            receivedModalFilterModality = 'Convênio';
-            receivedModalFilterSource = receivedModalFilterSource === sourceName ? 'all' : sourceName;
-            renderReceivedMonthBreakdownModal();
-        }
-
-        function renderReceivedMonthBreakdownModal() {
-            const currentYM = getTodayISODate().slice(0, 7);
-            const [y, m] = currentYM.split('-');
-            const summary = getReceivedCurrentMonthConsolidated(currentYM);
-
-            document.getElementById('rec-modal-title').textContent = `Demonstrativo de Recebimentos — ${m}/${y}`;
-            document.getElementById('rec-mod-pix').textContent = formatCurrency(summary.pixTotal);
-            document.getElementById('rec-mod-pix-cnt').textContent = `${summary.pixCount} lançamento(s)`;
-            document.getElementById('rec-mod-debit').textContent = formatCurrency(summary.debitTotal);
-            document.getElementById('rec-mod-debit-cnt').textContent = `${summary.debitCount} lançamento(s)`;
-            document.getElementById('rec-mod-credit').textContent = formatCurrency(summary.creditTotal);
-            document.getElementById('rec-mod-credit-cnt').textContent = `${summary.creditCount} lançamento(s)`;
-            document.getElementById('rec-mod-convenio').textContent = formatCurrency(summary.convenioTotal);
-            document.getElementById('rec-mod-convenio-cnt').textContent = `${summary.convenioCount} lançamento(s)`;
-            document.getElementById('rec-mod-footer-total').textContent = `Total Geral Recebido no Mês (${m}/${y}): ${formatCurrency(summary.grandTotal)}`;
-
-            const pillsEl = document.getElementById('rec-mod-sources-pills');
-            if (pillsEl) {
-                const sources = Object.entries(summary.bySource).sort((a, b) => b[1] - a[1]);
-                if (sources.length === 0) {
-                    pillsEl.innerHTML = `<span class="text-[11px] text-slate-400">Nenhum recebimento de convênio identificado no mês ainda.</span>`;
-                } else {
-                    pillsEl.innerHTML = sources.map(([src, val]) => {
-                        const active = receivedModalFilterSource === src;
-                        return `
-                            <button type="button" onclick="filterReceivedModalSource('${escapeHTML(src)}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-all ${active ? 'bg-indigo-700 text-white border-indigo-700' : 'bg-indigo-50/70 text-indigo-900 border-indigo-200 hover:bg-indigo-100'}">
-                                ${escapeHTML(src)}: ${formatCurrency(val)}
-                            </button>
-                        `;
-                    }).join('');
-                }
-            }
-
-            const visibleItems = summary.items.filter(it => {
-                if (receivedModalFilterModality !== 'all' && it.modality !== receivedModalFilterModality) return false;
-                if (receivedModalFilterSource !== 'all' && it.source !== receivedModalFilterSource) return false;
-                return true;
-            }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-            const tbody = document.getElementById('rec-mod-tbody');
-            if (!tbody) return;
-            if (visibleItems.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Nenhum recebimento nesta categoria no mês corrente.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = visibleItems.map(it => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(it.date)}</td>
-                    <td class="py-2 px-3 whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            it.modality === 'PIX' ? 'bg-emerald-100 text-emerald-800' :
-                            it.modality === 'Cartão de Débito' ? 'bg-teal-100 text-teal-800' :
-                            it.modality === 'Cartão de Crédito' ? 'bg-sky-100 text-sky-800' :
-                            'bg-indigo-100 text-indigo-800'
-                        }">${escapeHTML(it.modality)}</span>
-                    </td>
-                    <td class="py-2 px-3 font-bold text-slate-800">${escapeHTML(it.source)}</td>
-                    <td class="py-2 px-3 text-slate-500 truncate max-w-xs">${escapeHTML(it.notes)}</td>
-                    <td class="py-2 px-3 text-right whitespace-nowrap font-extrabold text-unihealth-green">${formatCurrency(it.amount)}</td>
-                </tr>
-            `).join('');
-        }
-
-        // ---------------------------------------------------------
-        // 11. MANUTENÇÃO ADMINISTRATIVA
-        // ---------------------------------------------------------
-        function openDbCleanupModal() {
-            document.getElementById('cleanup-password').value = '';
-            document.getElementById('cleanup-error').classList.add('hidden');
-            const m = document.getElementById('db-cleanup-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeDbCleanupModal() {
-            const m = document.getElementById('db-cleanup-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        async function deleteAllPayablesRecords() {
-            const pwd = document.getElementById('cleanup-password').value;
-            if (pwd !== 'Sergio2508') {
-                document.getElementById('cleanup-error').classList.remove('hidden');
-                return;
-            }
-            payables = [];
-            closeDbCleanupModal();
-            renderAllViews();
-            await persistAllState(true);
-            showToast('Base do Contas a Pagar zerada com sucesso!');
-        }
-
-        function openClearReceivablesModal() {
-            const infoEl = document.getElementById('clear-cr-count-info');
-            if (infoEl) {
-                infoEl.textContent = `Registros atuais no Contas a Receber: ${receivables.length} lançamento(s).`;
-            }
-            const m = document.getElementById('clear-receivables-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeClearReceivablesModal() {
-            const m = document.getElementById('clear-receivables-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        async function confirmClearAllReceivables() {
-            receivables = [];
-            currentCrPage = 1;
-            closeClearReceivablesModal();
-            renderAllViews();
-            await persistAllState(false);
-            await pushToGoogleDrive(false);
-            showToast('Lançamentos de Contas a Receber apagados com sucesso!');
-        }
-
-        // ---------------------------------------------------------
-        // 11B. IMPORTADOR PLANILHA CONTAS A RECEBER (01.01.16 E 01.01.17)
-        // ---------------------------------------------------------
-        function openCrSpreadsheetModal() {
-            pendingCrSpreadsheetParsed = null;
-            const inp = document.getElementById('cr-spreadsheet-input');
-            if (inp) inp.value = '';
-            const prev = document.getElementById('cr-spreadsheet-preview');
-            if (prev) prev.classList.add('hidden');
-            const btn = document.getElementById('btn-confirm-cr-spreadsheet');
-            if (btn) btn.disabled = true;
-            const m = document.getElementById('cr-spreadsheet-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeCrSpreadsheetModal() {
-            const m = document.getElementById('cr-spreadsheet-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function extractOnlyCustomerName(rawClient) {
-            let s = String(rawClient || '').trim();
-            if (!s) return '';
-            s = s.replace(/^\d{3,10}\s*-\s*\d{1,4}\s*-\s*/, '').trim();
-            s = s.replace(/^\d{3,10}\s*-\s*/, '').trim();
-            return s.toUpperCase();
-        }
-
-        function cleanReceivableHistorySuffix(rawHist) {
-            let s = String(rawHist || '');
-            s = s.replace(/\s+P\s*$/i, '').trim();
-            return s;
-        }
-
-        async function handleCrSpreadsheetFileSelect(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-
-            try {
-                const buf = await file.arrayBuffer();
-                let wb;
-                if (file.name.toLowerCase().endsWith('.csv')) {
-                    let text = new TextDecoder('utf-8').decode(buf);
-                    if (text.includes('\uFFFD')) text = new TextDecoder('windows-1252').decode(buf);
-                    wb = XLSX.read(text, { type: 'string', raw: false });
-                } else {
-                    wb = XLSX.read(buf, { type: 'array', cellDates: true });
-                }
-
-                const parsedRows = [];
-                let countParticular = 0;
-                let countConvenios = 0;
-                const occMap = {};
-
-                for (const sheetName of wb.SheetNames) {
-                    const sheet = wb.Sheets[sheetName];
-                    if (!sheet) continue;
-                    const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: true });
-                    if (!aoa || aoa.length < 2) continue;
-
-                    let headerIdx = -1;
-                    for (let r = 0; r < Math.min(35, aoa.length); r++) {
-                        const cols = (aoa[r] || []).map(normalizeColKey);
-                        const hasClient = cols.some(c => c.includes('cliente') || c.includes('codigolj'));
-                        const hasNat = cols.some(c => c.includes('naturez'));
-                        const hasDateOrVal = cols.some(c => c.includes('emissao') || c.includes('vencto') || c.includes('vencidos') || c.includes('vencer'));
-                        if ((hasClient || hasNat) && hasDateOrVal) {
-                            headerIdx = r;
-                            break;
-                        }
-                    }
-                    if (headerIdx === -1) continue;
-
-                    const headers = aoa[headerIdx] || [];
-                    for (let r = headerIdx + 1; r < aoa.length; r++) {
-                        const row = aoa[r];
-                        if (!row || row.every(c => String(c || '').trim() === '')) continue;
-
-                        const normObj = {};
-                        headers.forEach((h, idx) => {
-                            const nk = normalizeColKey(h);
-                            if (nk && (normObj[nk] === undefined || String(normObj[nk]).trim() === '')) {
-                                normObj[nk] = row[idx];
-                            }
-                        });
-
-                        const rawNatureza = String(pickColumnValue(normObj, ['natureza', 'codnatureza', 'nat'], ['naturez']) || '').trim();
-                        const natMatch = rawNatureza.match(/\b(01\.01\.16|01\.01\.17)\b/);
-                        if (!natMatch) continue;
-
-                        const natCode = natMatch[1];
-                        const isParticular = natCode === '01.01.16';
-
-                        const rawClientCol = row[0] !== undefined && String(row[0]).trim() !== ''
-                            ? row[0]
-                            : pickColumnValue(normObj, ['codigoljnomedocliente', 'nomedocliente', 'cliente'], ['cliente']);
-                        const clientName = extractOnlyCustomerName(rawClientCol);
-                        if (!clientName || /^total\b/i.test(clientName)) continue;
-
-                        const saleDate = normalizeDateISO(pickColumnValue(normObj, ['datadeemissao', 'dataemissao', 'dtemissao', 'emissao'], ['emiss']));
-                        const expectedDate = normalizeDateISO(pickColumnValue(normObj, ['venctotitulo', 'vencimentotitulo', 'datavencimento', 'vencimento'], ['venct', 'venc'])) || saleDate || getTodayISODate();
-
-                        const valVencidos = parseCurrencyBR(pickColumnValue(normObj, ['titvencidosvalorcorrigido', 'vencidosvalorcorrigido', 'valorcorrigido'], ['vencidos']));
-                        const valAVencer = parseCurrencyBR(pickColumnValue(normObj, ['titulosavencervaloratual', 'avencervaloratual', 'valoratual'], ['vencer']));
-                        const totalVal = Number((valVencidos + valAVencer).toFixed(2));
-                        if (totalVal === 0) continue;
-
-                        const rawHist = pickColumnValue(normObj, ['historico', 'observacao', 'obs'], ['hist']);
-                        const cleanedHist = cleanReceivableHistorySuffix(rawHist);
-                        const numTitulo = String(pickColumnValue(normObj, ['prfnumeroparcela', 'numero', 'titulo'], ['numero', 'titulo']) || '').trim();
-
-                        const origin = isParticular ? 'Particular' : 'Convênio';
-                        const payerName = isParticular ? 'Particular' : clientName;
-                        const finalHistory = isParticular
-                            ? `${clientName}${cleanedHist ? ' • ' + cleanedHist : ''}`
-                            : (cleanedHist || clientName);
-
-                        const baseKey = `CR-PLAN-${natCode}|${clientName}|${numTitulo}|${saleDate}|${expectedDate}|${totalVal.toFixed(2)}`;
-                        occMap[baseKey] = (occMap[baseKey] || 0) + 1;
-                        const uid = `${baseKey}#${occMap[baseKey]}`;
-
-                        parsedRows.push({
-                            id: uid,
-                            naturezaCode: natCode,
-                            saleDate: saleDate || expectedDate,
-                            expectedDate,
-                            origin,
-                            categoryGroup: origin,
-                            payerName,
-                            installmentLabel: '01/01',
-                            instNum: 1,
-                            instTot: 1,
-                            saleTotalAmount: totalVal,
-                            amount: totalVal,
-                            status: 'Previsto',
-                            notes: finalHistory
-                        });
-
-                        if (isParticular) countParticular++;
-                        else countConvenios++;
-                    }
-                }
-
-                pendingCrSpreadsheetParsed = parsedRows;
-                const grandTotal = parsedRows.reduce((s, r) => s + r.amount, 0);
-
-                document.getElementById('cr-spreadsheet-summary').textContent =
-                    `Arquivo "${file.name}": ${parsedRows.length} título(s) válido(s) prontos para importação (${formatCurrency(grandTotal)})`;
-                document.getElementById('cr-spreadsheet-details').textContent =
-                    `Particular (01.01.16): ${countParticular} lançamento(s) • Convênios (01.01.17): ${countConvenios} lançamento(s) • Demais naturezas descartadas.`;
-                document.getElementById('cr-spreadsheet-preview').classList.remove('hidden');
-                document.getElementById('btn-confirm-cr-spreadsheet').disabled = parsedRows.length === 0;
-            } catch (err) {
-                showToast('Erro ao ler planilha de Contas a Receber. Verifique o formato.');
+                showToast(`Importação concluída: ${addedInstallments} lançamento(s) de venda adicionado(s)!`);
             }
         }
 
@@ -6184,6 +5517,896 @@
             renderAllViews();
             await persistAllState(true);
             showToast(`Contas a Receber importado: ${inserted} novo(s) e ${updated} atualizado(s)!`);
+        }
+
+        function isCreditCardReceivableItem(r) {
+            if (!r) return false;
+            if (r.categoryGroup === 'Cartão de Crédito') return true;
+            const orig = String(r.origin || '').toLowerCase();
+            return orig.includes('crédito') || orig.includes('credito');
+        }
+
+        function isDebitCardReceivableItem(r) {
+            if (!r) return false;
+            if (r.categoryGroup === 'Cartão de Débito') return true;
+            const orig = String(r.origin || '').toLowerCase();
+            return orig.includes('débito') || orig.includes('debito');
+        }
+
+        function isConvenioOrParticularReceivableItem(r) {
+            if (!r) return false;
+            const orig = String(r.origin || '').toLowerCase();
+            return orig === 'convênio' || orig === 'convenio' || orig === 'particular';
+        }
+
+        function filterReceivablesByCard(originVal, statusVal) {
+            const origSel = document.getElementById('cr-filter-origin');
+            const stSel = document.getElementById('cr-filter-status');
+            if (origSel) origSel.value = originVal || 'all';
+            if (stSel) stSel.value = statusVal || 'all';
+            syncReceivablesQuickStatusButtons(statusVal || 'all');
+            currentCrPage = 1;
+            renderReceivablesModule();
+        }
+
+        function syncReceivablesQuickStatusButtons(statusVal) {
+            const activeVal = statusVal || 'all';
+            const configs = [
+                { id: 'cr-btn-status-Previsto', val: 'Previsto', activeClass: 'px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-500 text-white shadow-xs transition-all' },
+                { id: 'cr-btn-status-Recebido', val: 'Recebido', activeClass: 'px-2.5 py-1 text-xs font-bold rounded-lg bg-unihealth-green text-white shadow-xs transition-all' }
+            ];
+            configs.forEach(c => {
+                const btn = document.getElementById(c.id);
+                if (!btn) return;
+                btn.className = activeVal === c.val
+                    ? c.activeClass
+                    : 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+            });
+        }
+
+        function setReceivablesQuickStatus(statusVal) {
+            const stSel = document.getElementById('cr-filter-status');
+            const currentVal = stSel ? stSel.value : 'all';
+            const nextVal = currentVal === statusVal ? 'all' : (statusVal || 'all');
+            if (stSel) stSel.value = nextVal;
+            syncReceivablesQuickStatusButtons(nextVal);
+            resetReceivablesPageAndRender();
+        }
+
+        function resetReceivablesPageAndRender() {
+            currentCrPage = 1;
+            renderReceivablesModule();
+        }
+
+        function changeReceivablesPage(delta) {
+            currentCrPage += delta;
+            renderReceivablesModule();
+        }
+
+        function clearReceivablesPeriodFilter() {
+            const startInp = document.getElementById('cr-filter-date-start');
+            const endInp = document.getElementById('cr-filter-date-end');
+            if (startInp) startInp.value = '';
+            if (endInp) endInp.value = '';
+            resetReceivablesPageAndRender();
+        }
+
+        function clearReceivablesReceivedPeriodFilter() {
+            const startInp = document.getElementById('cr-filter-rec-start');
+            const endInp = document.getElementById('cr-filter-rec-end');
+            if (startInp) startInp.value = '';
+            if (endInp) endInp.value = '';
+            resetReceivablesPageAndRender();
+        }
+
+        function getEffectiveReceivableReceivedDate(r) {
+            if (!r) return '';
+            if (r.receivedDate) return r.receivedDate;
+            return r.status === 'Recebido' ? (r.expectedDate || '') : '';
+        }
+
+        let crSearchTimer = null;
+        function debouncedRenderReceivables() {
+            clearTimeout(crSearchTimer);
+            crSearchTimer = setTimeout(() => {
+                currentCrPage = 1;
+                renderReceivablesModule();
+            }, 150);
+        }
+
+        function toggleReceivableSort(key) {
+            if (receivableSort.key === key) {
+                receivableSort.dir = receivableSort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                receivableSort.key = key;
+                receivableSort.dir = (key === 'amount' || key === 'saleTotalAmount') ? 'desc' : 'asc';
+            }
+            ['saleDate', 'expectedDate', 'receivedDate', 'origin', 'payerName', 'installmentLabel', 'notes', 'saleTotalAmount', 'amount', 'status'].forEach(k => {
+                const el = document.getElementById(`cr-sort-ind-${k}`);
+                if (el) el.textContent = receivableSort.key === k ? (receivableSort.dir === 'asc' ? '▲' : '▼') : '';
+            });
+            renderReceivablesModule();
+        }
+
+        let lastFilteredReceivablesCache = [];
+
+        function exportFilteredReceivablesXLS() {
+            const rowsToExport = lastFilteredReceivablesCache || [];
+            if (rowsToExport.length === 0) {
+                showToast('Nenhum recebível filtrado para exportar.');
+                return;
+            }
+            const sheetData = rowsToExport.map(r => {
+                const recDate = getEffectiveReceivableReceivedDate(r);
+                return {
+                    'Data da Venda': r.saleDate ? formatDateBR(r.saleDate) : '-',
+                    'Data Prevista': formatDateBR(r.expectedDate),
+                    'Data Recebimento': recDate ? formatDateBR(recDate) : '-',
+                    'Origem': r.origin || '-',
+                    'Convênio / Bandeira / Pagador': r.payerName || '-',
+                    'Parcela': r.installmentLabel || '01/01',
+                    'Histórico / Observação': r.notes || '',
+                    'Valor Venda (R$)': Number(Number(r.saleTotalAmount || r.amount || 0).toFixed(2)),
+                    'Valor Parcela (R$)': Number(Number(r.amount || 0).toFixed(2)),
+                    'Status': r.status || 'Previsto'
+                };
+            });
+            const ws = XLSX.utils.json_to_sheet(sheetData);
+            ws['!cols'] = [
+                { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 24 }, { wch: 32 },
+                { wch: 10 }, { wch: 44 }, { wch: 18 }, { wch: 18 }, { wch: 13 }
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Contas_a_Receber');
+            XLSX.writeFile(wb, `Contas_a_Receber_Filtrado_${getTodayISODate()}.xlsx`);
+            showToast(`Planilha Excel baixada com ${rowsToExport.length} recebível(is) filtrado(s)!`);
+        }
+
+        function renderReceivablesModule() {
+            const tbody = document.getElementById('cr-tbody');
+            if (!tbody) return;
+
+            ensureReceivablesCutoffInit();
+            const cutoffDate = document.getElementById('cr-cutoff-date')?.value || getLastDayOfCurrentMonthISO();
+            const today = getTodayISODate();
+            const currYM = today.slice(0, 7);
+
+            const openPeriodItems = receivables.filter(r => r.status !== 'Recebido' && (r.expectedDate || '') <= cutoffDate);
+            const openPeriodTotal = openPeriodItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+            const openCreditItems = receivables.filter(r => r.status !== 'Recebido' && isCreditCardReceivableItem(r));
+            const openCreditTotal = openCreditItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+            const openConvPartItems = receivables.filter(r => r.status !== 'Recebido' && isConvenioOrParticularReceivableItem(r));
+            const openConvPartTotal = openConvPartItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+            const receivedConsolidated = getReceivedCurrentMonthConsolidated(currYM);
+
+            const monthOpenEl = document.getElementById('cr-kpi-month-open');
+            if (monthOpenEl) monthOpenEl.textContent = formatCurrency(openPeriodTotal);
+            const monthSubEl = document.getElementById('cr-kpi-month-sub');
+            if (monthSubEl) monthSubEl.textContent = `${openPeriodItems.length} título(s) até ${formatDateBR(cutoffDate)}`;
+
+            const cardsFutureEl = document.getElementById('cr-kpi-cards-future');
+            if (cardsFutureEl) cardsFutureEl.textContent = formatCurrency(openCreditTotal);
+            const cardsSubEl = document.getElementById('cr-kpi-cards-sub');
+            if (cardsSubEl) cardsSubEl.textContent = `${openCreditItems.length} parcela(s) de crédito em aberto`;
+
+            const convOpenEl = document.getElementById('cr-kpi-convenios-open');
+            if (convOpenEl) convOpenEl.textContent = formatCurrency(openConvPartTotal);
+            const convSubEl = document.getElementById('cr-kpi-convenios-sub');
+            if (convSubEl) convSubEl.textContent = `${openConvPartItems.length} título(s) previsto(s)`;
+
+            const recMonthEl = document.getElementById('cr-kpi-received-month');
+            if (recMonthEl) recMonthEl.textContent = formatCurrency(receivedConsolidated.grandTotal);
+            const recSubEl = document.getElementById('cr-kpi-received-sub');
+            if (recSubEl) {
+                recSubEl.textContent = `PIX: ${formatCurrency(receivedConsolidated.pixTotal)} • Déb: ${formatCurrency(receivedConsolidated.debitTotal)} • Créd: ${formatCurrency(receivedConsolidated.creditTotal)} • Conv: ${formatCurrency(receivedConsolidated.convenioTotal)}`;
+            }
+
+            // Resumo Extratos Cielo
+            const cieloItems = receivables.filter(r =>
+                String(r.id || '').startsWith('CIELO-') || isCreditCardReceivableItem(r) || isDebitCardReceivableItem(r)
+            );
+            const openDebitItems = receivables.filter(r => r.status !== 'Recebido' && isDebitCardReceivableItem(r));
+            const openDebitTotal = openDebitItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const cieloGrandTotal = cieloItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+            const cieloCntEl = document.getElementById('cr-cielo-total-count');
+            if (cieloCntEl) cieloCntEl.textContent = `${cieloItems.length} lanç.`;
+            const cieloCredEl = document.getElementById('cr-cielo-credit-open');
+            if (cieloCredEl) cieloCredEl.textContent = formatCurrency(openCreditTotal);
+            const cieloCredCntEl = document.getElementById('cr-cielo-credit-open-cnt');
+            if (cieloCredCntEl) cieloCredCntEl.textContent = `${openCreditItems.length} parcela(s)`;
+            const cieloDebEl = document.getElementById('cr-cielo-debit-open');
+            if (cieloDebEl) cieloDebEl.textContent = formatCurrency(openDebitTotal);
+            const cieloDebCntEl = document.getElementById('cr-cielo-debit-open-cnt');
+            if (cieloDebCntEl) cieloDebCntEl.textContent = `${openDebitItems.length} lançamento(s)`;
+            const cieloGrandEl = document.getElementById('cr-cielo-grand-total');
+            if (cieloGrandEl) cieloGrandEl.textContent = formatCurrency(cieloGrandTotal);
+
+            // Fluxo Futuro de Recebimentos — Cartão de Crédito
+            const schedTotalEl = document.getElementById('cr-card-schedule-total');
+            if (schedTotalEl) schedTotalEl.textContent = `Total a Receber Crédito: ${formatCurrency(openCreditTotal)}`;
+            const monthsGridEl = document.getElementById('cr-card-months-grid');
+            if (monthsGridEl) {
+                const byMonthMap = new Map();
+                openCreditItems.forEach(item => {
+                    const ym = String(item.expectedDate || '').slice(0, 7);
+                    if (!ym) return;
+                    byMonthMap.set(ym, (byMonthMap.get(ym) || 0) + Number(item.amount || 0));
+                });
+                const sortedMonths = Array.from(byMonthMap.keys()).sort();
+                if (sortedMonths.length === 0) {
+                    monthsGridEl.innerHTML = `<div class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-400 text-center">Nenhuma parcela futura de cartão de crédito em aberto.</div>`;
+                } else {
+                    monthsGridEl.innerHTML = sortedMonths.map(ym => {
+                        const [y, m] = ym.split('-');
+                        return `
+                            <div class="sm:flex-1 min-w-0 p-2 rounded-xl bg-sky-50/70 border border-sky-100">
+                                <span class="block text-[10px] font-bold text-sky-700">${m}/${y}</span>
+                                <p class="text-xs font-extrabold text-slate-800 mt-0.5 truncate">${formatCurrency(byMonthMap.get(ym))}</p>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Filtros da Tabela
+            const sourceFilter = document.getElementById('cr-filter-source')?.value || 'all';
+            const originFilter = document.getElementById('cr-filter-origin')?.value || 'all';
+            const statusFilter = document.getElementById('cr-filter-status')?.value || 'all';
+            syncReceivablesQuickStatusButtons(statusFilter);
+            const qSearch = (document.getElementById('cr-filter-search')?.value || '').trim().toLowerCase();
+            const dateStartFilter = document.getElementById('cr-filter-date-start')?.value || '';
+            const dateEndFilter = document.getElementById('cr-filter-date-end')?.value || '';
+            const recStartFilter = document.getElementById('cr-filter-rec-start')?.value || '';
+            const recEndFilter = document.getElementById('cr-filter-rec-end')?.value || '';
+
+            const getReceivableEntrySource = (r) => {
+                if (r.entrySource) return r.entrySource;
+                const idStr = String(r.id || '');
+                if (idStr.startsWith('CIELO-')) return 'Cielo';
+                if (idStr.startsWith('CR-XLS-')) return 'Protheus';
+                if (r.bankTxId || idStr.startsWith('CR-')) return 'CC 0001127-4';
+                if (isCreditCardReceivableItem(r) || isDebitCardReceivableItem(r)) return 'Cielo';
+                if (isConvenioOrParticularReceivableItem(r)) return 'Protheus';
+                return 'CC 0001127-4';
+            };
+
+            const filtered = receivables.filter(r => {
+                if (sourceFilter !== 'all' && getReceivableEntrySource(r) !== sourceFilter) return false;
+                if (originFilter !== 'all') {
+                    if (originFilter === 'Cartão de Crédito' && !isCreditCardReceivableItem(r)) return false;
+                    else if (originFilter === 'Cartão de Débito' && !isDebitCardReceivableItem(r)) return false;
+                    else if (originFilter === 'Particular' && String(r.origin || '').toLowerCase() !== 'particular') return false;
+                    else if (originFilter === 'Convênio' && !['convênio', 'convenio'].includes(String(r.origin || '').toLowerCase())) return false;
+                    else if (originFilter === 'PIX' && String(r.origin || '').toUpperCase() !== 'PIX') return false;
+                }
+                if (statusFilter !== 'all' && (r.status || 'Previsto') !== statusFilter) return false;
+                if (dateStartFilter && (!r.saleDate || r.saleDate < dateStartFilter)) return false;
+                if (dateEndFilter && (!r.saleDate || r.saleDate > dateEndFilter)) return false;
+                const effRecDate = getEffectiveReceivableReceivedDate(r);
+                if (recStartFilter && (!effRecDate || effRecDate < recStartFilter)) return false;
+                if (recEndFilter && (!effRecDate || effRecDate > recEndFilter)) return false;
+                if (qSearch) {
+                    const hay = `${r.payerName || ''} ${r.origin || ''} ${r.notes || ''} ${r.installmentLabel || ''}`.toLowerCase();
+                    if (!hay.includes(qSearch)) return false;
+                }
+                return true;
+            });
+
+            const mult = receivableSort.dir === 'asc' ? 1 : -1;
+            const sKey = receivableSort.key || 'expectedDate';
+            filtered.sort((a, b) => {
+                if (sKey === 'amount' || sKey === 'saleTotalAmount') {
+                    return (Number(a[sKey] || a.amount || 0) - Number(b[sKey] || b.amount || 0)) * mult;
+                }
+                if (sKey === 'receivedDate') {
+                    return String(getEffectiveReceivableReceivedDate(a)).localeCompare(String(getEffectiveReceivableReceivedDate(b)), 'pt-BR') * mult;
+                }
+                return String(a[sKey] || '').localeCompare(String(b[sKey] || ''), 'pt-BR', { numeric: true }) * mult;
+            });
+
+            lastFilteredReceivablesCache = filtered.slice();
+
+            let totalSaleSum = 0;
+            let totalInstallmentSum = 0;
+            filtered.forEach(r => {
+                const instVal = Number(r.amount || 0);
+                totalInstallmentSum += instVal;
+                const instNum = Number(r.instNum || parseInt(String(r.installmentLabel || '1').split('/')[0], 10) || 1);
+                if (instNum === 1) {
+                    totalSaleSum += Number(r.saleTotalAmount || instVal);
+                }
+            });
+
+            const countLbl = document.getElementById('cr-count-label');
+            if (countLbl) countLbl.textContent = `${filtered.length} recebível(is)`;
+            const saleValEl = document.getElementById('cr-total-sale-val');
+            if (saleValEl) saleValEl.textContent = formatCurrency(totalSaleSum);
+            const instValEl = document.getElementById('cr-total-installment-val');
+            if (instValEl) instValEl.textContent = formatCurrency(totalInstallmentSum);
+            const tfootSaleEl = document.getElementById('cr-tfoot-sale-total');
+            if (tfootSaleEl) tfootSaleEl.textContent = formatCurrency(totalSaleSum);
+            const tfootInstEl = document.getElementById('cr-tfoot-installment-total');
+            if (tfootInstEl) tfootInstEl.textContent = formatCurrency(totalInstallmentSum);
+
+            const totalCrPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            if (currentCrPage > totalCrPages) currentCrPage = totalCrPages;
+            const startIdx = (currentCrPage - 1) * PAGE_SIZE;
+            const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+            const pagInfo = document.getElementById('cr-pagination-info');
+            if (pagInfo) pagInfo.textContent = `Página ${currentCrPage} de ${totalCrPages} (${filtered.length} registros)`;
+            const prevCrBtn = document.getElementById('btn-prev-cr-page');
+            const nextCrBtn = document.getElementById('btn-next-cr-page');
+            if (prevCrBtn) prevCrBtn.disabled = currentCrPage <= 1;
+            if (nextCrBtn) nextCrBtn.disabled = currentCrPage >= totalCrPages;
+
+            if (pageItems.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">Nenhum lançamento de Contas a Receber encontrado para os filtros selecionados.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = pageItems.map(r => {
+                const safeId = escapeHTML(r.id);
+                const isRec = r.status === 'Recebido';
+                const effRecDate = getEffectiveReceivableReceivedDate(r);
+                const saleTotal = Number(r.saleTotalAmount || r.amount || 0);
+                let originBadgeClass = 'bg-slate-100 text-slate-700';
+                if (isCreditCardReceivableItem(r)) originBadgeClass = 'bg-sky-100 text-sky-800';
+                else if (isDebitCardReceivableItem(r)) originBadgeClass = 'bg-teal-100 text-teal-800';
+                else if (String(r.origin || '').toLowerCase() === 'particular') originBadgeClass = 'bg-amber-100 text-amber-800';
+                else if (['convênio', 'convenio'].includes(String(r.origin || '').toLowerCase())) originBadgeClass = 'bg-indigo-100 text-indigo-800';
+                else if (String(r.origin || '').toUpperCase() === 'PIX') originBadgeClass = 'bg-emerald-100 text-emerald-800';
+
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${r.saleDate ? formatDateBR(r.saleDate) : '-'}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-700">${formatDateBR(r.expectedDate)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap font-semibold ${effRecDate ? 'text-unihealth-green' : 'text-slate-400'}">${effRecDate ? formatDateBR(effRecDate) : '-'}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${originBadgeClass}">${escapeHTML(r.origin || '-')}</span>
+                        </td>
+                        <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHTML(r.payerName || '-')}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${escapeHTML(r.installmentLabel || '01/01')}</td>
+                        <td class="py-2.5 px-3 text-slate-500 max-w-xs truncate" title="${escapeHTML(r.notes || '')}">${escapeHTML(r.notes || '-')}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap text-slate-600">${formatCurrency(saleTotal)}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold text-unihealth-green">${formatCurrency(r.amount)}</td>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isRec ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                                ${escapeHTML(isRec ? 'Recebido' : 'Previsto')}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                ${!isRec
+                                    ? `<button type="button" onclick="settleReceivableItem('${safeId}')" class="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 hover:bg-unihealth-green hover:text-white text-unihealth-green rounded-md transition-all">Baixar</button>`
+                                    : `<span class="text-[10px] text-slate-400 px-1">OK</span>`
+                                }
+                                <button type="button" onclick="openEditReceivableModal('${safeId}')" title="Editar recebível" class="p-1 text-slate-500 hover:text-unihealth-green hover:bg-emerald-50 rounded-md">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                                </button>
+                                <button type="button" onclick="deleteReceivableItem('${safeId}')" title="Excluir recebível" class="p-1 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-md">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function settleReceivableItem(id) {
+            const item = receivables.find(r => r.id === id);
+            if (!item) return;
+            item.status = 'Recebido';
+            item.receivedDate = getTodayISODate();
+            renderAllViews();
+            await persistAllState(true);
+            showToast('Recebimento baixado com sucesso!');
+        }
+
+        async function deleteReceivableItem(id) {
+            receivables = receivables.filter(r => r.id !== id);
+            renderAllViews();
+            await persistAllState(true);
+            showToast('Lançamento excluído do Contas a Receber!');
+        }
+
+        function openEditReceivableModal(id) {
+            const item = receivables.find(r => r.id === id);
+            if (!item) return;
+            document.getElementById('er-id').value = item.id;
+            document.getElementById('er-origin').value = item.origin || 'Convênio';
+            document.getElementById('er-status').value = item.status === 'Recebido' ? 'Recebido' : 'Previsto';
+            document.getElementById('er-payer').value = item.payerName || '';
+            document.getElementById('er-date').value = item.expectedDate || getTodayISODate();
+            document.getElementById('er-installment').value = item.installmentLabel || '01/01';
+            document.getElementById('er-amount').value = Number(item.amount || 0);
+            document.getElementById('er-notes').value = item.notes || '';
+            const m = document.getElementById('edit-receivable-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeEditReceivableModal() {
+            const m = document.getElementById('edit-receivable-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function saveEditedReceivable(e) {
+            e.preventDefault();
+            const id = document.getElementById('er-id').value;
+            const item = receivables.find(r => r.id === id);
+            if (!item) return;
+            item.origin = document.getElementById('er-origin').value;
+            item.status = document.getElementById('er-status').value;
+            item.payerName = document.getElementById('er-payer').value.trim();
+            item.expectedDate = document.getElementById('er-date').value;
+            if (item.status === 'Recebido') {
+                item.receivedDate = item.receivedDate || item.expectedDate || getTodayISODate();
+            } else {
+                item.receivedDate = '';
+            }
+            item.installmentLabel = document.getElementById('er-installment').value.trim() || '01/01';
+            item.amount = parseFloat(document.getElementById('er-amount').value) || 0;
+            item.notes = document.getElementById('er-notes').value.trim();
+            closeEditReceivableModal();
+            renderAllViews();
+            await persistAllState(true);
+            showToast('Recebível atualizado!');
+        }
+
+        // Planilha Contas a Receber (.XLSX — Naturezas 01.01.16 e 01.01.17)
+        function openCrSpreadsheetModal() {
+            pendingCrSpreadsheetParsed = null;
+            const inp = document.getElementById('cr-spreadsheet-input');
+            if (inp) inp.value = '';
+            const prev = document.getElementById('cr-spreadsheet-preview');
+            if (prev) prev.classList.add('hidden');
+            const btn = document.getElementById('btn-confirm-cr-spreadsheet');
+            if (btn) btn.disabled = true;
+            const m = document.getElementById('cr-spreadsheet-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeCrSpreadsheetModal() {
+            const m = document.getElementById('cr-spreadsheet-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function handleCrSpreadsheetFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const buf = await file.arrayBuffer();
+                let wb;
+                if (file.name.toLowerCase().endsWith('.csv')) {
+                    let text = new TextDecoder('utf-8').decode(buf);
+                    if (text.includes('\uFFFD')) text = new TextDecoder('windows-1252').decode(buf);
+                    wb = XLSX.read(text, { type: 'string', raw: false });
+                } else {
+                    wb = XLSX.read(buf, { type: 'array', cellDates: true });
+                }
+
+                const parsed = [];
+                let countPart = 0;
+                let countConv = 0;
+
+                for (const sheetName of wb.SheetNames) {
+                    const sheet = wb.Sheets[sheetName];
+                    if (!sheet) continue;
+                    const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+                    if (!aoa || aoa.length < 2) continue;
+
+                    let headerIdx = -1;
+                    for (let r = 0; r < Math.min(35, aoa.length); r++) {
+                        const cols = (aoa[r] || []).map(normalizeColKey);
+                        if (cols.some(c => c.includes('cliente') || c.includes('natureza')) && cols.some(c => c.includes('vencto') || c.includes('emissao') || c.includes('valor'))) {
+                            headerIdx = r;
+                            break;
+                        }
+                    }
+                    if (headerIdx === -1) continue;
+
+                    const headers = aoa[headerIdx] || [];
+                    const occMap = {};
+
+                    for (let r = headerIdx + 1; r < aoa.length; r++) {
+                        const row = aoa[r];
+                        if (!row || row.every(c => String(c || '').trim() === '')) continue;
+                        const normObj = {};
+                        headers.forEach((h, idx) => {
+                            const nk = normalizeColKey(h);
+                            if (nk && (normObj[nk] === undefined || String(normObj[nk]).trim() === '')) {
+                                normObj[nk] = row[idx];
+                            }
+                        });
+
+                        const natRaw = String(pickColumnValue(normObj, ['natureza', 'codnatureza', 'nat'], ['natur']) || '').trim();
+                        const isPart = natRaw.startsWith('01.01.16');
+                        const isConv = natRaw.startsWith('01.01.17');
+                        if (!isPart && !isConv) continue;
+
+                        const rawClient = String(pickColumnValue(normObj, ['codigoljnomedocliente', 'nomedocliente', 'cliente'], ['cliente']) || '').trim();
+                        const clientNameOnly = rawClient.replace(/^[A-Za-z0-9]{4,10}\s*-\s*[A-Za-z0-9]{1,4}\s*-\s*/, '').trim() || rawClient;
+
+                        const saleDate = normalizeDateISO(pickColumnValue(normObj, ['datadeemissao', 'dataemissao', 'emissao', 'dtemissao'], ['emiss']));
+                        const dueDate = normalizeDateISO(pickColumnValue(normObj, ['venctotitulo', 'vencimento', 'datavencimento', 'vencto'], ['venct', 'venc']));
+
+                        const vencidosVal = parseCurrencyBR(pickColumnValue(normObj, ['titvencidosvalorcorrigido', 'vencidosvalorcorrigido'], ['vencidos']));
+                        const aVencerVal = parseCurrencyBR(pickColumnValue(normObj, ['titulosavencervaloratual', 'avencervaloratual'], ['avencer']));
+                        const totalVal = Number((vencidosVal + aVencerVal).toFixed(2));
+                        if (totalVal <= 0) continue;
+
+                        const rawHist = String(pickColumnValue(normObj, ['historico', 'hist'], ['hist']) || '').replace(/\s+P\s*$/i, '').trim();
+                        const fullNotes = isPart && clientNameOnly
+                            ? `${clientNameOnly}${rawHist ? ' • ' + rawHist : ''}`
+                            : (rawHist || clientNameOnly);
+
+                        const origin = isPart ? 'Particular' : 'Convênio';
+                        const payerName = isPart ? 'Particular' : (clientNameOnly || 'Convênio');
+                        const baseKey = `${origin}|${clientNameOnly}|${saleDate}|${dueDate}|${totalVal.toFixed(2)}`;
+                        occMap[baseKey] = (occMap[baseKey] || 0) + 1;
+
+                        parsed.push({
+                            id: `CR-XLS-${baseKey}#${occMap[baseKey]}`,
+                            saleDate: saleDate || dueDate || getTodayISODate(),
+                            expectedDate: dueDate || saleDate || getTodayISODate(),
+                            origin,
+                            payerName,
+                            installmentLabel: '01/01',
+                            instNum: 1,
+                            instTot: 1,
+                            saleTotalAmount: totalVal,
+                            amount: totalVal,
+                            status: 'Previsto',
+                            notes: fullNotes
+                        });
+                        if (isPart) countPart++;
+                        else countConv++;
+                    }
+                }
+
+                pendingCrSpreadsheetParsed = parsed;
+                const sumTotal = parsed.reduce((s, x) => s + x.amount, 0);
+                document.getElementById('cr-spreadsheet-summary').textContent =
+                    `Arquivo "${file.name}": ${parsed.length} título(s) encontrado(s) (${formatCurrency(sumTotal)})`;
+                document.getElementById('cr-spreadsheet-details').textContent =
+                    `Natureza 01.01.16 (Particular): ${countPart} título(s) • Natureza 01.01.17 (Convênios): ${countConv} título(s)`;
+                document.getElementById('cr-spreadsheet-preview').classList.remove('hidden');
+                document.getElementById('btn-confirm-cr-spreadsheet').disabled = parsed.length === 0;
+            } catch (err) {
+                showToast('Erro ao ler planilha de Contas a Receber.');
+            }
+        }
+
+        // Lançamento Manual de Convênios
+        function openConveniosModal() {
+            const existing = receivables.filter(r => String(r.id || '').startsWith('CONV-MAN-'));
+            conveniosDraft = JSON.parse(JSON.stringify(existing));
+            while (conveniosDraft.length < 5) {
+                conveniosDraft.push({
+                    id: `CONV-MAN-${Date.now()}-${conveniosDraft.length}`,
+                    payerName: '',
+                    amount: 0,
+                    expectedDate: getTodayISODate(),
+                    notes: ''
+                });
+            }
+            renderConveniosModalRows();
+            const m = document.getElementById('convenios-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeConveniosModal() {
+            const m = document.getElementById('convenios-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderConveniosModalRows() {
+            const tbody = document.getElementById('convenios-modal-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = conveniosDraft.map((row, idx) => `
+                <tr>
+                    <td class="py-1.5 px-2 text-slate-400 font-bold">${idx + 1}</td>
+                    <td class="py-1.5 px-2">
+                        <input type="text" value="${escapeHTML(row.payerName || '')}" oninput="updateConvenioDraft(${idx}, 'payerName', this.value)" placeholder="Ex.: CEMIG SAÚDE, VALE / PASA, VITAPLAN..." class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+                    </td>
+                    <td class="py-1.5 px-2">
+                        <input type="number" step="0.01" value="${row.amount || ''}" oninput="updateConvenioDraft(${idx}, 'amount', this.value)" placeholder="0,00" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-right font-bold">
+                    </td>
+                    <td class="py-1.5 px-2">
+                        <input type="date" value="${escapeHTML(row.expectedDate || getTodayISODate())}" onchange="updateConvenioDraft(${idx}, 'expectedDate', this.value)" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+                    </td>
+                    <td class="py-1.5 px-2">
+                        <input type="text" value="${escapeHTML(row.notes || '')}" oninput="updateConvenioDraft(${idx}, 'notes', this.value)" placeholder="Observação / Fatura..." class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+                    </td>
+                    <td class="py-1.5 px-2 text-center">
+                        <button type="button" onclick="removeConvenioRow(${idx})" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">&times;</button>
+                    </td>
+                </tr>
+            `).join('');
+            updateConveniosDraftTotal();
+        }
+
+        function updateConvenioDraft(idx, field, val) {
+            if (!conveniosDraft[idx]) return;
+            conveniosDraft[idx][field] = field === 'amount' ? (parseFloat(val) || 0) : val;
+            updateConveniosDraftTotal();
+        }
+
+        function updateConveniosDraftTotal() {
+            const sum = conveniosDraft.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const el = document.getElementById('convenios-modal-total');
+            if (el) el.textContent = formatCurrency(sum);
+        }
+
+        function addConvenioRow() {
+            conveniosDraft.push({
+                id: `CONV-MAN-${Date.now()}-${conveniosDraft.length}`,
+                payerName: '',
+                amount: 0,
+                expectedDate: getTodayISODate(),
+                notes: ''
+            });
+            renderConveniosModalRows();
+        }
+
+        function removeConvenioRow(idx) {
+            conveniosDraft.splice(idx, 1);
+            renderConveniosModalRows();
+        }
+
+        async function saveConveniosModal() {
+            const others = receivables.filter(r => !String(r.id || '').startsWith('CONV-MAN-'));
+            const validRows = conveniosDraft
+                .filter(r => (r.payerName || '').trim() !== '' && Number(r.amount || 0) > 0)
+                .map(r => ({
+                    id: r.id,
+                    saleDate: r.saleDate || getTodayISODate(),
+                    expectedDate: r.expectedDate || getTodayISODate(),
+                    origin: 'Convênio',
+                    payerName: r.payerName.trim().toUpperCase(),
+                    installmentLabel: '01/01',
+                    instNum: 1,
+                    instTot: 1,
+                    saleTotalAmount: Number(r.amount || 0),
+                    amount: Number(r.amount || 0),
+                    status: r.status || 'Previsto',
+                    notes: r.notes || 'Convênio previsto lançado manualmente'
+                }));
+            receivables = others.concat(validRows);
+            closeConveniosModal();
+            renderAllViews();
+            await persistAllState(true);
+            showToast('Convênios previstos salvos e integrados!');
+        }
+
+        // Editar Pagador Bancário
+        function openEditBankPayerModal(txId) {
+            const tx = bankTransactions.find(t => t.id === txId);
+            if (!tx) return;
+            document.getElementById('ebp-id').value = tx.id;
+            document.getElementById('ebp-tx-summary').textContent = `${formatDateBR(tx.date)} • ${tx.description} (${formatCurrency(tx.credit || tx.debit)})`;
+            document.getElementById('ebp-payer').value = tx.payerName || '';
+            document.getElementById('ebp-category').value = tx.category || 'Recebimento Convênio';
+            const m = document.getElementById('edit-bank-payer-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeEditBankPayerModal() {
+            const m = document.getElementById('edit-bank-payer-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function saveEditedBankPayer(e) {
+            e.preventDefault();
+            const id = document.getElementById('ebp-id').value;
+            const tx = bankTransactions.find(t => t.id === id);
+            if (!tx) return;
+            tx.payerName = document.getElementById('ebp-payer').value.trim();
+            tx.category = document.getElementById('ebp-category').value;
+            closeEditBankPayerModal();
+            renderAllViews();
+            await persistAllState(true);
+            showToast('Pagador/convênio identificado com sucesso!');
+        }
+
+        // Limpeza Administrativa (CP e CR)
+        function openDbCleanupModal() {
+            document.getElementById('cleanup-password').value = '';
+            document.getElementById('cleanup-error').classList.add('hidden');
+            const m = document.getElementById('db-cleanup-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeDbCleanupModal() {
+            const m = document.getElementById('db-cleanup-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function deleteAllPayablesRecords() {
+            const pwd = document.getElementById('cleanup-password').value;
+            if (pwd !== 'Sergio2508') {
+                document.getElementById('cleanup-error').classList.remove('hidden');
+                return;
+            }
+            payables = [];
+            closeDbCleanupModal();
+            renderAllViews();
+            await persistAllState(true);
+            showToast('Base de Contas a Pagar limpa com sucesso!');
+        }
+
+        function openClearReceivablesModal() {
+            const info = document.getElementById('clear-cr-count-info');
+            if (info) info.textContent = `Total atual: ${receivables.length} lançamento(s) no Contas a Receber.`;
+            const m = document.getElementById('clear-receivables-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeClearReceivablesModal() {
+            const m = document.getElementById('clear-receivables-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function confirmClearAllReceivables() {
+            receivables = [];
+            closeClearReceivablesModal();
+            renderAllViews();
+            await persistAllState(false);
+            await pushToGoogleDrive(false);
+            showToast('Lançamentos de Contas a Receber apagados no servidor!');
+        }
+
+        // Consolidado de Recebidos no Mês (Sem Duplicidade) & Modal
+        let receivedModalTabFilter = 'all';
+        let receivedModalSourceFilter = 'all';
+
+        function getReceivedCurrentMonthConsolidated(targetYM) {
+            const ym = targetYM || getTodayISODate().slice(0, 7);
+            const items = [];
+            let pixTotal = 0, pixCount = 0;
+            let debitTotal = 0, debitCount = 0;
+            let creditTotal = 0, creditCount = 0;
+            let convenioTotal = 0, convenioCount = 0;
+
+            receivables.forEach(r => {
+                if (r.status !== 'Recebido') return;
+                const recDate = getEffectiveReceivableReceivedDate(r);
+                if (!recDate.startsWith(ym)) return;
+                const val = Number(r.amount || 0);
+                let modality = 'Convênio';
+                if (String(r.origin || '').toUpperCase() === 'PIX') {
+                    modality = 'PIX';
+                    pixTotal += val; pixCount++;
+                } else if (isDebitCardReceivableItem(r)) {
+                    modality = 'Cartão de Débito';
+                    debitTotal += val; debitCount++;
+                } else if (isCreditCardReceivableItem(r)) {
+                    modality = 'Cartão de Crédito';
+                    creditTotal += val; creditCount++;
+                } else {
+                    modality = 'Convênio';
+                    convenioTotal += val; convenioCount++;
+                }
+                items.push({
+                    date: recDate,
+                    modality,
+                    source: r.payerName || r.origin || '-',
+                    notes: r.notes || r.origin || '-',
+                    amount: val
+                });
+            });
+
+            const grandTotal = pixTotal + debitTotal + creditTotal + convenioTotal;
+            return {
+                ym,
+                items,
+                pixTotal, pixCount,
+                debitTotal, debitCount,
+                creditTotal, creditCount,
+                convenioTotal, convenioCount,
+                grandTotal
+            };
+        }
+
+        function openReceivedMonthBreakdownModal() {
+            receivedModalTabFilter = 'all';
+            receivedModalSourceFilter = 'all';
+            renderReceivedMonthBreakdownModal();
+            const m = document.getElementById('received-month-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeReceivedMonthBreakdownModal() {
+            const m = document.getElementById('received-month-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function filterReceivedModalTab(mod) {
+            receivedModalTabFilter = mod;
+            receivedModalSourceFilter = 'all';
+            renderReceivedMonthBreakdownModal();
+        }
+
+        function filterReceivedModalSource(src) {
+            receivedModalSourceFilter = receivedModalSourceFilter === src ? 'all' : src;
+            renderReceivedMonthBreakdownModal();
+        }
+
+        function renderReceivedMonthBreakdownModal() {
+            const currYM = getTodayISODate().slice(0, 7);
+            const [y, m] = currYM.split('-');
+            const data = getReceivedCurrentMonthConsolidated(currYM);
+
+            const titleEl = document.getElementById('rec-modal-title');
+            if (titleEl) titleEl.textContent = `Demonstrativo de Recebimentos — ${m}/${y}`;
+
+            document.getElementById('rec-mod-pix').textContent = formatCurrency(data.pixTotal);
+            document.getElementById('rec-mod-pix-cnt').textContent = `${data.pixCount} lançamento(s)`;
+            document.getElementById('rec-mod-debit').textContent = formatCurrency(data.debitTotal);
+            document.getElementById('rec-mod-debit-cnt').textContent = `${data.debitCount} lançamento(s)`;
+            document.getElementById('rec-mod-credit').textContent = formatCurrency(data.creditTotal);
+            document.getElementById('rec-mod-credit-cnt').textContent = `${data.creditCount} lançamento(s)`;
+            document.getElementById('rec-mod-convenio').textContent = formatCurrency(data.convenioTotal);
+            document.getElementById('rec-mod-convenio-cnt').textContent = `${data.convenioCount} lançamento(s)`;
+
+            const sourceTotals = new Map();
+            data.items.forEach(it => {
+                if (receivedModalTabFilter !== 'all' && it.modality !== receivedModalTabFilter) return;
+                sourceTotals.set(it.source, (sourceTotals.get(it.source) || 0) + it.amount);
+            });
+
+            const pillsEl = document.getElementById('rec-mod-sources-pills');
+            if (pillsEl) {
+                pillsEl.innerHTML = Array.from(sourceTotals.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([src, tot]) => {
+                        const active = receivedModalSourceFilter === src;
+                        return `<button type="button" onclick="filterReceivedModalSource('${escapeHTML(src)}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition-all ${active ? 'bg-unihealth-green text-white border-unihealth-green' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'}">${escapeHTML(src)}: ${formatCurrency(tot)}</button>`;
+                    }).join('');
+            }
+
+            const filteredRows = data.items.filter(it => {
+                if (receivedModalTabFilter !== 'all' && it.modality !== receivedModalTabFilter) return false;
+                if (receivedModalSourceFilter !== 'all' && it.source !== receivedModalSourceFilter) return false;
+                return true;
+            }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            const tbody = document.getElementById('rec-mod-tbody');
+            if (tbody) {
+                tbody.innerHTML = filteredRows.length === 0
+                    ? `<tr><td colspan="5" class="py-6 text-center text-slate-400">Nenhum recebimento localizado neste filtro.</td></tr>`
+                    : filteredRows.map(it => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2 px-3 whitespace-nowrap text-slate-600">${formatDateBR(it.date)}</td>
+                            <td class="py-2 px-3 whitespace-nowrap font-bold text-slate-700">${escapeHTML(it.modality)}</td>
+                            <td class="py-2 px-3 font-semibold text-slate-800">${escapeHTML(it.source)}</td>
+                            <td class="py-2 px-3 text-slate-500 max-w-xs truncate">${escapeHTML(it.notes)}</td>
+                            <td class="py-2 px-3 text-right whitespace-nowrap font-extrabold text-unihealth-green">${formatCurrency(it.amount)}</td>
+                        </tr>
+                    `).join('');
+            }
+
+            const footerTotal = document.getElementById('rec-mod-footer-total');
+            if (footerTotal) footerTotal.textContent = `Total Geral Recebido no Mês: ${formatCurrency(data.grandTotal)}`;
         }
 
         // ---------------------------------------------------------
