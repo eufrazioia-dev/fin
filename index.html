@@ -472,16 +472,16 @@
 
                     <!-- Barra de Filtros + Tabela de Contas a Receber -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="p-4 border-b border-slate-200 space-y-2.5">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <select id="cr-filter-source" onchange="resetReceivablesPageAndRender()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">
-                                    <option value="all">Todas as Fontes</option>
+                        <div class="p-3.5 border-b border-slate-200 space-y-2.5">
+                            <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5">
+                                <select id="cr-filter-source" onchange="resetReceivablesPageAndRender()" title="Filtrar por fonte" class="px-2 py-1.5 text-[11px] border border-slate-200 rounded-xl bg-white font-semibold shrink-0 focus:outline-none focus:ring-1 focus:ring-unihealth-green">
+                                    <option value="all">Fontes: Todas</option>
                                     <option value="Cielo">Cielo</option>
                                     <option value="Protheus">Protheus</option>
                                     <option value="CC 0001127-4">CC 0001127-4</option>
                                 </select>
-                                <select id="cr-filter-origin" onchange="resetReceivablesPageAndRender()" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white font-semibold">
-                                    <option value="all">Todas as Origens</option>
+                                <select id="cr-filter-origin" onchange="resetReceivablesPageAndRender()" title="Filtrar por origem" class="px-2 py-1.5 text-[11px] border border-slate-200 rounded-xl bg-white font-semibold shrink-0 focus:outline-none focus:ring-1 focus:ring-unihealth-green">
+                                    <option value="all">Origens: Todas</option>
                                     <option value="Cartão de Crédito">Cartão de Crédito</option>
                                     <option value="Cartão de Débito">Cartão de Débito</option>
                                     <option value="Particular">Particular</option>
@@ -495,35 +495,38 @@
                                     <option value="A Vencer">A Vencer</option>
                                     <option value="Recebido">Recebido</option>
                                 </select>
-                                <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
-                                    <button type="button" id="cr-btn-status-Vencido" onclick="setReceivablesQuickStatus('Vencido')" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Vencido</button>
-                                    <button type="button" id="cr-btn-status-AVencer" onclick="setReceivablesQuickStatus('A Vencer')" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">A Vencer</button>
-                                    <button type="button" id="cr-btn-status-Recebido" onclick="setReceivablesQuickStatus('Recebido')" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Recebido</button>
+                                <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 gap-0.5 shrink-0">
+                                    <button type="button" id="cr-btn-status-Vencido" onclick="setReceivablesQuickStatus('Vencido')" class="px-2 py-1 text-[11px] font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Vencido</button>
+                                    <button type="button" id="cr-btn-status-AVencer" onclick="setReceivablesQuickStatus('A Vencer')" class="px-2 py-1 text-[11px] font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">A Vencer</button>
+                                    <button type="button" id="cr-btn-status-Recebido" onclick="setReceivablesQuickStatus('Recebido')" class="px-2 py-1 text-[11px] font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Recebido</button>
                                 </div>
-                                <input type="text" id="cr-filter-search" oninput="debouncedRenderReceivables()" placeholder="Buscar bandeira, convênio ou histó..." class="px-3 py-2 text-xs border border-slate-200 rounded-xl w-44">
-
-                                <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-xl text-xs">
-                                    <span class="text-[10px] font-bold uppercase text-slate-500">Venda:</span>
-                                    <input type="date" id="cr-filter-date-start" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-slate-200 rounded-lg bg-white">
-                                    <span class="text-[10px] text-slate-400">a</span>
-                                    <input type="date" id="cr-filter-date-end" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-slate-200 rounded-lg bg-white">
-                                    <button type="button" onclick="clearReceivablesPeriodFilter()" title="Limpar período de venda" class="text-slate-400 hover:text-rose-600 font-bold px-1">&times;</button>
+                                <div class="relative flex-1 min-w-[135px]">
+                                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                                    <input type="text" id="cr-filter-search" oninput="debouncedRenderReceivables()" placeholder="Buscar bandeira, convênio..." class="w-full pl-7 pr-2 py-1.5 text-[11px] border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-1 focus:ring-unihealth-green">
                                 </div>
 
-                                <div class="flex items-center gap-1.5 bg-amber-50/60 border border-amber-200 px-2.5 py-1.5 rounded-xl text-xs">
-                                    <span class="text-[10px] font-bold uppercase text-amber-800">Vencimento:</span>
-                                    <input type="date" id="cr-filter-due-start" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-amber-200 rounded-lg bg-white">
-                                    <span class="text-[10px] text-slate-400">a</span>
-                                    <input type="date" id="cr-filter-due-end" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-amber-200 rounded-lg bg-white">
-                                    <button type="button" onclick="clearReceivablesDuePeriodFilter()" title="Limpar período de vencimento" class="text-slate-400 hover:text-rose-600 font-bold px-1">&times;</button>
+                                <div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 px-2 py-1 rounded-xl shrink-0">
+                                    <span class="text-[10px] font-extrabold uppercase text-slate-500">Venda</span>
+                                    <input type="text" id="cr-filter-date-start" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" oninput="handleCrMaskedDateInput(this)" class="w-[74px] px-1 py-0.5 text-[11px] font-semibold text-center border border-slate-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-unihealth-green">
+                                    <span class="text-[10px] text-slate-400">-</span>
+                                    <input type="text" id="cr-filter-date-end" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" oninput="handleCrMaskedDateInput(this)" class="w-[74px] px-1 py-0.5 text-[11px] font-semibold text-center border border-slate-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-unihealth-green">
+                                    <button type="button" onclick="clearReceivablesPeriodFilter()" title="Limpar período de venda" class="text-slate-400 hover:text-rose-600 font-bold text-xs leading-none px-0.5">&times;</button>
                                 </div>
 
-                                <div class="flex items-center gap-1.5 bg-emerald-50/60 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-xs">
-                                    <span class="text-[10px] font-bold uppercase text-unihealth-green">Recebido:</span>
-                                    <input type="date" id="cr-filter-rec-start" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-emerald-200 rounded-lg bg-white">
-                                    <span class="text-[10px] text-slate-400">a</span>
-                                    <input type="date" id="cr-filter-rec-end" onchange="resetReceivablesPageAndRender()" class="px-1.5 py-0.5 text-xs border border-emerald-200 rounded-lg bg-white">
-                                    <button type="button" onclick="clearReceivablesReceivedPeriodFilter()" title="Limpar período de recebimento" class="text-slate-400 hover:text-rose-600 font-bold px-1">&times;</button>
+                                <div class="inline-flex items-center gap-1 bg-amber-50/70 border border-amber-200 px-2 py-1 rounded-xl shrink-0">
+                                    <span class="text-[10px] font-extrabold uppercase text-amber-800">Venc.</span>
+                                    <input type="text" id="cr-filter-due-start" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" oninput="handleCrMaskedDateInput(this)" class="w-[74px] px-1 py-0.5 text-[11px] font-semibold text-center border border-amber-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                    <span class="text-[10px] text-amber-500">-</span>
+                                    <input type="text" id="cr-filter-due-end" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" oninput="handleCrMaskedDateInput(this)" class="w-[74px] px-1 py-0.5 text-[11px] font-semibold text-center border border-amber-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                    <button type="button" onclick="clearReceivablesDuePeriodFilter()" title="Limpar período de vencimento" class="text-amber-500 hover:text-rose-600 font-bold text-xs leading-none px-0.5">&times;</button>
+                                </div>
+
+                                <div class="inline-flex items-center gap-1 bg-emerald-50/70 border border-emerald-200 px-2 py-1 rounded-xl shrink-0">
+                                    <span class="text-[10px] font-extrabold uppercase text-unihealth-green">Rec.</span>
+                                    <input type="text" id="cr-filter-rec-start" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" oninput="handleCrMaskedDateInput(this)" class="w-[74px] px-1 py-0.5 text-[11px] font-semibold text-center border border-emerald-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-unihealth-green">
+                                    <span class="text-[10px] text-emerald-500">-</span>
+                                    <input type="text" id="cr-filter-rec-end" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" oninput="handleCrMaskedDateInput(this)" class="w-[74px] px-1 py-0.5 text-[11px] font-semibold text-center border border-emerald-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-unihealth-green">
+                                    <button type="button" onclick="clearReceivablesReceivedPeriodFilter()" title="Limpar período de recebimento" class="text-emerald-600 hover:text-rose-600 font-bold text-xs leading-none px-0.5">&times;</button>
                                 </div>
                             </div>
 
@@ -3422,10 +3425,13 @@
                         const paidVal = parseCurrencyBR(pickColumnValue(normObj, [
                             'valorpagto', 'valorpago', 'vlrpagto', 'vlrpago', 'valorbaixa', 'vlrbaixa', 'pago', 'baixado'
                         ], ['pagto', 'pago', 'baixa']));
-                        let balVal = parseCurrencyBR(pickColumnValue(normObj, [
+                        const rawBalCell = pickColumnValue(normObj, [
                             'saldoapagar', 'saldo', 'vlrsaldo', 'saldotitulo', 'saldodev', 'e2saldo'
-                        ], ['saldo']));
+                        ], ['saldo']);
+                        const hasExplicitZeroBalance = rawBalCell !== '' && rawBalCell !== null && rawBalCell !== undefined && parseCurrencyBR(rawBalCell) === 0;
+                        let balVal = parseCurrencyBR(rawBalCell);
                         const baixaDate = normalizeDateISO(pickColumnValue(normObj, ['databaixa', 'dtbaixa', 'datadebaixa', 'e2baixa'], ['baixa']));
+                        const rawStatusCol = String(pickColumnValue(normObj, ['status', 'situacao', 'e2status'], ['situac']) || '').trim().toUpperCase();
                         const history = String(pickColumnValue(normObj, ['historico', 'e2hist', 'observacao', 'natureza'], ['hist', 'natur']) || '').trim();
 
                         if (origVal === 0 && (balVal > 0 || paidVal > 0)) {
@@ -3434,7 +3440,12 @@
 
                         if (!dueDate && !issueDate && !num && origVal === 0 && paidVal === 0 && balVal === 0) continue;
 
-                        const isPaid = (baixaDate !== '' && balVal === 0) || (origVal > 0 && balVal === 0 && paidVal > 0) || (origVal === 0 && balVal === 0 && baixaDate !== '');
+                        const isPaid =
+                            hasExplicitZeroBalance ||
+                            (baixaDate !== '' && balVal === 0) ||
+                            (origVal > 0 && balVal === 0 && paidVal > 0) ||
+                            (origVal > 0 && paidVal >= origVal - 0.01) ||
+                            /^(PAGO|BAIXADO|LIQUIDADO|TOTALMENTE\s+BAIXADO)$/.test(rawStatusCol);
                         if (!isPaid && balVal === 0 && origVal > 0) balVal = origVal;
 
                         const normSupKey = supplierName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
@@ -3454,7 +3465,7 @@
                             issueDate: issueDate || dueDate || getTodayISODate(),
                             dueDate: dueDate || issueDate || getTodayISODate(),
                             originalAmount: origVal,
-                            paidAmount: paidVal,
+                            paidAmount: isPaid ? (paidVal > 0 ? paidVal : origVal) : paidVal,
                             balance: isPaid ? 0 : balVal,
                             status: isPaid ? 'Pago' : 'Aberto',
                             history
@@ -3502,16 +3513,44 @@
                 });
 
                 const incomingSeqMap = new Map();
+                const incomingKeys = new Set();
+                let minDueInBatch = '';
+                let maxDueInBatch = '';
                 let updatedCount = 0;
                 let insertedCount = 0;
+
                 pendingProtheusParsed.forEach(({ mergeKey, ...rest }) => {
                     const key = buildDeterministicPayableKey(rest, incomingSeqMap);
+                    incomingKeys.add(key);
+                    if (rest.dueDate) {
+                        if (!minDueInBatch || rest.dueDate < minDueInBatch) minDueInBatch = rest.dueDate;
+                        if (!maxDueInBatch || rest.dueDate > maxDueInBatch) maxDueInBatch = rest.dueDate;
+                    }
                     if (existingMap.has(key)) updatedCount++;
                     else insertedCount++;
                     existingMap.set(key, { ...rest, id: `SE2-${key}` });
                 });
+
+                // Baixa automaticamente títulos do Protheus que estavam em aberto no mesmo período do relatório e não constam mais na relação atual
+                let autoSettledCount = 0;
+                if (minDueInBatch && maxDueInBatch) {
+                    existingMap.forEach((item, key) => {
+                        if (incomingKeys.has(key)) return;
+                        if (item.supplierCode === 'MANUAL' || String(item.id || '').startsWith('MAN-')) return;
+                        if (item.status !== 'Pago' && item.dueDate >= minDueInBatch && item.dueDate <= maxDueInBatch) {
+                            item.status = 'Pago';
+                            item.paidAmount = Number(item.originalAmount || item.balance || 0);
+                            item.balance = 0;
+                            autoSettledCount++;
+                        }
+                    });
+                }
+
                 payables = Array.from(existingMap.values());
-                showToast(`Atualização concluída: ${updatedCount} sobrescrito(s) e ${insertedCount} novo(s)!`);
+                showToast(
+                    `Atualização concluída: ${updatedCount} atualizado(s), ${insertedCount} novo(s)` +
+                    (autoSettledCount > 0 ? ` e ${autoSettledCount} baixado(s) automaticamente!` : '!')
+                );
             }
 
             closeProtheusModal();
@@ -4311,13 +4350,13 @@
                 if (isPastPeriod) {
                     const recStart = document.getElementById('cr-filter-rec-start');
                     const recEnd = document.getElementById('cr-filter-rec-end');
-                    if (recStart) recStart.value = startDate;
-                    if (recEnd) recEnd.value = endDate;
+                    if (recStart) recStart.value = formatDateBR(startDate);
+                    if (recEnd) recEnd.value = formatDateBR(endDate);
                 } else {
                     const dueStart = document.getElementById('cr-filter-due-start');
                     const dueEnd = document.getElementById('cr-filter-due-end');
-                    if (dueStart) dueStart.value = startDate;
-                    if (dueEnd) dueEnd.value = endDate;
+                    if (dueStart) dueStart.value = formatDateBR(startDate);
+                    if (dueEnd) dueEnd.value = formatDateBR(endDate);
                 }
                 resetReceivablesPageAndRender();
                 return;
@@ -5313,8 +5352,8 @@
             if (crCardVencidoMonthOnly) {
                 const today = getTodayISODate();
                 const currYM = today.slice(0, 7);
-                if (dueStartInp) dueStartInp.value = `${currYM}-01`;
-                if (dueEndInp) dueEndInp.value = today;
+                if (dueStartInp) dueStartInp.value = formatDateBR(`${currYM}-01`);
+                if (dueEndInp) dueEndInp.value = formatDateBR(today);
             } else {
                 if (dueStartInp) dueStartInp.value = '';
                 if (dueEndInp) dueEndInp.value = '';
@@ -5338,12 +5377,12 @@
             const lastMonthDay = getLastDayOfCurrentMonthISO();
 
             if (crCardAVencerMonthOnly) {
-                if (dueStartInp) dueStartInp.value = today;
+                if (dueStartInp) dueStartInp.value = formatDateBR(today);
                 const endBound = cutoffVal && cutoffVal < lastMonthDay ? cutoffVal : lastMonthDay;
-                if (dueEndInp) dueEndInp.value = endBound;
+                if (dueEndInp) dueEndInp.value = formatDateBR(endBound);
             } else if (cutoffVal) {
-                if (dueStartInp) dueStartInp.value = today;
-                if (dueEndInp) dueEndInp.value = cutoffVal;
+                if (dueStartInp) dueStartInp.value = formatDateBR(today);
+                if (dueEndInp) dueEndInp.value = formatDateBR(cutoffVal);
             } else {
                 if (dueStartInp) dueStartInp.value = '';
                 if (dueEndInp) dueEndInp.value = '';
@@ -5456,8 +5495,8 @@
             if (searchInp) searchInp.value = '';
             if (dateStartInp) dateStartInp.value = '';
             if (dateEndInp) dateEndInp.value = '';
-            if (dueStartInp) dueStartInp.value = startOfMonth;
-            if (dueEndInp) dueEndInp.value = endOfMonth;
+            if (dueStartInp) dueStartInp.value = formatDateBR(startOfMonth);
+            if (dueEndInp) dueEndInp.value = formatDateBR(endOfMonth);
             if (recStartInp) recStartInp.value = '';
             if (recEndInp) recEndInp.value = '';
             syncReceivablesQuickStatusButtons('all');
@@ -5507,9 +5546,33 @@
                 if (!btn) return;
                 const isActive = activeStatus === statusVal;
                 btn.className = isActive
-                    ? 'px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-unihealth-green shadow-xs transition-all'
-                    : 'px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+                    ? 'px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-unihealth-green shadow-xs transition-all'
+                    : 'px-2 py-1 text-[11px] font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
             });
+        }
+
+        function handleCrMaskedDateInput(inp) {
+            if (!inp) return;
+            const digits = String(inp.value || '').replace(/\D/g, '').slice(0, 8);
+            let formatted = digits;
+            if (digits.length > 4) {
+                formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+            } else if (digits.length > 2) {
+                formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+            }
+            inp.value = formatted;
+            if (digits.length === 0 || digits.length === 8) {
+                resetReceivablesPageAndRender();
+            }
+        }
+
+        function parseCrFilterDateToISO(rawVal) {
+            const s = String(rawVal || '').trim();
+            if (!s) return '';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+            const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+            if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+            return '';
         }
 
         function setReceivablesQuickStatus(statusVal) {
@@ -5575,12 +5638,6 @@
                 return getEffectiveReceivableReceivedDate(r) || r.expectedDate || '';
             }
             return r.expectedDate || '';
-        }
-
-        function getEffectiveReceivableReceivedDate(r) {
-            if (!r) return '';
-            if (r.receivedDate) return r.receivedDate;
-            return r.status === 'Recebido' ? (r.expectedDate || '') : '';
         }
 
         let crSearchTimer = null;
@@ -5763,12 +5820,12 @@
             const statusFilter = document.getElementById('cr-filter-status')?.value || 'all';
             syncReceivablesQuickStatusButtons(statusFilter);
             const qSearch = (document.getElementById('cr-filter-search')?.value || '').trim().toLowerCase();
-            const dateStartFilter = document.getElementById('cr-filter-date-start')?.value || '';
-            const dateEndFilter = document.getElementById('cr-filter-date-end')?.value || '';
-            const dueStartFilter = document.getElementById('cr-filter-due-start')?.value || '';
-            const dueEndFilter = document.getElementById('cr-filter-due-end')?.value || '';
-            const recStartFilter = document.getElementById('cr-filter-rec-start')?.value || '';
-            const recEndFilter = document.getElementById('cr-filter-rec-end')?.value || '';
+            const dateStartFilter = parseCrFilterDateToISO(document.getElementById('cr-filter-date-start')?.value);
+            const dateEndFilter = parseCrFilterDateToISO(document.getElementById('cr-filter-date-end')?.value);
+            const dueStartFilter = parseCrFilterDateToISO(document.getElementById('cr-filter-due-start')?.value);
+            const dueEndFilter = parseCrFilterDateToISO(document.getElementById('cr-filter-due-end')?.value);
+            const recStartFilter = parseCrFilterDateToISO(document.getElementById('cr-filter-rec-start')?.value);
+            const recEndFilter = parseCrFilterDateToISO(document.getElementById('cr-filter-rec-end')?.value);
 
             const getReceivableEntrySource = (r) => {
                 if (r.entrySource) return r.entrySource;
@@ -6177,6 +6234,7 @@
 
                     for (let i = 0; i < lines.length; i++) {
                         const line = lines[i];
+                        if (/^(totalizador|quantidade\s+de\s+vendas|data\s+da\s+venda|data\s+de\s+pagamento)/i.test(line)) continue;
                         const dates = [...line.matchAll(/\b(\d{2}\/\d{2}\/\d{4})\b/g)].map(m => normalizeDateISO(m[1]));
                         if (dates.length === 0) continue;
 
@@ -6185,11 +6243,28 @@
 
                         const brandMatch = line.match(/\b(Visa|Mastercard|Master|Elo|American Express|Amex|Hipercard)\b/i);
                         const brand = brandMatch ? normalizeCieloBrand(brandMatch[1]) : 'Cartão';
-                        const upLine = line.toUpperCase();
+                        const lineWithoutDatesAndTimes = line
+                            .replace(/\b\d{2}\/\d{2}\/\d{4}\b/g, ' ')
+                            .replace(/\b\d{2}:\d{2}(?::\d{2})?\b/g, ' ');
+                        const upLine = lineWithoutDatesAndTimes.toUpperCase();
                         const isDebit = /D[ÉE]BITO|ELECTRON|MAESTRO/.test(upLine);
-                        const instMatch = line.match(/\b(\d{1,2})\s*(?:x|\/|\s+de\s+)\s*(\d{1,2})\b/i);
-                        const totalInst = (!isDebit && instMatch) ? Math.max(1, parseInt(instMatch[2] || instMatch[1], 10)) : 1;
-                        const currInst = (!isDebit && instMatch && instMatch[0].includes('/')) ? Math.max(1, parseInt(instMatch[1], 10)) : 1;
+                        const isExplicitSingle = /[ÀA]\s*VISTA|CONVERSOR\s+DE\s+MOEDAS/.test(upLine);
+
+                        let totalInst = 1;
+                        let currInst = 1;
+                        if (!isDebit && !isExplicitSingle) {
+                            const parcXMatch = lineWithoutDatesAndTimes.match(/\b(\d{1,2})\s*x\b/i);
+                            const parcSlashMatch = lineWithoutDatesAndTimes.match(/\b(\d{1,2})\s*(?:\/|\s+de\s+)\s*(\d{1,2})\b/i);
+                            const parcColMatch = lineWithoutDatesAndTimes.match(/parcelado[^\d]{0,15}(\d{1,2})\b/i);
+                            if (parcSlashMatch) {
+                                currInst = Math.max(1, parseInt(parcSlashMatch[1], 10));
+                                totalInst = Math.max(1, parseInt(parcSlashMatch[2], 10));
+                            } else if (parcXMatch) {
+                                totalInst = Math.max(1, parseInt(parcXMatch[1], 10));
+                            } else if (parcColMatch) {
+                                totalInst = Math.max(1, parseInt(parcColMatch[1], 10));
+                            }
+                        }
 
                         const vals = moneyMatches.map(m => Math.abs(parseCurrencyBR(m[0]))).filter(v => v > 0);
                         if (vals.length === 0) continue;
